@@ -1,0 +1,1322 @@
+<title>{{DASHBOARD_TITLE}}</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #1f2937;
+  background: #f8fafc;
+}
+h1, h2, h3, h4 { margin: 0; font-weight: 600; color: #0f172a; }
+h1 { font-size: 22px; letter-spacing: -0.01em; }
+h2 { font-size: 16px; }
+h3 { font-size: 14px; }
+a { color: #1d4ed8; text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font: inherit; cursor: pointer; }
+
+.wrap { padding: 16px 18px 32px; max-width: 1200px; margin: 0 auto; }
+
+header.top {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+  padding-bottom: 14px; border-bottom: 1px solid #e5e7eb; margin-bottom: 16px;
+}
+header.top .title h1 { margin-bottom: 2px; }
+header.top .title .sub { color: #64748b; font-size: 12px; }
+header.top .meta { text-align: right; color: #475569; font-size: 12px; }
+header.top .meta .date { font-weight: 600; color: #1f2937; font-size: 13px; }
+
+.grid-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+@media (max-width: 720px) { .grid-top { grid-template-columns: 1fr; } }
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.panel h2 {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 8px;
+}
+.panel h2 .count {
+  background: #eef2ff; color: #3730a3;
+  font-size: 11px; font-weight: 600;
+  padding: 2px 8px; border-radius: 999px;
+}
+.panel .see-all {
+  font-size: 12px; color: #2563eb; font-weight: 500;
+  background: none; border: 0; padding: 0;
+}
+.panel .see-all:hover { text-decoration: underline; }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list li {
+  padding: 7px 0; border-bottom: 1px dashed #e5e7eb;
+  display: flex; gap: 10px; align-items: baseline;
+}
+.list li:last-child { border-bottom: 0; }
+.list .when {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px; color: #64748b;
+  min-width: 72px; flex-shrink: 0;
+}
+.list .what { flex: 1; color: #1f2937; }
+.list .case-tag {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.02em;
+  text-transform: uppercase; color: #6d28d9; background: #f5f3ff;
+  padding: 1px 6px; border-radius: 3px; margin-right: 4px;
+}
+.list .source-tag {
+  font-size: 9px; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; padding: 1px 5px; border-radius: 3px;
+  margin-right: 4px;
+}
+.list .source-tag.src-Deadlines { color: #b91c1c; background: #fef2f2; }
+.list .source-tag.src-User      { color: #0e7490; background: #ecfeff; }
+
+/* Overview: side-by-side events + tasks preview */
+.overview-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 640px) { .overview-split { grid-template-columns: 1fr; } }
+.overview-split h4.sub {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; color: #64748b;
+  margin: 0 0 6px; padding-bottom: 4px; border-bottom: 1px solid #e5e7eb;
+}
+.list.compact li { padding: 4px 0; font-size: 12.5px; }
+.list.compact .when { min-width: 58px; font-size: 11px; }
+
+.loading, .empty { color: #94a3b8; font-size: 12px; font-style: italic; padding: 8px 0; }
+
+.todos-cta {
+  background: #fffbeb; border: 1px dashed #fcd34d; border-radius: 6px;
+  padding: 10px 12px; color: #92400e; font-size: 12px;
+}
+.todos-cta strong { color: #78350f; }
+.todos-cta button {
+  margin-top: 6px;
+  background: #d97706; color: #fff; border: 0;
+  padding: 5px 10px; border-radius: 4px; font-size: 12px; font-weight: 600;
+}
+
+.cases-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin: 10px 0 10px;
+}
+.cases-header h2 { font-size: 15px; color: #0f172a; letter-spacing: 0.04em; text-transform: uppercase; }
+.cases-header .filter { display: flex; gap: 6px; flex-wrap: wrap; }
+.cases-header .filter button {
+  background: #f1f5f9; border: 1px solid #e2e8f0; color: #334155;
+  padding: 4px 10px; border-radius: 999px; font-size: 12px;
+}
+.cases-header .filter button.active {
+  background: #1e40af; color: #fff; border-color: #1e40af;
+}
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color 0.12s, box-shadow 0.12s, transform 0.12s;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.card:hover {
+  border-color: #1e40af;
+  box-shadow: 0 2px 8px rgba(30,64,175,0.09);
+}
+.card .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.card .caption { font-weight: 600; color: #0f172a; font-size: 14px; line-height: 1.35; }
+.card .billing { font-size: 11px; color: #64748b; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.card .court { font-size: 12px; color: #475569; }
+.card .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; }
+.card .row .label { color: #64748b; text-transform: uppercase; font-size: 10px; letter-spacing: 0.05em; }
+.card .deadline { color: #1f2937; font-variant-numeric: tabular-nums; }
+.card .next-block { font-size: 12px; }
+.card .next-block .label { color: #64748b; text-transform: uppercase; font-size: 10px; letter-spacing: 0.05em; }
+.next-list { margin: 3px 0 0; padding-left: 16px; color: #1f2937; }
+.next-list li { margin: 1px 0; line-height: 1.4; }
+.next-list .nd { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Phase badges */
+.badge {
+  display: inline-block;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
+  padding: 3px 8px; border-radius: 999px; text-transform: uppercase;
+  white-space: nowrap;
+}
+.phase-pleading       { background: #fef3c7; color: #92400e; }
+.phase-discovery      { background: #dbeafe; color: #1e40af; }
+.phase-certification  { background: #e0e7ff; color: #3730a3; }
+.phase-dispositive    { background: #fae8ff; color: #86198f; }
+.phase-settlement     { background: #dcfce7; color: #166534; }
+.phase-appeal         { background: #fee2e2; color: #991b1b; }
+.phase-trial          { background: #fed7aa; color: #9a3412; }
+.phase-prefiling      { background: #f1f5f9; color: #475569; }
+.phase-default        { background: #f1f5f9; color: #475569; }
+
+.drill-icons { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+.drill-icons .pill {
+  background: #f8fafc; border: 1px solid #e2e8f0;
+  color: #475569; font-size: 10px; font-weight: 500;
+  padding: 3px 7px; border-radius: 999px;
+}
+.drill-icons .pill strong { color: #1f2937; font-weight: 700; }
+
+/* Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(15,23,42,0.45);
+  display: none; align-items: center; justify-content: center;
+  z-index: 100; padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: #fff; border-radius: 10px; max-width: 780px; width: 100%;
+  max-height: 90vh; overflow: auto;
+  box-shadow: 0 24px 48px rgba(15,23,42,0.25);
+}
+.modal-hd {
+  padding: 16px 20px 12px; border-bottom: 1px solid #e5e7eb;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  position: sticky; top: 0; background: #fff; z-index: 2;
+}
+.modal-hd .case-title { font-size: 17px; font-weight: 600; color: #0f172a; line-height: 1.3; }
+.modal-hd .case-sub { font-size: 12px; color: #64748b; margin-top: 3px; }
+.modal-hd .close {
+  background: #f1f5f9; border: 0; width: 28px; height: 28px; border-radius: 50%;
+  font-size: 16px; color: #64748b; line-height: 1;
+}
+.modal-hd .close:hover { background: #e2e8f0; color: #1f2937; }
+
+.modal-tabs {
+  display: flex; gap: 2px; padding: 0 20px;
+  border-bottom: 1px solid #e5e7eb;
+  overflow-x: auto; scrollbar-width: none;
+  position: sticky; top: 60px; background: #fff; z-index: 1;
+}
+.modal-tabs::-webkit-scrollbar { display: none; }
+.modal-tabs button {
+  background: none; border: 0; padding: 10px 12px;
+  font-size: 13px; color: #64748b; font-weight: 500;
+  border-bottom: 2px solid transparent; white-space: nowrap;
+}
+.modal-tabs button.active { color: #1e40af; border-bottom-color: #1e40af; font-weight: 600; }
+.modal-tabs button:hover:not(.active) { color: #1f2937; }
+
+.modal-body { padding: 16px 20px 20px; }
+.modal-section { margin-bottom: 14px; }
+.modal-section h3 {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: #64748b; margin-bottom: 6px;
+}
+.kv { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; font-size: 13px; }
+.kv .k { color: #64748b; }
+.kv .v { color: #1f2937; }
+
+.person-list { display: flex; flex-direction: column; gap: 8px; }
+.person {
+  border: 1px solid #e5e7eb; border-radius: 6px; padding: 9px 11px;
+  background: #fafbfc;
+}
+.person .name { font-weight: 600; color: #0f172a; font-size: 13px; }
+.person .role { color: #475569; font-size: 12px; margin-top: 1px; }
+.person .represents {
+  color: #475569; font-size: 12px; margin-top: 4px;
+  padding: 3px 7px; background: #eef2ff; color: #3730a3;
+  border-radius: 4px; display: inline-block; font-weight: 500;
+}
+.person .contact { color: #334155; font-size: 12px; margin-top: 5px; line-height: 1.5; }
+.person .contact a { color: #1d4ed8; }
+.person .contact.missing { color: #b45309; font-style: italic; }
+.person .source { color: #94a3b8; font-size: 11px; margin-top: 4px; font-style: italic; }
+.priority { }
+.priority.p1 { color: #991b1b; font-weight: 600; }
+.priority.p2 { color: #9a3412; font-weight: 500; }
+.priority.p3 { color: #1e40af; }
+.overdue { color: #991b1b; font-weight: 700; }
+
+.doc-list { display: flex; flex-direction: column; gap: 4px; }
+.doc {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border: 1px solid #e5e7eb; border-radius: 5px;
+  background: #fafbfc; font-size: 13px; color: #1f2937;
+}
+.doc .icon {
+  width: 22px; height: 22px; flex-shrink: 0; border-radius: 4px;
+  background: #fee2e2; color: #991b1b; font-size: 10px;
+  font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.doc .icon.md { background: #dbeafe; color: #1e40af; }
+.doc .name { flex: 1; word-break: break-word; }
+.doc .copy {
+  background: #eef2ff; border: 0; color: #3730a3;
+  font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px;
+}
+.doc .copy:hover { background: #e0e7ff; }
+
+.empty-section {
+  color: #94a3b8; font-size: 12px; font-style: italic;
+  padding: 8px 10px; background: #f8fafc; border-radius: 5px;
+  border: 1px dashed #e2e8f0;
+}
+
+.themes { display: flex; flex-wrap: wrap; gap: 6px; }
+.themes .theme {
+  font-size: 12px; background: #ecfeff; color: #155e75;
+  padding: 4px 9px; border-radius: 4px; border: 1px solid #cffafe;
+}
+
+.footnote { font-size: 11px; color: #94a3b8; margin-top: 18px; text-align: center; }
+.footnote a { color: #64748b; }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+  background: #0f172a; color: #fff; padding: 8px 14px;
+  border-radius: 6px; font-size: 12px; z-index: 200;
+  opacity: 0; transition: opacity 0.2s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; }
+.ob-link { font-size: 11px; color: #6d28d9; white-space: nowrap; margin-left: 2px; }
+</style>
+
+<div class="wrap">
+
+<header class="top">
+  <div class="title">
+    <h1>{{DASHBOARD_TITLE}}</h1>
+    <div class="sub"><span id="case-count">—</span> active matters · {{FIRM_NAME}}</div>
+  </div>
+  <div class="meta">
+    <div class="date" id="today">—</div>
+    <div>Updated live from case files &amp; Google Calendar</div>
+  </div>
+</header>
+
+<section class="grid-top">
+  <div class="panel">
+    <h2>
+      <span>This Week — Calendar <span class="count" id="cal-count">…</span></span>
+      <button class="see-all" id="see-all-events">See all upcoming →</button>
+    </h2>
+    <ul class="list" id="cal-week"><li class="loading">Loading calendar events…</li></ul>
+  </div>
+  <div class="panel">
+    <h2>
+      <span>This Week — To-Dos <span class="count" id="todo-count">—</span></span>
+      <button class="see-all" id="see-all-todos">See all tasks →</button>
+    </h2>
+    <div id="todo-body"></div>
+  </div>
+</section>
+
+<div class="cases-header">
+  <h2>Cases</h2>
+  <div class="filter" id="filter">
+    <button class="active" data-filter="all">All</button>
+    <button data-filter="active">Active Litigation</button>
+    <button data-filter="settlement">Settlement</button>
+    <button data-filter="appeal">Appeal</button>
+    <button data-filter="prefiling">Pre-Filing</button>
+  </div>
+</div>
+
+<div class="cards" id="cards"></div>
+
+<p class="footnote">
+  Case data from <code>Claude Cases</code> folder · Calendar from Google Calendar (Deadlines + {{USER_CAL_LABEL}}) · Click any card for details.
+</p>
+</div>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-hd">
+      <div>
+        <div class="case-title" id="m-title"></div>
+        <div class="case-sub" id="m-sub"></div>
+      </div>
+      <button class="close" id="m-close" aria-label="Close">×</button>
+    </div>
+    <div class="modal-tabs" id="m-tabs"></div>
+    <div class="modal-body" id="m-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// =================================================================
+// CONNECTOR BRIDGE (claude.ai): routes live-data calls through the
+// page's `mcp` capability to the viewer's Google Calendar and Todoist
+// connectors. Returns results in the shape parseMcpResult() expects.
+// =================================================================
+// Connector display names as they appear in the page's `mcp` capability
+// declaration (set at build time from the artifact-capabilities roster).
+const GCAL_SERVER = "{{GCAL_SERVER}}";
+const TODOIST_SERVER = "{{TODOIST_SERVER}}";
+let _mcpPromise = null;
+function getMcp() {
+  if (_mcpPromise) return _mcpPromise;
+  _mcpPromise = (async () => {
+    for (let i = 0; i < 50 && !(window.claude && typeof window.claude.use === "function"); i++) {
+      await new Promise(r => setTimeout(r, 100));
+    }
+    if (!(window.claude && typeof window.claude.use === "function")) return null;
+    try { return await window.claude.use("mcp"); } catch (e) { return null; }
+  })();
+  return _mcpPromise;
+}
+function _mcpRoute(toolConst) {
+  if (toolConst === GCAL_TOOL) return [GCAL_SERVER, "list_events"];
+  if (toolConst === TODOIST_FIND_TASKS) return [TODOIST_SERVER, "find-tasks"];
+  if (toolConst === TODOIST_FIND_BY_DATE) return [TODOIST_SERVER, "find-tasks-by-date"];
+  throw new Error("Unknown connector tool: " + toolConst);
+}
+function _normalizeMcp(r) {
+  let p = (r && typeof r === "object" && "payload" in r) ? r.payload : r;
+  if (typeof p === "string") { try { p = JSON.parse(p); } catch (e) { p = {}; } }
+  if (p && typeof p === "object") {
+    if (p.structuredContent) return { structuredContent: p.structuredContent };
+    if (Array.isArray(p.content)) return p;
+  }
+  return { structuredContent: p || {} };
+}
+async function callMcp(toolConst, args) {
+  const [server, tool] = _mcpRoute(toolConst);
+  const mcp = await getMcp();
+  if (!mcp) throw new Error("Live calendar and Todoist data needs connector access. Open this dashboard on claude.ai while signed in, and allow Google Calendar and Todoist for this page.");
+  try {
+    return _normalizeMcp(await mcp.callTool(server, tool, args));
+  } catch (err) {
+    if (err instanceof TypeError && typeof mcp.server === "function") {
+      const srv = await mcp.server(server);
+      return _normalizeMcp(await srv[tool](args));
+    }
+    throw new Error((err && (err.message || err.code)) || String(err));
+  }
+}
+</script>
+<script>
+// =================================================================
+// DATA: extracted from Claude Cases folder (as of today)
+// =================================================================
+{{CASES_ARRAY}}
+
+// =================================================================
+// NEXT ITEMS: short dated bullets; past-dated items hide automatically
+// =================================================================
+function nextItemsHtml(c) {
+  const its = c.next_items || [];
+  const t0 = new Date(); t0.setHours(0,0,0,0);
+  const live = its.filter(it => {
+    if (!it.date) return true;
+    const m = it.date.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return new Date(+m[1], +m[2]-1, +m[3]) >= t0;
+  });
+  if (!live.length) return "—";
+  return `<ul class="next-list">${live.map(it => {
+    let d = "";
+    if (it.date) {
+      const m = it.date.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      const dt = new Date(+m[1], +m[2]-1, +m[3]);
+      const o = { month: "short", day: "numeric" };
+      if (dt.getFullYear() !== t0.getFullYear()) o.year = "numeric";
+      d = `<span class="nd">${dt.toLocaleDateString("en-US", o)}</span> `;
+    }
+    return `<li>${d}${esc(it.text)}</li>`;
+  }).join("")}</ul>`;
+}
+
+// =================================================================
+// DETAIL BULLETS: modal Status + Deadline notes. Each item is
+// { text, file?, label? }; `file` is a path from the Claude Cases vault
+// root and opens in Obsidian. A plain string still renders (legacy).
+// =================================================================
+const OBSIDIAN_VAULT = "Claude Cases";
+function obsidianHref(file) {
+  return "obsidian://open?vault=" + encodeURIComponent(OBSIDIAN_VAULT) + "&file=" + encodeURIComponent(file);
+}
+function detailBulletsHtml(items) {
+  if (!items || (Array.isArray(items) && !items.length)) return "—";
+  if (!Array.isArray(items)) return `<p>${items}</p>`;
+  return `<ul class="next-list">${items.map(it => {
+    const label = it.label || String(it.file || "").split("/").pop().replace(/\.md$/i, "");
+    const link = it.file
+      ? ` <a class="ob-link" href="${esc(obsidianHref(it.file))}" target="_blank" rel="noopener" title="${esc(it.file)}">↗ ${esc(label)}</a>`
+      : "";
+    return `<li>${esc(it.text)}${link}</li>`;
+  }).join("")}</ul>`;
+}
+
+// =================================================================
+// PHASE CLASSIFIER + TODAY
+// =================================================================
+function phaseBadgeClass(c) { return "badge phase-" + (c || "default"); }
+
+const today = new Date();
+document.getElementById("today").textContent = today.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric", year: "numeric" });
+document.getElementById("case-count").textContent = CASES.length;
+
+// =================================================================
+// RENDER CASE CARDS
+// =================================================================
+const cardsEl = document.getElementById("cards");
+function renderCards(filter) {
+  const visible = CASES.filter(c => {
+    if (filter === "all") return true;
+    if (filter === "active") return !["settlement","appeal","prefiling"].includes(c.phase_class);
+    return c.phase_class === filter;
+  });
+  cardsEl.innerHTML = visible.map(c => `
+    <div class="card" data-short="${c.short_name}">
+      <div class="card-top">
+        <div class="caption">${c.caption}</div>
+        <div class="billing">${c.billing_ref}</div>
+      </div>
+      <div class="court">${c.court}</div>
+      <div class="row">
+        <span class="${phaseBadgeClass(c.phase_class)}">${c.phase}</span>
+      </div>
+      <div class="next-block">
+        <span class="label">Next</span>
+        ${nextItemsHtml(c)}
+      </div>
+      <div class="drill-icons">
+        <span class="pill"><strong>${c.clients.length}</strong> client${c.clients.length === 1 ? "" : "s"}</span>
+        <span class="pill"><strong>${c.co_counsel.length}</strong> co-counsel</span>
+        <span class="pill"><strong>${c.experts.length}</strong> expert${c.experts.length === 1 ? "" : "s"}</span>
+        <span class="pill"><strong>${c.defense_counsel.length}</strong> defense</span>
+        <span class="pill"><strong>${c.court_procedures_files.length}</strong> procedure${c.court_procedures_files.length === 1 ? "" : "s"}</span>
+      </div>
+    </div>
+  `).join("");
+
+  cardsEl.querySelectorAll(".card").forEach(el => {
+    el.addEventListener("click", () => openModal(el.dataset.short));
+  });
+}
+renderCards("all");
+
+document.getElementById("filter").addEventListener("click", e => {
+  const b = e.target.closest("button[data-filter]");
+  if (!b) return;
+  document.querySelectorAll("#filter button").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  renderCards(b.dataset.filter);
+});
+
+// =================================================================
+// MODAL WITH TABS
+// =================================================================
+const modal = document.getElementById("modal");
+const mTitle = document.getElementById("m-title");
+const mSub = document.getElementById("m-sub");
+const mTabs = document.getElementById("m-tabs");
+const mBody = document.getElementById("m-body");
+document.getElementById("m-close").addEventListener("click", closeModal);
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+function closeModal() { modal.classList.remove("open"); }
+
+const TABS = [
+  { id: "overview", label: "Overview" },
+  { id: "tasks", label: "Tasks" },
+  { id: "events", label: "Events" },
+  { id: "judge", label: "Judge" },
+  { id: "clients", label: "Clients" },
+  { id: "cocounsel", label: "Co-Counsel" },
+  { id: "experts", label: "Experts" },
+  { id: "defense", label: "Defense" },
+  { id: "procedures", label: "Procedures" }
+];
+
+let currentCaseName = null;
+let currentTab = "overview";
+
+function openModal(shortName) {
+  const c = CASES.find(x => x.short_name === shortName);
+  if (!c) return;
+  currentCaseName = shortName;
+  currentTab = "overview";
+  mTitle.textContent = c.caption;
+  mSub.innerHTML =
+    `<span class="${phaseBadgeClass(c.phase_class)}">${c.phase}</span>` +
+    ` &nbsp;·&nbsp; ${c.court} &nbsp;·&nbsp; Case No. ${c.case_no} &nbsp;·&nbsp; Billing ${c.billing_ref}`;
+  mTabs.innerHTML = TABS.map(t => `<button data-tab="${t.id}" class="${t.id === currentTab ? "active" : ""}">${t.label}</button>`).join("");
+  mTabs.querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => {
+      currentTab = b.dataset.tab;
+      mTabs.querySelectorAll("button").forEach(x => x.classList.toggle("active", x.dataset.tab === currentTab));
+      renderTab(c, currentTab);
+    });
+  });
+  renderTab(c, "overview");
+  modal.classList.add("open");
+}
+
+function esc(s) {
+  if (s == null) return "";
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+}
+function mailLinks(emailStr) {
+  if (!emailStr || emailStr === "{verify}") return esc(emailStr || "");
+  return emailStr.split(/[;,]\s*/).map(e => {
+    const t = e.trim();
+    if (!t || t === "{verify}") return esc(t);
+    return `<a href="mailto:${esc(t)}">${esc(t)}</a>`;
+  }).join("; ");
+}
+function telLink(phoneStr) {
+  if (!phoneStr || phoneStr === "{verify}") return esc(phoneStr || "");
+  const digits = phoneStr.replace(/[^0-9+]/g, "");
+  return `<a href="tel:${digits}">${esc(phoneStr)}</a>`;
+}
+function person(p) {
+  const bits = [];
+  if (p.firm && p.attorneys && p.attorneys.length) {
+    bits.push(`<div class="name">${esc(p.firm)}</div>`);
+    bits.push(`<div class="role">${p.attorneys.map(esc).join(" · ")}</div>`);
+  } else if (p.firm) {
+    bits.push(`<div class="name">${esc(p.firm)}</div>`);
+  } else {
+    bits.push(`<div class="name">${esc(p.name || "(unnamed)")}</div>`);
+    if (p.role) bits.push(`<div class="role">${esc(p.role)}</div>`);
+  }
+  if (p.represents) bits.push(`<div class="represents">Represents: ${esc(p.represents)}</div>`);
+  // Structured contact (new format)
+  const hasStructured = p.address || p.phone || p.fax || p.email;
+  if (hasStructured) {
+    const rows = [];
+    if (p.address) rows.push(esc(p.address));
+    const comms = [];
+    if (p.phone) comms.push(`Tel: ${telLink(p.phone)}`);
+    if (p.fax) comms.push(`Fax: ${esc(p.fax)}`);
+    if (comms.length) rows.push(comms.join(" · "));
+    if (p.email) rows.push(mailLinks(p.email));    bits.push(`<div class="contact">${rows.join("<br>")}</div>`);
+  } else if (p.contact) {
+    bits.push(`<div class="contact">${esc(p.contact)}</div>`);
+  } else {
+    bits.push(`<div class="contact missing">Contact info not in files — {verify}</div>`);
+  }
+  if (p.source) bits.push(`<div class="source">Source: ${esc(p.source)}</div>`);
+  return `<div class="person">${bits.join("")}</div>`;
+}
+
+function personList(arr, emptyMsg) {
+  if (!arr || !arr.length) return `<div class="empty-section">${emptyMsg}</div>`;
+  return `<div class="person-list">${arr.map(person).join("")}</div>`;
+}
+
+function docList(files, basePath) {
+  if (!files || !files.length) return `<div class="empty-section">No local rules or judge's procedures filed yet. Drop PDFs into <code>${basePath}</code>.</div>`;
+  return `<div class="doc-list">${files.map(f => {
+    const isMd = f.toLowerCase().endsWith(".md");
+    const full = basePath + "\\" + f;
+    return `<div class="doc">
+      <div class="icon ${isMd ? "md" : ""}">${isMd ? "MD" : "PDF"}</div>
+      <div class="name">${f}</div>
+      <button class="copy" data-path="${full.replace(/"/g,'&quot;')}">Copy path</button>
+    </div>`;
+  }).join("")}</div>`;
+}
+
+function renderTab(c, tab) {
+  const basePath = `Claude Cases\\${c.short_name}\\court-procedures`;
+  switch (tab) {
+    case "overview":
+      renderCaseOverview(c);
+      break;
+    case "judge":
+      mBody.innerHTML = `
+        <div class="modal-section"><h3>Judge</h3>
+          <div class="kv">
+            <div class="k">Name</div><div class="v">${c.judge.name || "—"}</div>
+            <div class="k">Court</div><div class="v">${c.judge.court || "—"}</div>
+            <div class="k">Dept./Div.</div><div class="v">${c.judge.dept || "—"}</div>
+          </div>
+        </div>
+        <div class="modal-section"><h3>Notes</h3>
+          <p>${c.judge.notes || '<span class="empty-section">No procedural notes captured.</span>'}</p>
+        </div>
+        <div class="modal-section"><h3>Local Rules &amp; Procedures (files)</h3>
+          ${docList(c.court_procedures_files, basePath)}
+        </div>`;
+      break;
+    case "clients":
+      mBody.innerHTML = `<div class="modal-section"><h3>Named Plaintiffs / Clients</h3>
+        ${personList(c.clients, "No clients listed.")}</div>`;
+      break;
+    case "cocounsel":
+      mBody.innerHTML = `<div class="modal-section"><h3>Co-Counsel (besides {{FIRM_NAME}})</h3>
+        ${personList(c.co_counsel, "No co-counsel listed — {{FIRM_NAME}} is sole counsel of record (or co-counsel info is not captured in the case files).")}</div>`;
+      break;
+    case "experts":
+      mBody.innerHTML = `<div class="modal-section"><h3>Experts</h3>
+        ${personList(c.experts, "No experts retained (or not yet captured in the case files).")}</div>`;
+      break;
+    case "defense":
+      mBody.innerHTML = `<div class="modal-section"><h3>Defense Counsel</h3>
+        ${personList(c.defense_counsel, "Defense counsel not captured in the case files.")}</div>`;
+      break;
+    case "procedures":
+      mBody.innerHTML = `
+        <div class="modal-section"><h3>Local Rules &amp; Judge's Procedures</h3>
+          ${docList(c.court_procedures_files, basePath)}
+        </div>
+        <div class="modal-section"><h3>Tip</h3>
+          <p style="font-size:12px;color:#64748b;">Click <em>Copy path</em> on any file to copy its location, then paste into Windows Explorer to open.</p>
+        </div>`;
+      break;
+    case "tasks":
+      renderCaseTasks(c);
+      break;
+    case "events":
+      renderCaseEvents(c);
+      break;
+  }
+  // wire up copy buttons
+  mBody.querySelectorAll(".doc .copy").forEach(btn => {
+    btn.addEventListener("click", async e => {
+      e.stopPropagation();
+      try {
+        await navigator.clipboard.writeText(btn.dataset.path);
+        showToast("Path copied to clipboard");
+      } catch {
+        showToast("Copy failed — select the filename manually");
+      }
+    });
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window.__toastT);
+  window.__toastT = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+// =================================================================
+// Per-case Tasks + Events renderers (called from modal)
+// =================================================================
+async function renderCaseTasks(c) {
+  mBody.innerHTML = `<div class="modal-section"><h3>Open Todoist Tasks — ${esc(c.short_name)}</h3>
+    <div class="loading">Loading tasks…</div></div>`;
+  const pid = CASE_TODOIST_MAP[c.short_name];
+  if (!pid) {
+    mBody.innerHTML = `<div class="modal-section"><h3>Open Todoist Tasks</h3>
+      <div class="empty-section">No Todoist project mapped for ${esc(c.short_name)}.</div></div>`;
+    return;
+  }
+  try {
+    const tasks = [];
+    let cursor = null;
+    let safety = 0;
+    do {
+      const args = { projectId: pid, limit: 100 };
+      if (cursor) args.cursor = cursor;
+      const res = await callMcp(TODOIST_FIND_TASKS, args);
+      const raw = parseMcpResult(res);
+      (raw.tasks || []).forEach(t => tasks.push(t));
+      cursor = raw.nextCursor || null;
+      safety++;
+    } while (cursor && safety < 10);
+
+    // Bail if user switched tabs while loading
+    if (currentTab !== "tasks" || currentCaseName !== c.short_name) return;
+    if (!tasks.length) {
+      mBody.innerHTML = `<div class="modal-section"><h3>Open Todoist Tasks — ${esc(c.short_name)}</h3>
+        <div class="empty-section">No open tasks in this project.</div></div>`;
+      return;
+    }
+    // Split into overdue, this week, later, undated
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const weekEnd = new Date(today.getTime() + 7 * 86400000);
+    const buckets = { overdue: [], week: [], later: [], undated: [] };
+    tasks.forEach(t => {
+      if (!t.dueDate) { buckets.undated.push(t); return; }
+      const dt = parseTaskDate(t.dueDate);
+      const dd = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
+      if (dd < today) buckets.overdue.push(t);
+      else if (dd < weekEnd) buckets.week.push(t);
+      else buckets.later.push(t);
+    });
+    const byDate = (a, b) => (parseTaskDate(a.dueDate || 0)).getTime() - (parseTaskDate(b.dueDate || 0)).getTime();
+    buckets.overdue.sort(byDate);
+    buckets.week.sort(byDate);
+    buckets.later.sort(byDate);
+
+    const renderList = arr => arr.map(t => {
+      const dateText = formatTaskDate(t.dueDate);
+      const isOverdue = dateText.startsWith("OVERDUE");
+      return `<li>
+        <span class="when ${isOverdue ? "overdue" : ""}">${esc(dateText)}</span>
+        <span class="what"><span class="priority ${priorityClass(t.priority)}">${esc(priorityLabel(t.priority))}${esc(t.content)}</span>${t.description ? `<div style="color:#64748b;font-size:11px;margin-top:2px">${esc(t.description.slice(0,180))}${t.description.length>180?"…":""}</div>` : ""}</span>
+      </li>`;
+    }).join("");
+
+    const section = (title, arr) => arr.length
+      ? `<div class="modal-section"><h3>${title} <span style="color:#94a3b8;font-weight:500">(${arr.length})</span></h3><ul class="list">${renderList(arr)}</ul></div>`
+      : "";
+
+    const totalCount = tasks.length;
+    mBody.innerHTML = `
+      <div class="modal-section">
+        <h3>Open Todoist Tasks — ${esc(c.short_name)} <span style="color:#94a3b8;font-weight:500">(${totalCount} total)</span></h3>
+      </div>
+      ${section("Overdue", buckets.overdue)}
+      ${section("This Week", buckets.week)}
+      ${section("Later", buckets.later)}
+      ${section("No Due Date", buckets.undated)}
+    `;
+  } catch (err) {
+    mBody.innerHTML = `<div class="modal-section"><h3>Open Todoist Tasks</h3>
+      <div class="empty-section">Couldn't load tasks: ${esc(err.message || String(err))}</div></div>`;
+  }
+}
+
+async function renderCaseEvents(c) {
+  mBody.innerHTML = `<div class="modal-section"><h3>Upcoming Events — ${esc(c.short_name)}</h3>
+    <div class="loading">Loading events…</div></div>`;
+  const evs = await loadAllUpcoming();
+  if (currentTab !== "events" || currentCaseName !== c.short_name) return;
+  if (evs.error) {
+    mBody.innerHTML = `<div class="modal-section"><h3>Upcoming Events</h3>
+      <div class="empty-section">Couldn't load calendar: ${esc(evs.error)}</div></div>`;
+    return;
+  }
+  // Match events to this case via the same caseFromText matcher used in the top-line
+  const matches = evs.filter(e => caseFromText((e.summary || "") + " " + (e.description || "")) === c.short_name);
+  if (!matches.length) {
+    mBody.innerHTML = `<div class="modal-section">
+        <h3>Upcoming Events — ${esc(c.short_name)}</h3>
+        <div class="empty-section">No events tagged for this case in the next 120 days. (Events are matched against the Deadlines and {{USER_CAL_LABEL}} calendars by case keywords in the title/description — if an event is missing, add the case keyword to the event.)</div>
+      </div>`;
+    return;
+  }
+  const list = matches.map(e => {
+    const srcHtml = e.source ? `<span class="source-tag src-${e.source}">${e.source === "Deadlines" ? "DL" : USER_CAL_LABEL}</span>` : "";
+    return `<li>
+    <span class="when">${formatDateCell(e.start, e.allDay)}</span>
+    <span class="what">${srcHtml}${esc(e.summary)}${e.description ? `<div style="color:#64748b;font-size:11px;margin-top:2px">${esc(e.description.slice(0,200))}${e.description.length>200?"…":""}</div>` : ""}</span>
+  </li>`;
+  }).join("");
+  mBody.innerHTML = `<div class="modal-section">
+    <h3>Upcoming Events — ${esc(c.short_name)} <span style="color:#94a3b8;font-weight:500">(${matches.length})</span></h3>
+    <ul class="list">${list}</ul>
+  </div>`;
+}
+
+// Render the Overview tab — Status + Key Facts + previews of next events/tasks.
+async function renderCaseOverview(c) {
+  // Immediate render of the static part + a loading slot for Upcoming.
+  mBody.innerHTML = `
+    <div class="modal-section">
+      <h3>Status</h3>
+      ${detailBulletsHtml(c.status_summary)}
+    </div>
+    <div class="modal-section">
+      <h3>Key Facts</h3>
+      <div class="kv">
+        <div class="k">Phase</div><div class="v">${c.phase}</div>
+        <div class="k">Next</div><div class="v">${nextItemsHtml(c)}</div>
+        <div class="k">Deadline notes</div><div class="v">${detailBulletsHtml(c.next_deadline)}</div>
+      </div>
+    </div>
+    <div class="modal-section" id="overview-upcoming">
+      <h3>Upcoming</h3>
+      <div class="overview-split">
+        <div><h4 class="sub">Next events</h4><div class="loading">Loading events…</div></div>
+        <div><h4 class="sub">Next tasks</h4><div class="loading">Loading tasks…</div></div>
+      </div>
+    </div>`;
+
+  // Fetch events (cached, shared with top-line) and this case's Todoist tasks in parallel.
+  const pid = CASE_TODOIST_MAP[c.short_name];
+  const eventsP = loadAllUpcoming();
+  const tasksP = pid ? (async () => {
+    const out = [];
+    let cursor = null;
+    let safety = 0;
+    try {
+      do {
+        const args = { projectId: pid, limit: 100 };
+        if (cursor) args.cursor = cursor;
+        const res = await callMcp(TODOIST_FIND_TASKS, args);
+        const raw = parseMcpResult(res);
+        (raw.tasks || []).forEach(t => out.push(t));
+        cursor = raw.nextCursor || null;
+        safety++;
+      } while (cursor && safety < 10);
+      return out;
+    } catch (err) {
+      return { error: err.message || String(err) };
+    }
+  })() : Promise.resolve([]);
+
+  const [evs, tasks] = await Promise.all([eventsP, tasksP]);
+
+  // Bail if user navigated away mid-fetch.
+  if (currentTab !== "overview" || currentCaseName !== c.short_name) return;
+  const host = document.getElementById("overview-upcoming");
+  if (!host) return;
+
+  // Filter events to this case — same matcher as the Events tab.
+  let eventsHtml;
+  if (!evs || evs.error) {
+    eventsHtml = `<div class="empty-section">Couldn't load calendar${evs && evs.error ? `: ${esc(evs.error)}` : ""}.</div>`;
+  } else {
+    const caseEvents = evs
+      .filter(e => caseFromText((e.summary || "") + " " + (e.description || "")) === c.short_name)
+      .slice(0, 5);
+    eventsHtml = caseEvents.length
+      ? `<ul class="list compact">${caseEvents.map(e => {
+          const srcHtml = e.source ? `<span class="source-tag src-${e.source}">${e.source === "Deadlines" ? "DL" : USER_CAL_LABEL}</span>` : "";
+          return `<li><span class="when">${formatDateCell(e.start, e.allDay)}</span><span class="what">${srcHtml}${esc(e.summary)}</span></li>`;
+        }).join("")}</ul>`
+      : `<div class="empty-section">No upcoming events tagged for this case.</div>`;
+  }
+
+  // Top 5 upcoming tasks (soonest due date first, then undated).
+  let tasksHtml;
+  if (tasks && tasks.error) {
+    tasksHtml = `<div class="empty-section">Couldn't load tasks: ${esc(tasks.error)}</div>`;
+  } else if (!pid) {
+    tasksHtml = `<div class="empty-section">No Todoist project mapped for this case.</div>`;
+  } else if (!tasks.length) {
+    tasksHtml = `<div class="empty-section">No open tasks in the Todoist project.</div>`;
+  } else {
+    const dated = tasks.filter(t => t.dueDate).sort((a, b) =>
+      parseTaskDate(a.dueDate).getTime() - parseTaskDate(b.dueDate).getTime());
+    const undated = tasks.filter(t => !t.dueDate);
+    const topTasks = [...dated, ...undated].slice(0, 5);
+    tasksHtml = `<ul class="list compact">${topTasks.map(t => {
+      const dateText = formatTaskDate(t.dueDate);
+      const isOverdue = dateText.startsWith("OVERDUE");
+      return `<li><span class="when ${isOverdue ? "overdue" : ""}">${esc(dateText)}</span><span class="what"><span class="priority ${priorityClass(t.priority)}">${esc(priorityLabel(t.priority))}</span>${esc(t.content)}</span></li>`;
+    }).join("")}</ul>`;
+  }
+
+  host.innerHTML = `
+    <h3>Upcoming</h3>
+    <div class="overview-split">
+      <div><h4 class="sub">Next events</h4>${eventsHtml}</div>
+      <div><h4 class="sub">Next tasks</h4>${tasksHtml}</div>
+    </div>`;
+}
+
+// =================================================================
+// CASE TAG MATCHER — for calendar events
+// =================================================================
+// Map short calendar prefixes → case short_name for tagging events.
+// Heuristic: check against case short_name, caption, and a few known tags.
+{{CASE_TAGS}}
+function caseFromText(txt) {
+  if (!txt) return null;
+  for (const t of CASE_TAGS) {
+    if (t.patterns.some(p => p.test(txt))) return t.short;
+  }
+  return null;
+}
+function shortLabel(sn) {
+  // Turn "Smith-v-Acme" → "Acme"
+  if (!sn) return null;
+  return sn.split("-v-")[1] || sn;
+}
+
+// =================================================================
+// CALENDAR FETCH (live via Google Calendar — Deadlines + {{USER_CAL_LABEL}})
+// =================================================================
+// Internal route keys for callMcp(); _mcpRoute() maps them to connector tools.
+const GCAL_TOOL = "gcal.list_events";
+{{CALENDARS_CONFIG}}
+const USER_CAL_LABEL = "{{USER_CAL_LABEL}}";
+const CALENDARS = [
+  { id: DEADLINES_CAL, source: "Deadlines" },
+  { id: USER_CAL,      source: "User" }
+];
+
+function startEndISO(start, end) {
+  const s = new Date(start);
+  return {
+    start: s,
+    label: s.toLocaleDateString("en-US", { month: "short", day: "numeric" })
+  };
+}
+
+// Parse a Google Calendar start/end value into a Date.
+// For all-day events, this MCP connector returns the date field as a full ISO string at
+// UTC midnight — e.g. "2026-04-27T00:00:00Z" — not the plain "2026-04-27" Google's native
+// API uses. `new Date("2026-04-27T00:00:00Z")` resolves to UTC midnight, which renders as
+// the PREVIOUS day in any timezone west of UTC (Apr 26 in Central Time).
+// Fix: for all-day events, extract just the YYYY-MM-DD portion and construct a Date in
+// local time so the displayed day matches what's on Google Calendar.
+function parseGCalDate(val, allDay) {
+  if (!val) return null;
+  if (allDay && typeof val === "string") {
+    const m = val.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+  }
+  return new Date(val);
+}
+
+function normalizeEvent(e) {
+  const start = e.start?.dateTime || e.start?.date || null;
+  const end = e.end?.dateTime || e.end?.date || null;
+  const allDay = !!e.start?.date;
+  return {
+    id: e.id,
+    summary: e.summary || "(no title)",
+    description: e.description || "",
+    start, end, allDay,
+    link: e.htmlLink,
+    startDate: parseGCalDate(start, allDay)
+  };
+}
+
+function formatDateCell(d, allDay) {
+  if (!d) return "—";
+  const dt = parseGCalDate(d, allDay);
+  const opts = allDay
+    ? { month: "short", day: "numeric" }
+    : { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" };
+  return dt.toLocaleDateString("en-US", opts) + (allDay ? "" : "");
+}
+
+function renderEvents(targetUl, events, maxDaysAhead) {
+  if (!events || !events.length) {
+    targetUl.innerHTML = '<li class="empty">No events in this window.</li>';
+    return 0;
+  }
+  const rows = events.map(e => {
+    const tag = caseFromText(e.summary + " " + e.description);
+    const tagHtml = tag ? `<span class="case-tag">${shortLabel(tag)}</span>` : "";
+    const srcHtml = e.source ? `<span class="source-tag src-${e.source}">${e.source === "Deadlines" ? "DL" : USER_CAL_LABEL}</span>` : "";
+    return `<li>
+      <span class="when">${formatDateCell(e.start, e.allDay)}</span>
+      <span class="what">${srcHtml}${tagHtml}${e.summary}</span>
+    </li>`;
+  });
+  targetUl.innerHTML = rows.join("");
+  return events.length;
+}
+
+async function fetchOneCalendarWindow(calendarId, source, daysAhead) {
+  const now = new Date();
+  const end = new Date(now.getTime() + daysAhead * 86400000);
+  const args = {
+    calendarId: calendarId,
+    startTime: now.toISOString(),
+    endTime: end.toISOString(),
+    orderBy: "startTime",
+    pageSize: 100
+  };
+  try {
+    const res = await callMcp(GCAL_TOOL, args);
+    if (res.isError) throw new Error("MCP error");
+    const raw = res.structuredContent || (res.content?.[0]?.text ? JSON.parse(res.content[0].text) : {});
+    const evs = (raw.events || []).map(e => {
+      const n = normalizeEvent(e);
+      n.source = source;
+      return n;
+    });
+    return evs;
+  } catch (err) {
+    return { error: err.message || String(err), source };
+  }
+}
+
+async function fetchDeadlinesWindow(daysAhead) {
+  // Fetch from all configured calendars in parallel and merge.
+  const results = await Promise.all(
+    CALENDARS.map(c => fetchOneCalendarWindow(c.id, c.source, daysAhead))
+  );
+  const merged = [];
+  const errors = [];
+  for (const r of results) {
+    if (r && r.error) errors.push(r);
+    else if (Array.isArray(r)) merged.push(...r);
+  }
+  // If every calendar errored, bubble up an error.
+  if (errors.length === CALENDARS.length) {
+    return { error: errors.map(e => `${e.source}: ${e.error}`).join("; ") };
+  }
+  // Deduplicate by id (events sometimes appear on multiple calendars).
+  const seen = new Set();
+  const dedup = [];
+  for (const e of merged) {
+    const key = e.id || (e.summary + "|" + e.start);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    dedup.push(e);
+  }
+  return dedup;
+}
+
+async function loadWeekEvents() {
+  const ul = document.getElementById("cal-week");
+  const countEl = document.getElementById("cal-count");
+  const res = await fetchDeadlinesWindow(7);
+  if (res.error) {
+    ul.innerHTML = `<li class="empty">Couldn't load calendar (${res.error}). Try reloading.</li>`;
+    countEl.textContent = "—";
+    return;
+  }
+  // sort by start
+  res.sort((a,b) => (a.startDate?.getTime() || 0) - (b.startDate?.getTime() || 0));
+  renderEvents(ul, res, 7);
+  countEl.textContent = res.length;
+}
+
+// Cache for "all upcoming"
+let _allEventsCache = null;
+async function loadAllUpcoming() {
+  if (_allEventsCache) return _allEventsCache;
+  const res = await fetchDeadlinesWindow(120); // next ~4 months
+  if (res.error) return res;
+  res.sort((a,b) => (a.startDate?.getTime() || 0) - (b.startDate?.getTime() || 0));
+  _allEventsCache = res;
+  return res;
+}
+
+// =================================================================
+// TODOIST FETCH (live via Todoist connector)
+// =================================================================
+const TODOIST_FIND_BY_DATE = "todoist.find-tasks-by-date";
+const TODOIST_FIND_TASKS = "todoist.find-tasks";
+
+// Map dashboard case short_name → Todoist project ID
+{{CASE_TODOIST_MAP}}
+const CASE_PROJECT_IDS = Object.values(CASE_TODOIST_MAP);
+const PROJECT_TO_CASE = Object.fromEntries(
+  Object.entries(CASE_TODOIST_MAP).map(([k, v]) => [v, k])
+);
+
+function parseMcpResult(res) {
+  if (res.isError) throw new Error(res.content?.[0]?.text || "MCP error");
+  return res.structuredContent || (res.content?.[0]?.text ? JSON.parse(res.content[0].text) : {});
+}
+
+// Parse a Todoist due date. Date-only values ("2026-10-19") must be read as LOCAL
+// midnight: `new Date("2026-10-19")` is UTC midnight, which renders as the previous
+// day (and flags today's tasks OVERDUE) anywhere west of UTC. Same issue as
+// parseGCalDate() above. Fixed 2026-10-19. Do not revert.
+function parseTaskDate(val) {
+  if (typeof val === "string") {
+    const m = val.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+  }
+  return new Date(val);
+}
+
+function formatTaskDate(dueDate) {
+  if (!dueDate) return "no date";
+  const dt = parseTaskDate(dueDate);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const taskDay = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
+  const hasTime = typeof dueDate === "string" && dueDate.includes("T");
+  const opts = hasTime
+    ? { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }
+    : { month: "short", day: "numeric" };
+  const base = dt.toLocaleDateString("en-US", opts);
+  if (taskDay < today) return `OVERDUE · ${base}`;
+  return base;
+}
+
+function priorityClass(p) {
+  if (p === "p1") return "p1";
+  if (p === "p2") return "p2";
+  if (p === "p3") return "p3";
+  return "";
+}
+function priorityLabel(p) {
+  if (p === "p1") return "P1 · ";
+  if (p === "p2") return "P2 · ";
+  if (p === "p3") return "P3 · ";
+  return "";
+}
+
+async function fetchTodoistWeek() {
+  try {
+    // Fetch overdue + next 7 days. We'll paginate if needed.
+    const all = [];
+    let cursor = null;
+    do {
+      const args = {
+        startDate: "today",
+        daysCount: 7,
+        overdueOption: "include-overdue",
+        limit: 100
+      };
+      if (cursor) args.cursor = cursor;
+      const res = await callMcp(TODOIST_FIND_BY_DATE, args);
+      const raw = parseMcpResult(res);
+      (raw.tasks || []).forEach(t => all.push(t));
+      cursor = raw.nextCursor || null;
+      if (all.length > 500) break; // safety cap
+    } while (cursor);
+    // Filter to case projects only
+    return all.filter(t => CASE_PROJECT_IDS.includes(t.projectId));
+  } catch (err) {
+    return { error: err.message || String(err) };
+  }
+}
+
+async function fetchTodoistAllCaseTasks() {
+  const results = [];
+  for (const [shortName, pid] of Object.entries(CASE_TODOIST_MAP)) {
+    try {
+      let cursor = null;
+      let safety = 0;
+      do {
+        const args = { projectId: pid, limit: 100 };
+        if (cursor) args.cursor = cursor;
+        const res = await callMcp(TODOIST_FIND_TASKS, args);
+        const raw = parseMcpResult(res);
+        (raw.tasks || []).forEach(t => results.push({ ...t, _short: shortName }));
+        cursor = raw.nextCursor || null;
+        safety++;
+      } while (cursor && safety < 10);
+    } catch (err) {
+      // Skip this project but record the error once
+      results._errors = results._errors || [];
+      results._errors.push(`${shortName}: ${err.message || err}`);
+    }
+  }
+  return results;
+}
+
+async function loadWeekTodos() {
+  const body = document.getElementById("todo-body");
+  const countEl = document.getElementById("todo-count");
+  body.innerHTML = `<div class="loading">Loading Todoist…</div>`;
+  const tasks = await fetchTodoistWeek();
+  if (tasks.error) {
+    body.innerHTML = `<ul class="list"><li class="empty">Couldn't load Todoist (${esc(tasks.error)}).</li></ul>`;
+    countEl.textContent = "—";
+    return;
+  }
+  if (!tasks.length) {
+    body.innerHTML = `<ul class="list"><li class="empty">No case tasks due or overdue this week.</li></ul>`;
+    countEl.textContent = "0";
+    return;
+  }
+  tasks.sort((a, b) => {
+    const da = a.dueDate ? parseTaskDate(a.dueDate).getTime() : Infinity;
+    const db = b.dueDate ? parseTaskDate(b.dueDate).getTime() : Infinity;
+    return da - db;
+  });
+  body.innerHTML = `<ul class="list">${tasks.map(t => {
+    const shortName = PROJECT_TO_CASE[t.projectId];
+    const tagHtml = shortName ? `<span class="case-tag">${esc(shortLabel(shortName))}</span>` : "";
+    const dateText = formatTaskDate(t.dueDate);
+    const isOverdue = dateText.startsWith("OVERDUE");
+    return `<li>
+      <span class="when ${isOverdue ? "overdue" : ""}">${esc(dateText)}</span>
+      <span class="what">${tagHtml}<span class="priority ${priorityClass(t.priority)}">${esc(priorityLabel(t.priority))}${esc(t.content)}</span></span>
+    </li>`;
+  }).join("")}</ul>`;
+  countEl.textContent = tasks.length;
+}
+
+// =================================================================
+// "See all events" / "See all todos" popovers
+// =================================================================
+document.getElementById("see-all-events").addEventListener("click", async () => {
+  mTitle.textContent = "All Upcoming Events";
+  mSub.innerHTML = `<span class="badge phase-discovery">Deadlines + {{USER_CAL_LABEL}} calendars</span> · Next 120 days`;
+  mTabs.innerHTML = "";
+  mBody.innerHTML = `<div class="modal-section"><h3>Loading…</h3></div>`;
+  modal.classList.add("open");
+  const evs = await loadAllUpcoming();
+  if (evs.error) {
+    mBody.innerHTML = `<div class="empty-section">Couldn't load calendar: ${evs.error}</div>`;
+    return;
+  }
+  if (!evs.length) {
+    mBody.innerHTML = `<div class="empty-section">No upcoming events in the next 120 days.</div>`;
+    return;
+  }
+  // Group by case
+  const groups = {};
+  evs.forEach(e => {
+    const tag = caseFromText(e.summary + " " + e.description) || "Uncategorized";
+    (groups[tag] = groups[tag] || []).push(e);
+  });
+  const order = CASES.map(c => c.short_name).concat(["Uncategorized"]);
+  const html = order.filter(k => groups[k]).map(k => {
+    const label = k === "Uncategorized" ? "Uncategorized / Non-case" : k;
+    const list = groups[k].map(e => `<li>
+      <span class="when">${formatDateCell(e.start, e.allDay)}</span>
+      <span class="what">${e.summary}${e.description ? `<div style="color:#64748b;font-size:11px;margin-top:2px">${e.description.slice(0,140)}${e.description.length>140?"…":""}</div>` : ""}</span>
+    </li>`).join("");
+    return `<div class="modal-section"><h3>${label} <span style="color:#94a3b8;font-weight:500">(${groups[k].length})</span></h3>
+      <ul class="list">${list}</ul></div>`;
+  }).join("");
+  mBody.innerHTML = html;
+});
+
+document.getElementById("see-all-todos").addEventListener("click", async () => {
+  mTitle.textContent = "All Case Tasks";
+  mSub.innerHTML = `<span class="badge phase-settlement">Todoist — grouped by case</span>`;
+  mTabs.innerHTML = "";
+  mBody.innerHTML = `<div class="modal-section"><h3>Loading Todoist…</h3></div>`;
+  modal.classList.add("open");
+  const tasks = await fetchTodoistAllCaseTasks();
+  if (!tasks.length) {
+    mBody.innerHTML = `<div class="empty-section">No open tasks in any case project.${tasks._errors ? " (Errors: " + esc(tasks._errors.join("; ")) + ")" : ""}</div>`;
+    return;
+  }
+  // group by case
+  const groups = {};
+  tasks.forEach(t => {
+    const k = t._short || "Uncategorized";
+    (groups[k] = groups[k] || []).push(t);
+  });
+  const order = CASES.map(c => c.short_name);
+  const html = order.filter(k => groups[k]).map(k => {
+    groups[k].sort((a, b) => {
+      const da = a.dueDate ? parseTaskDate(a.dueDate).getTime() : Infinity;
+      const db = b.dueDate ? parseTaskDate(b.dueDate).getTime() : Infinity;
+      return da - db;
+    });
+    const list = groups[k].map(t => {
+      const dateText = formatTaskDate(t.dueDate);
+      const isOverdue = dateText.startsWith("OVERDUE");
+      return `<li>
+        <span class="when ${isOverdue ? "overdue" : ""}">${esc(dateText)}</span>
+        <span class="what"><span class="priority ${priorityClass(t.priority)}">${esc(priorityLabel(t.priority))}${esc(t.content)}</span>${t.description ? `<div style="color:#64748b;font-size:11px;margin-top:2px">${esc(t.description.slice(0,180))}${t.description.length>180?"…":""}</div>` : ""}</span>
+      </li>`;
+    }).join("");
+    return `<div class="modal-section"><h3>${esc(k)} <span style="color:#94a3b8;font-weight:500">(${groups[k].length})</span></h3>
+      <ul class="list">${list}</ul></div>`;
+  }).join("");
+  const errorNote = tasks._errors ? `<div class="empty-section" style="margin-bottom:10px;">Some projects failed to load: ${esc(tasks._errors.join("; "))}</div>` : "";
+  mBody.innerHTML = errorNote + html;
+});
+
+// =================================================================
+// Kick off live data
+// =================================================================
+loadWeekEvents();
+loadWeekTodos();
+</script>

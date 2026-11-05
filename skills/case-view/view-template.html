@@ -1,0 +1,449 @@
+<title>{{PAGE_TITLE}}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f6f7f5;
+    --panel: #ffffff;
+    --rule: #d9dcd7;
+    --rule-soft: #e8eae6;
+    --ink: #1b2330;
+    --ink-2: #4a5362;
+    --ink-3: #7b8391;
+    --accent: #7a2e2e;
+    --accent-ink: #ffffff;
+    --accent-soft: #f3e6e6;
+    --hot: #b23a2f;
+    --hot-soft: #fbe9e6;
+    --focus: #2f5aa8;
+    --chip: #eceee9;
+    --chip-ink: #3d4553;
+    --chip-on: #1b2330;
+    --chip-on-ink: #ffffff;
+    --shadow: 0 1px 2px rgba(27,35,48,.06), 0 6px 18px rgba(27,35,48,.05);
+    /* category hues — one family, low saturation, so they read as a system */
+    --c-pleading: #3b5b8c;
+    --c-dispositive: #7a2e2e;
+    --c-class-cert: #5f4b8b;
+    --c-discovery: #2f6f5e;
+    --c-discovery-motion: #1f5c4d;
+    --c-settlement: #8a6d1f;
+    --c-scheduling: #6b7280;
+    --c-venue: #8c5a2b;
+    --c-trial: #a13c2a;
+    --c-appeal: #4c6a8a;
+    --c-admin: #8b8f96;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #151920;
+      --panel: #1c2129;
+      --rule: #333a45;
+      --rule-soft: #262c36;
+      --ink: #e8eaee;
+      --ink-2: #b4bac4;
+      --ink-3: #7f8794;
+      --accent: #d98c8c;
+      --accent-ink: #1b1010;
+      --accent-soft: #3a2626;
+      --hot: #e8887c;
+      --hot-soft: #3d2622;
+      --focus: #8ab0f0;
+      --chip: #2a313c;
+      --chip-ink: #c9cfd8;
+      --chip-on: #e8eaee;
+      --chip-on-ink: #151920;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.3);
+      --c-pleading: #8fb0e0;
+      --c-dispositive: #e09a9a;
+      --c-class-cert: #b6a3e0;
+      --c-discovery: #86c9b5;
+      --c-discovery-motion: #6fbfa8;
+      --c-settlement: #d9c07a;
+      --c-scheduling: #a3aab5;
+      --c-venue: #d7a274;
+      --c-trial: #e69a8b;
+      --c-appeal: #9fbbd8;
+      --c-admin: #a7acb5;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #151920;
+    --panel: #1c2129;
+    --rule: #333a45;
+    --rule-soft: #262c36;
+    --ink: #e8eaee;
+    --ink-2: #b4bac4;
+    --ink-3: #7f8794;
+    --accent: #d98c8c;
+    --accent-ink: #1b1010;
+    --accent-soft: #3a2626;
+    --hot: #e8887c;
+    --hot-soft: #3d2622;
+    --focus: #8ab0f0;
+    --chip: #2a313c;
+    --chip-ink: #c9cfd8;
+    --chip-on: #e8eaee;
+    --chip-on-ink: #151920;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.3);
+    --c-pleading: #8fb0e0;
+    --c-dispositive: #e09a9a;
+    --c-class-cert: #b6a3e0;
+    --c-discovery: #86c9b5;
+    --c-discovery-motion: #6fbfa8;
+    --c-settlement: #d9c07a;
+    --c-scheduling: #a3aab5;
+    --c-venue: #d7a274;
+    --c-trial: #e69a8b;
+    --c-appeal: #9fbbd8;
+    --c-admin: #a7acb5;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  a { color: var(--accent); }
+  code { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: .92em; }
+  ::selection { background: var(--accent-soft); }
+
+  .page { max-width: 1240px; margin: 0 auto; padding: 32px 28px 72px; }
+
+  /* Masthead */
+  .mast { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .mast .eyebrow { font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; margin: 0 0 6px; }
+  .mast h1 { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; font-weight: 600; font-size: 30px; line-height: 1.15; margin: 0; text-wrap: balance; letter-spacing: -.005em; }
+  .mast .sub { color: var(--ink-2); margin: 6px 0 0; font-size: 14px; }
+  .mast .meta { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-3); text-align: right; }
+
+  /* Dataset switch */
+  .tabs { display: flex; gap: 4px; margin: 20px 0 0; border-bottom: 1px solid var(--rule); }
+  .tab { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 8px 12px 10px; font: inherit; font-weight: 500; color: var(--ink-2); cursor: pointer; }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+  .tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+  .tab .n { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-3); margin-left: 6px; }
+
+  /* Body grid */
+  .work { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 28px; margin-top: 22px; align-items: start; }
+  @media (max-width: 880px) { .work { grid-template-columns: 1fr; } .filters { position: static; } }
+
+  /* Filter rail */
+  .filters { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 18px; }
+  .fgroup { display: flex; flex-direction: column; gap: 8px; }
+  .fgroup h2 { font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; margin: 0; display: flex; justify-content: space-between; align-items: baseline; }
+  .fgroup h2 button { appearance: none; background: none; border: 0; font: inherit; letter-spacing: 0; text-transform: none; color: var(--accent); cursor: pointer; padding: 0; font-size: 12px; }
+  .search { width: 100%; font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); color: var(--ink); }
+  .search:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { appearance: none; border: 1px solid transparent; background: var(--chip); color: var(--chip-ink); border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 12.5px; line-height: 1.5; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .chip .n { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--ink-3); }
+  .chip[aria-pressed="true"] { background: var(--chip-on); color: var(--chip-on-ink); }
+  .chip[aria-pressed="true"] .n { color: inherit; opacity: .7; }
+  .chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--ink-3)); flex: none; }
+  .chip[disabled] { opacity: .45; cursor: default; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .row2 input { width: 100%; font: inherit; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); color: var(--ink); }
+  .row2 input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .toggle { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink-2); cursor: pointer; }
+  .toggle input { accent-color: var(--accent); width: 15px; height: 15px; }
+  .rail-actions { display: flex; gap: 8px; }
+  .btn { appearance: none; font: inherit; font-size: 13px; font-weight: 500; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  /* Results */
+  .results { min-width: 0; }
+  .summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin: 0 0 14px; }
+  .summary .count { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-2); }
+  .summary .count strong { color: var(--ink); font-weight: 600; }
+  .summary .active { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12.5px; color: var(--ink-3); }
+  .summary .active span { background: var(--accent-soft); color: var(--accent); border-radius: 4px; padding: 1px 7px; }
+  .sort { font: inherit; font-size: 13px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); border-radius: 6px; padding: 5px 8px; }
+
+  .list { display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
+  .entry { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 4px 20px; padding: 16px 0 18px; border-bottom: 1px solid var(--rule-soft); }
+  .entry.hot { border-left: 3px solid var(--hot); padding-left: 14px; margin-left: -17px; }
+  @media (max-width: 880px) { .entry { grid-template-columns: 1fr; } .entry.hot { margin-left: 0; } }
+  .when { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .entry:not(.dk) .when > span:first-child { font-weight: 600; color: var(--ink); }
+  .when .yr { display: block; color: var(--ink-3); font-size: 11.5px; }
+  .when .free { font-size: 11.5px; color: var(--ink-3); line-height: 1.35; display: block; }
+  .what { min-width: 0; }
+  .title { font-weight: 600; margin: 0; line-height: 1.4; text-wrap: pretty; }
+  .title .badge { display: inline-block; vertical-align: 1px; margin-right: 8px; background: var(--hot-soft); color: var(--hot); font-size: 10.5px; letter-spacing: .1em; font-weight: 600; padding: 1px 6px; border-radius: 3px; }
+  .sig { margin: 4px 0 0; color: var(--ink-2); max-width: 78ch; text-wrap: pretty; }
+  .src { margin: 6px 0 0; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-3); overflow-wrap: anywhere; }
+  .what .src::before { content: "Source · "; }
+  .by { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-3); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: var(--chip); color: var(--chip-ink); display: inline-flex; align-items: center; gap: 5px; cursor: pointer; border: 0; font-family: inherit; }
+  .tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--ink-3)); }
+  .tag.w::before { content: "@"; color: var(--ink-3); }
+  .tag:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  /* Docket rows: one line, details behind a disclosure arrow */
+  .entry.dk { padding: 10px 0 10px; gap: 2px 20px; }
+  .entry.dk .when { padding-top: 3px; }
+  .entry.dk .dkt { display: block; font-size: 11.5px; color: var(--ink-3); }
+  .entry.dk .forum { font-family: "IBM Plex Sans", sans-serif; font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+  .entry.dk details { min-width: 0; }
+  .entry.dk summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+  .entry.dk summary::-webkit-details-marker { display: none; }
+  .entry.dk summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
+  .entry.dk .arrow { flex: none; width: 14px; color: var(--ink-3); font-size: 11px; transform: translateY(-1px); transition: transform .12s ease; }
+  .entry.dk details[open] .arrow { transform: translateY(-1px) rotate(90deg); }
+  .entry.dk .ttl { font-weight: 500; line-height: 1.4; flex: 1 1 auto; min-width: 0; text-wrap: pretty; }
+  .entry.dk .ttl .badge { display: inline-block; vertical-align: 1px; margin-right: 8px; background: var(--hot-soft); color: var(--hot); font-size: 10.5px; letter-spacing: .1em; font-weight: 600; padding: 1px 6px; border-radius: 3px; }
+  .entry.dk .cats { display: flex; gap: 6px; flex: none; }
+  .entry.dk .cats .tag { font-size: 11px; }
+  .entry.dk .detail { margin: 8px 0 2px 24px; color: var(--ink-2); max-width: 78ch; text-wrap: pretty; }
+  .entry.dk .detail p { margin: 0; }
+  .entry.dk .detail .src { margin-top: 6px; }
+  .entry.dk.nodetail summary { cursor: default; }
+  .entry.dk.nodetail .arrow { visibility: hidden; }
+  .expand { appearance: none; background: none; border: 0; font: inherit; font-size: 12.5px; color: var(--accent); cursor: pointer; padding: 0; }
+  .expand:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+  @media (max-width: 880px) { .entry.dk .cats { display: none; } }
+  @media (max-width: 640px) { .entry.dk .ttl { white-space: normal; } }
+  .empty { padding: 48px 0; text-align: center; color: var(--ink-3); }
+  .empty b { display: block; color: var(--ink-2); font-weight: 500; margin-bottom: 4px; }
+  mark { background: var(--accent-soft); color: inherit; padding: 0 1px; border-radius: 2px; }
+  .legend { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--ink-3); font-size: 12.5px; }
+  .legend dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; margin: 8px 0 0; }
+  .legend dt { font-family: "IBM Plex Mono", monospace; color: var(--ink-2); }
+  .legend dd { margin: 0; }
+
+  @media print {
+    body { background: #fff; color: #000; font-size: 11pt; }
+    .page { max-width: none; padding: 0; }
+    .filters, .tabs, .rail-actions, .sort, .summary .active { display: none !important; }
+    .work { display: block; }
+    .entry { break-inside: avoid; }
+    .entry.dk details > .detail { display: block; }
+    .entry.dk .arrow, .expand { display: none; }
+    .entry.hot { margin-left: 0; padding-left: 10px; }
+    .tag { border: 1px solid #999; background: none; }
+    a { color: inherit; text-decoration: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .chip, .tab, .btn { transition: background-color .12s ease, color .12s ease; }
+  }
+</style>
+
+<div class="page">
+  <header class="mast">
+    <div>
+      <p class="eyebrow" id="eyebrow"></p>
+      <h1 id="h1"></h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <div class="tabs" role="tablist" id="tabs"></div>
+
+  <div class="work">
+    <aside class="filters" id="filters"></aside>
+    <section class="results">
+      <div class="summary">
+        <div class="count" id="count"></div>
+        <div class="active" id="activeFilters"></div>
+        <button class="expand" id="expandAll" hidden>Expand all</button>
+        <select class="sort" id="sort" aria-label="Sort order">
+          <option value="asc">Oldest first</option>
+          <option value="desc">Newest first</option>
+        </select>
+      </div>
+      <div class="list" id="list"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+const VIEW = {{VIEW_JSON}};
+
+const CATS = ["pleading","dispositive","class-cert","discovery","discovery-motion","settlement","scheduling","venue","trial","appeal","admin"];
+const CAT_LABEL = {"pleading":"Pleadings","dispositive":"Dispositive motions","class-cert":"Class certification","discovery":"Discovery","discovery-motion":"Discovery motions","settlement":"Settlement","scheduling":"Scheduling","venue":"Venue / forum","trial":"Trial","appeal":"Appeal","admin":"Administrative"};
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Minimal inline markdown: **bold**, *italic*, `code`. Everything else is escaped text.
+function md(s) {
+  let t = esc(s);
+  t = t.replace(/`([^`]+)`/g, "<code>$1</code>");
+  t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  t = t.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>");
+  return t;
+}
+function hi(html, q) {
+  if (!q) return html;
+  const re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![^<]*>)", "ig");
+  return html.replace(re, "<mark>$1</mark>");
+}
+function fmtDate(d) {
+  // ISO date, ISO month, bare year, or free text ("c. 2012", "{undated — throughout class period}").
+  const MO = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  let m;
+  if ((m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d))) return `<span>${MO[+m[2]-1]} ${+m[3]}</span><span class="yr">${m[1]}</span>`;
+  if ((m = /^(\d{4})-(\d{2})$/.exec(d))) return `<span>${MO[+m[2]-1]}</span><span class="yr">${m[1]}</span>`;
+  if ((m = /^(c\.\s*)?(\d{4})$/.exec(d))) return `<span>${m[1] ? "c. " : ""}${m[2]}</span>`;
+  return `<span class="free">${esc(d.replace(/^\{|\}$/g, ""))}</span>`;
+}
+// Sort key: first year-month-day found in the cell; undated rows sort first (foundational facts), free text after them.
+const sortKey = d => { const m = /(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/.exec(d); return m ? `${m[1]}-${m[2]||"00"}-${m[3]||"00"}` : "0000-00-00"; };
+
+// ---------- state ----------
+const state = {
+  ds: VIEW.chron?.length && !(VIEW.preset?.dataset === "docket") ? "chron" : "docket",
+  q: "", cats: new Set(), issues: new Set(), witnesses: new Set(), filedBy: new Set(), forum: new Set(),
+  from: "", to: "", hot: false, sort: {chron: "asc", docket: "desc"}, open: false,
+};
+// Apply preset from the request that generated this view.
+(function applyPreset() {
+  const p = VIEW.preset || {};
+  if (p.dataset) state.ds = p.dataset;
+  (p.categories||[]).forEach(c => state.cats.add(c));
+  (p.issues||[]).forEach(c => state.issues.add(c));
+  (p.witnesses||[]).forEach(c => state.witnesses.add(c));
+  (p.filedBy||[]).forEach(c => state.filedBy.add(c));
+  if (p.from) state.from = p.from; if (p.to) state.to = p.to;
+  if (p.hot) state.hot = true; if (p.q) state.q = p.q; if (p.sort) state.sort[state.ds] = p.sort;
+})();
+
+const data = () => state.ds === "chron" ? (VIEW.chron||[]) : (VIEW.docket||[]);
+
+function counts(rows, key) {
+  const m = new Map();
+  rows.forEach(r => (r[key]||[]).forEach(v => m.set(v, (m.get(v)||0)+1)));
+  return m;
+}
+function passes(r) {
+  if (state.hot && !r.hot) return false;
+  const k = sortKey(r.date);
+  if (k !== "0000-00-00") {
+    if (state.from && k < state.from) return false;
+    if (state.to && k > state.to) return false;
+  }
+  if (state.ds === "docket") {
+    if (state.cats.size && !(r.categories||[]).some(c => state.cats.has(c))) return false;
+    if (state.filedBy.size && !state.filedBy.has(r.filedByGroup || r.filedBy)) return false;
+    if (state.forum.size && !state.forum.has(r.forum)) return false;
+  } else {
+    if (state.issues.size && !(r.issues||[]).some(c => state.issues.has(c))) return false;
+    if (state.witnesses.size && !(r.witnesses||[]).some(c => state.witnesses.has(c))) return false;
+  }
+  if (state.q) {
+    const hay = [r.date, r.event, r.entry, r.significance, r.source, r.filedBy, ...(r.categories||[]), ...(r.issues||[]), ...(r.witnesses||[])].join(" ").toLowerCase();
+    if (!hay.includes(state.q.toLowerCase())) return false;
+  }
+  return true;
+}
+
+// ---------- render ----------
+function renderMast() {
+  const c = VIEW.case || {};
+  document.getElementById("eyebrow").textContent = [c.shortName, c.court].filter(Boolean).join(" · ");
+  document.getElementById("h1").textContent = VIEW.title || (state.ds === "chron" ? "Chronology" : "Docket Summary");
+  document.getElementById("sub").textContent = VIEW.subtitle || "";
+  document.getElementById("meta").innerHTML = [c.caseNo ? esc(c.caseNo) : "", VIEW.generated ? "generated " + esc(VIEW.generated) : "", VIEW.sourceFiles ? "from " + esc(VIEW.sourceFiles.join(", ")) : ""].filter(Boolean).join("<br>");
+}
+function renderTabs() {
+  const t = document.getElementById("tabs");
+  const both = (VIEW.chron||[]).length && (VIEW.docket||[]).length;
+  if (!both) { t.hidden = true; return; }
+  t.innerHTML = [["chron","Chronology",VIEW.chron.length],["docket","Docket",VIEW.docket.length]].map(([k,l,n]) =>
+    `<button class="tab" role="tab" data-ds="${k}" aria-selected="${state.ds===k}">${l}<span class="n">${n}</span></button>`).join("");
+  t.querySelectorAll(".tab").forEach(b => b.onclick = () => { state.ds = b.dataset.ds; render(); });
+}
+function chipGroup(title, key, values, sel, labelFn, dotFn) {
+  if (!values.size) return "";
+  const list = [...values.entries()].sort((a,b) => (CATS.indexOf(a[0])+1||99) - (CATS.indexOf(b[0])+1||99) || a[0].localeCompare(b[0]));
+  return `<div class="fgroup"><h2>${title}${sel.size ? `<button data-clear="${key}">clear</button>` : ""}</h2><div class="chips">` +
+    list.map(([v,n]) => `<button class="chip" data-key="${key}" data-v="${esc(v)}" aria-pressed="${sel.has(v)}"${dotFn ? ` style="--dot:${dotFn(v)}"` : ""}>${dotFn ? '<span class="dot"></span>' : ""}${esc(labelFn ? labelFn(v) : v)}<span class="n">${n}</span></button>`).join("") + `</div></div>`;
+}
+function renderFilters() {
+  const rows = data();
+  const f = document.getElementById("filters");
+  let html = `<div class="fgroup"><h2>Search</h2><input class="search" id="q" type="search" placeholder="Text in any field" value="${esc(state.q)}"></div>`;
+  if (state.ds === "docket") {
+    html += chipGroup("Category", "cats", counts(rows, "categories"), state.cats, v => CAT_LABEL[v] || v, v => `var(--c-${v})`);
+    html += chipGroup("Filed by", "filedBy", counts(rows.map(r => ({filedBy:[r.filedByGroup || r.filedBy].filter(Boolean)})), "filedBy"), state.filedBy);
+    if (rows.some(r => r.forum)) html += chipGroup("Forum", "forum", counts(rows.map(r => ({forum:[r.forum].filter(Boolean)})), "forum"), state.forum);
+  } else {
+    html += chipGroup("Issues", "issues", counts(rows, "issues"), state.issues, v => (VIEW.legend?.issues?.[v]?.label) || v);
+    html += chipGroup("Witnesses", "witnesses", counts(rows, "witnesses"), state.witnesses, v => (VIEW.legend?.witnesses?.[v]?.label) || v);
+  }
+  html += `<div class="fgroup"><h2>Dates</h2><div class="row2"><input id="from" placeholder="from YYYY-MM-DD" value="${esc(state.from)}"><input id="to" placeholder="to YYYY-MM-DD" value="${esc(state.to)}"></div></div>`;
+  if (rows.some(r => r.hot)) html += `<label class="toggle"><input type="checkbox" id="hot" ${state.hot ? "checked" : ""}> Hot entries only</label>`;
+  html += `<div class="rail-actions"><button class="btn" id="reset">Reset filters</button><button class="btn primary" id="print">Print</button></div>`;
+  f.innerHTML = html;
+  f.querySelectorAll(".chip").forEach(b => b.onclick = () => { const s = state[b.dataset.key]; const v = b.dataset.v; s.has(v) ? s.delete(v) : s.add(v); render(); });
+  f.querySelectorAll("[data-clear]").forEach(b => b.onclick = () => { state[b.dataset.clear].clear(); render(); });
+  const q = f.querySelector("#q"); q.oninput = () => { state.q = q.value.trim(); renderList(); };
+  f.querySelector("#from").onchange = e => { state.from = e.target.value.trim(); renderList(); };
+  f.querySelector("#to").onchange = e => { state.to = e.target.value.trim(); renderList(); };
+  const hot = f.querySelector("#hot"); if (hot) hot.onchange = () => { state.hot = hot.checked; renderList(); };
+  f.querySelector("#reset").onclick = () => { state.q=""; state.cats.clear(); state.issues.clear(); state.witnesses.clear(); state.filedBy.clear(); state.forum.clear(); state.from=""; state.to=""; state.hot=false; render(); };
+  f.querySelector("#print").onclick = () => window.print();
+}
+function entryHTML(r, q) {
+  const isDocket = state.ds === "docket";
+  if (isDocket) {
+    const cats = (r.categories||[]).map(c => `<button class="tag" data-key="cats" data-v="${esc(c)}" style="--dot:var(--c-${esc(c)})"><span class="dot"></span>${esc(CAT_LABEL[c]||c)}</button>`).join("");
+    const hasDetail = !!(r.significance && r.significance.trim());
+    return `<article class="entry dk${r.hot ? " hot" : ""}${hasDetail ? "" : " nodetail"}">
+      <div class="when">${fmtDate(r.date)}${r.dkt ? `<span class="dkt">Dkt. ${esc(r.dkt)}</span>` : ""}${r.filedBy ? `<div class="by">${esc(r.filedByGroup || r.filedBy)}</div>` : ""}${r.forum ? `<div class="by forum">${esc(r.forum)}</div>` : ""}</div>
+      <details${state.open ? " open" : ""}>
+        <summary${hasDetail ? "" : ' tabindex="-1"'}><span class="arrow">▶</span><span class="ttl">${r.hot ? '<span class="badge">HOT</span>' : ""}${hi(md(r.entry), q)}</span><span class="cats">${cats}</span></summary>
+        ${hasDetail ? `<div class="detail"><p>${hi(md(r.significance), q)}</p>${r.filedBy && r.filedByGroup && r.filedBy !== r.filedByGroup ? `<p class="src">${esc(r.filedBy)}</p>` : ""}</div>` : ""}
+      </details></article>`;
+  }
+  const title = hi(md(r.event), q);
+  const tags = (r.issues||[]).map(c => `<button class="tag" data-key="issues" data-v="${esc(c)}">${esc(VIEW.legend?.issues?.[c]?.label || c)}</button>`).join("") +
+      (r.witnesses||[]).map(c => `<button class="tag w" data-key="witnesses" data-v="${esc(c)}">${esc(VIEW.legend?.witnesses?.[c]?.label || c)}</button>`).join("");
+  return `<article class="entry${r.hot ? " hot" : ""}">
+    <div class="when">${fmtDate(r.date)}</div>
+    <div class="what">
+      <p class="title">${r.hot ? '<span class="badge">HOT</span>' : ""}${title}</p>
+      ${r.significance ? `<p class="sig">${hi(md(r.significance), q)}</p>` : ""}
+      ${r.source ? `<p class="src">${hi(md(r.source), q)}</p>` : ""}
+      ${tags ? `<div class="tags">${tags}</div>` : ""}
+    </div></article>`;
+}
+function renderList() {
+  const rows = data().filter(passes).sort((a,b) => { const x = sortKey(a.date), y = sortKey(b.date); return state.sort[state.ds] === "asc" ? x.localeCompare(y) : y.localeCompare(x); });
+  const list = document.getElementById("list");
+  list.innerHTML = rows.length ? rows.map(r => entryHTML(r, state.q)).join("")
+    : `<div class="empty"><b>No entries match.</b>Loosen a filter, or check that the source file is tagged.</div>`;
+  list.querySelectorAll(".tag").forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); state[b.dataset.key].add(b.dataset.v); render(); });
+  list.querySelectorAll(".entry.nodetail summary").forEach(sm => sm.onclick = e => e.preventDefault());
+  const ex = document.getElementById("expandAll");
+  ex.hidden = state.ds !== "docket" || !rows.some(r => r.significance);
+  ex.textContent = state.open ? "Collapse all" : "Expand all";
+  ex.onclick = () => { state.open = !state.open; renderList(); };
+  document.getElementById("count").innerHTML = `<strong>${rows.length}</strong> of ${data().length} ${state.ds === "chron" ? "events" : "docket entries"}`;
+  const act = [];
+  state.cats.forEach(v => act.push(CAT_LABEL[v]||v)); state.issues.forEach(v => act.push(v)); state.witnesses.forEach(v => act.push("@"+v)); state.filedBy.forEach(v => act.push(v)); state.forum.forEach(v => act.push(v));
+  if (state.from || state.to) act.push(`${state.from||"…"} → ${state.to||"…"}`); if (state.hot) act.push("hot only"); if (state.q) act.push(`“${state.q}”`);
+  document.getElementById("activeFilters").innerHTML = act.map(a => `<span>${esc(a)}</span>`).join("");
+  document.getElementById("sort").value = state.sort[state.ds];
+}
+function renderLegend() {
+  const L = document.getElementById("legend");
+  if (state.ds === "docket") {
+    L.innerHTML = `Categories follow the fixed vocabulary in <code>_system/protocols.md</code> §17. Untagged rows in the source file appear without a category.`;
+    return;
+  }
+  const iss = VIEW.legend?.issues || {}, wit = VIEW.legend?.witnesses || {};
+  const rows = [...Object.entries(iss).map(([k,v]) => [k, v.desc||v.label||""]), ...Object.entries(wit).map(([k,v]) => ["@"+k, v.desc||v.label||""])].filter(([,d]) => d);
+  L.innerHTML = rows.length ? `Tag legend<dl>${rows.map(([k,d]) => `<dt>${esc(k)}</dt><dd>${esc(d)}</dd>`).join("")}</dl>` : `No tag legend in the source file yet — tags shown as slugs.`;
+}
+function render() { renderMast(); renderTabs(); renderFilters(); renderList(); renderLegend(); }
+document.getElementById("sort").onchange = e => { state.sort[state.ds] = e.target.value; renderList(); };
+render();
+</script>

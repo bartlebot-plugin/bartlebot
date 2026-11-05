@@ -1,0 +1,236 @@
+---
+name: case-analysis
+description: Generate and maintain comprehensive case analysis files for litigation matters. Creates and updates a structured set of Markdown files within the Claude Cases file system — including master summary, claims and elements, chronology, witness summaries, legal issues, discovery status, deadlines, and procedural history. Use when starting a new case, receiving new documents, updating case files, or when any task requires loading case context.
+---
+
+# Case Analysis Skill
+
+## Team Mode
+
+When `_system/firm-settings.md` sets `team.mode: team`, run the team-mode skill's "Before Any Write" check for the case before creating or updating any case file. If the user is not the case's acting manager, queue each case-file update and document filing instead, add calendar entries and tasks only after the duplicate check with a NOTICE, and tell the user what was queued and who will apply it. Reading and context-loading are unaffected. Solo mode: no change.
+
+## Overview
+
+This skill enables Claude to generate and maintain a comprehensive, file-based case analysis system for litigation matters. Rather than a single monolithic document, the case analysis is distributed across a set of specialized Markdown files stored in a persistent folder structure under `Claude Cases/`. This system supports efficient context-loading for different task types and grows with the case as new documents and developments arrive.
+
+## File System Integration
+
+### Location
+All case files live under the user's selected folder at:
+```
+Claude Cases/[Case-Short-Name]/
+```
+
+### System Files
+Protocols, templates, and the case index live at:
+```
+Claude Cases/_system/
+```
+
+### Before Any Case-Related Task
+1. Read `_system/protocols.md` to refresh context-loading rules.
+2. Identify the relevant case folder.
+3. ALWAYS read `[Case]/00-master-summary.md`.
+4. Load additional specialized files per the context-loading protocol for the task type (see protocols.md Section 3).
+5. Check `[Case]/06-deadlines-and-tasks.md` and flag anything due within 14 days.
+
+## When to Use This Skill
+
+- **New case intake**: Create a new case folder and populate initial files from complaint and other founding documents
+- **Document intake**: When the user provides a new document — classify, store, and update relevant summary files
+- **Case updates**: Incorporate new facts, rulings, or developments into the appropriate files
+- **Cross-reference**: Load case context before drafting briefs, discovery, deposition outlines, or other work product
+- **Strategy sessions**: Review themes, weaknesses, and open questions across files
+- **Trial preparation**: Ensure all elements have evidentiary support mapped across files
+- **Deadline check**: Review and update deadlines and open questions
+
+## Core Principles
+
+### 1. Element-Driven Organization
+Every claim rises or falls on its elements. The claims-and-elements file (01) organizes around legal elements, mapping facts and evidence to each element systematically. Gaps become visible. Strengths become clear.
+
+### 2. Living File System
+The case files are not one-time products. They grow with the case. New documents, deposition testimony, and legal developments are incorporated as they arrive. Every modified file gets a date-stamped update log entry.
+
+### 3. Compact Master Summary, Detailed Specialized Files
+The master summary (00) is kept to ~150 lines — just enough to orient any task. Detailed analysis lives in the specialized files (01–07) and is loaded selectively based on the task.
+
+### 4. Posture Awareness
+Take the firm's posture from the master summary: plaintiff or defendant, individual or class action. If it does not say, ask. For a plaintiff, prove each element and frame discovery around building the case. For a defendant, attack elements rather than proving them, frame defenses affirmatively, and focus discovery on undermining the plaintiff's case.
+
+### 5. Class Action Awareness
+Most cases will be class actions. The master summary includes class definition, certification status, and notice status. The claims-and-elements file includes Rule 23 analysis (numerosity, commonality, typicality, adequacy, predominance, superiority).
+
+## Creating a New Case
+
+### Step 1: Create Folder Structure
+```bash
+mkdir -p "Claude Cases/[Case-Short-Name]"/{docket,discovery/requests,discovery/responses,depositions,correspondence,key-documents,legal-research,court-procedures,jury-charge,work-product,drafts,templates,settlement,_control}
+```
+A `press/` folder (news and media coverage, named `YYYY-MM-DD_[Outlet]_[Short-Title]` by publication date) is created only when the first item arrives.
+
+### Step 2: Copy Templates
+Copy all template files from `_system/templates/` into the new case folder.
+
+### Step 3: Extract Case Information from Initial Documents
+- Pull caption, court, parties, filing date, judge
+- Identify class action status and class definition
+- Note any existing deadlines (from scheduling order or rules)
+
+### Step 4: Populate the Master Summary (00)
+Fill in all fields. Keep it compact. This file will be loaded for every future task.
+
+### Step 5: Build Claims and Elements (01)
+For each cause of action:
+- Identify elements from statute or controlling authority
+- Map complaint allegations to elements
+- Flag gaps with `{needs evidence}` or `{find authority}` placeholders
+- Include Rule 23 analysis if class action
+- Anticipate defenses and develop counter-arguments
+
+### Step 6: Populate Other Files as Information Permits
+- **02-chronology.md**: Build initial timeline of **liability facts only** — defendant conduct, plaintiff conduct and disclosures, consequences, claim-bounding dates. No filings, orders, mediation, or settlement events (all → 07). Tag every row (`Issues`, `Witnesses`) and mark pleading-only rows `{TAC only}` (or the pleading's short name) until a discovery source is added — protocols Section 17
+- **03-witness-summaries.md**: Extract all named individuals with what they know
+- **04-legal-issues.md**: Identify contested legal questions
+- **05-discovery-status.md**: Set up based on any existing discovery
+- **06-deadlines-and-tasks.md**: Enter known deadlines with their sources. Initial action items go to the case's Todoist project (protocols Section 12), not into this file
+- **07-procedural-history.md**: Document docket history to date. Each Docket Entry is a one-line title; detail goes in Significance; tag every row with a `Category` from the fixed vocabulary — protocols Section 17
+- **08-contacts.md**: Key contacts with a Source for every entry — client; our counsel and co-counsel; opposing counsel; defendant registered agent; court; other (regulators, experts, vendors). Unknown fields stay `{placeholders}` — protocols Sections 1 and 5.1
+
+### Step 7: Update the Case Index
+Add the new case to `_system/case-index.md`.
+
+### Step 8: Report to User
+Summarize what was created, flag key gaps and upcoming deadlines, and ask for any additional documents.
+
+## Document Intake Protocol
+
+When the user provides a new document for an existing case:
+
+### Step 1: Read and Classify
+Determine the document type: docket filing, discovery request/response, deposition transcript, correspondence, key document, case law, court procedure, or jury charge material. Anything filed on the court docket — complaints, motions, briefs, orders, stipulations, notices — goes in `docket/`. `key-documents/` is reserved for evidentiary documents produced in discovery; never mirror a pleading there. Reference the operative pleading via a file pointer in `00-master-summary.md` rather than duplicating it.
+
+### Step 2: Store in Correct Subfolder
+Save to the appropriate subfolder with naming convention: `YYYY-MM-DD_short-description.pdf`
+
+### Step 3: Update Summary Files
+Consult the intake matrix in protocols.md Section 4, Step 3 for which files to update based on document type. At minimum, update every file that the new information touches. Rows added to 02 or 07 are tagged in the same edit (Section 17); if the file has no tag columns yet, add them per Section 17.5 before inserting the row.
+
+### Step 4: Flag Deadlines
+If the document creates or modifies deadlines, update 06-deadlines-and-tasks.md and (if it's a top-5 deadline) 00-master-summary.md.
+
+### Step 5: Log Updates
+Add a date-stamped entry to the Update Log at the bottom of each modified file.
+
+### Step 6: Report to User
+Summarize what was updated and flag any new deadlines, action items, or strategic implications. Action items are proposed as Todoist tasks (protocols Section 12), never written into `06`.
+
+## Context-Loading Quick Reference
+
+| Task Type | Always Load | Also Load |
+|-----------|------------|-----------|
+| Briefing | 00 | 01, 04, relevant legal-research/ |
+| Discovery drafting | 00 | 01, 05, 02 |
+| Deposition prep | 00 | 01, 03, 04, 02 |
+| Client update letter | 00 | 06, 07 |
+| Hearing prep | 00 | 04, relevant pleadings/ and legal-research/ |
+| Strategy review | 00 | 01, 04, 06 |
+| Trial prep | 00 | 01, 02, 03, jury-charge/ |
+| Filtered chronology / docket view | 00 | 02 or 07, via the case-view skill (never a saved copy) |
+| General / unclear | 00 | Ask user what's needed |
+
+## Maintenance Guidelines
+
+### When to Update
+- **After receiving any new document**: Follow intake protocol
+- **After depositions**: Update 01 (testimony → elements), 02, 03
+- **After motion rulings**: Update 00 (if posture changes), 04, 07
+- **After strategy discussions**: Revise themes in 00, update 01 and 04
+- **Before major deadlines**: Review relevant files for completeness
+- **Periodically**: Review 06 for stale deadlines and unresolved open questions; review the case's Todoist project for stale tasks
+
+### Update Discipline
+- Add date-stamped entries to every file's Update Log
+- Move resolved items to "Resolved" subsections rather than deleting
+- Meeting notes live in `work-product/meeting-notes/` with a `-Summary.md` beside each original (protocols §4); carry their facts into the case files citing the summary
+- Cross-reference new evidence to the elements it supports in 01
+- Flag changes that affect the master summary's strategic posture section
+
+### Links to Documents (protocols §20)
+
+Every document a case note cites gets a relative Markdown link, path relative to the note, spaces as `%20`, visible text unchanged: `[docket/2024-01-09_Complaint.pdf](docket/2024-01-09_Complaint.pdf)`. Notes in subfolders climb with `../`. No wikilinks. Files under `drafts/` and `templates/` carry no links (they become Word documents). After editing a case's notes, run the link check on that case:
+
+```
+python3 "<Claude Cases>/_system/scripts/link_case_files.py" "<Claude Cases>" --case <Case-Folder> --apply
+```
+
+Report any unresolved items it lists (missing file, ambiguous name) instead of guessing a target. If `02-chronology.md` or `07-procedural-history.md` changed, also rebuild the case's standing view: `python3 "<Claude Cases>/_system/scripts/case-view/build_case_views.py" "<Claude Cases>" --case <Case-Folder>` (case-view skill).
+
+### Calendar Reconciliation
+
+The user works directly in Google Calendar, including outside Cowork. The calendar
+is the system of record for dates, times, and settings, and is routinely ahead of
+the case-analysis files.
+
+Before updating `06-deadlines-and-tasks.md` or `00-master-summary.md`, search both
+calendars for the case nickname (`list_events` with `fullText`). Compare every
+upcoming hearing and deadline against the file.
+
+- Where they disagree on a **date, time, or setting**, the calendar controls.
+  Correct the file — strike the superseded row rather than deleting it — and record
+  the reconciliation in the Update Log, including the calendar event ID and the
+  source the entry cites.
+- The case files control **everything else**: phase, posture, strategic narrative,
+  parties, and counsel. Never overwrite analysis with a calendar description.
+- A calendar entry is **not a primary source**. Adopt its date and carry forward any
+  `{verify}` flag in its description. Where the entry cites a hearings schedule or
+  chambers list rather than an order, flag the underlying order for retrieval into
+  `docket/`.
+- Where an order in `docket/` **contradicts** the calendar, do not resolve it by
+  rule. Surface both to the user and wait.
+- Where the **file is ahead of the calendar**, propose the calendar correction and
+  wait for confirmation under Section 11 of `protocols.md`. Never write to the
+  calendar unprompted.
+
+See `_system/protocols.md` Section 11, "The Calendar Is the System of Record for
+Dates."
+
+## Quality Standards
+
+### Completeness
+- Every cause of action has elements identified in 01
+- Every element has supporting facts or identified gaps
+- Every likely defense has a response strategy
+- Class certification requirements are analyzed (if class action)
+
+### Accuracy
+- Legal standards cite controlling authority
+- Facts cite to specific documents, Bates numbers, or testimony
+- No invented authority — use `{find authority}` placeholders
+- Deadlines cite their source (order, rule, or agreement)
+- The case-analysis files are secondary summaries and can carry forward errors. Before asserting that a date, claim list, party roster, or procedural fact in someone else's draft is wrong — or relying on one of these files for a filing — verify against the primary document in `docket/`. If the primary document is not in the case folder, flag with `{verify}` instead
+
+### Usability
+- Master summary stays under ~150 lines
+- Specialized files use scannable headings
+- Deadlines carry their derivation where computed, and their Todoist/calendar IDs where they exist
+- Tasks live in Todoist; `06` never carries a parallel task list
+- File cross-references point to the right locations, as working relative links (protocols §20)
+
+### Strategic Value
+- Gaps are honestly identified
+- Themes are tested against counter-narratives
+- Discovery is prioritized by strategic importance
+- Deadlines are tracked with adequate lead time
+
+## Integration with Other Skills
+
+This case analysis system serves as the foundation for all other litigation skills:
+
+- **Motion Brief Skill**: Load 00 + 01 + 04 + relevant legal-research/
+- **Response Brief Skill**: Load 00 + 01 + 04 + the motion being opposed
+- **Reply Brief Skill**: Load 00 + 04 + the opposition being replied to
+- **Deposition Outline Skill**: Load 00 + 01 + 03 + 04 + 02
+- **Case Summary Skill**: Load 00 + 04 + relevant legal-research/
+
+All skills should read the case files BEFORE beginning their work and cross-reference case context throughout the drafting process.

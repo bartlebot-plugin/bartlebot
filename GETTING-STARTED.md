@@ -1,0 +1,482 @@
+# BartleBot — Getting Started
+
+*For the work you would prefer not to do.*
+
+BartleBot is a Claude Cowork plugin for litigation attorneys and paralegals. It
+gives you a structured case file system plus commands and skills that draft briefs,
+summarize authorities, prepare depositions and hearings, handle discovery, track
+deadlines, and keep your time. This guide walks a new firm, or a new person at a
+firm, through five steps:
+
+1. Install the companion software (Section 1).
+2. Install the plugin (Section 2).
+3. Connect your calendar, task, and email apps (Section 3).
+4. Set the plugin up for your firm (Section 4).
+5. Open your first case (Section 5).
+
+Joining a firm that already uses BartleBot? Do Sections 1–3, then run
+`/bartlebot:setup`. It sees the existing setup and only asks about you (Section 6).
+
+---
+
+**Questions?** Ask Claude in the Claude Cases folder ("how do I…," "what can you
+do," "is there a command for…"). The help skill answers from this guide and the
+skill files, and points to the exact command.
+
+## 1. Companion software
+
+**Required**
+
+| Software | Why |
+|---|---|
+| **Claude desktop app**, on a plan that includes Cowork | BartleBot runs in Cowork. Team mode needs each lawyer on their own Claude account; a Team or Enterprise plan lets the firm share the Case Dashboard inside the organization. |
+| **A synced folder for the case files**: the Dropbox desktop app, or OneDrive syncing a SharePoint library | The `Claude Cases` folder must be an ordinary folder on your computer. In team mode everyone syncs the same folder. With OneDrive, set the folder to **Always keep on this device** so Claude can read files that would otherwise be online-only. |
+| **Microsoft Word** (desktop) | Briefs, letters, and discovery come out as Word documents on the firm's templates, with content controls, line-numbered pleading paper, and Table of Authorities fields. |
+
+**Recommended**
+
+| Software | Used for |
+|---|---|
+| **Google Calendar** | Court deadlines and hearings (protocols §11), the Case Dashboard's calendar panel, the daily brief. Outlook calendars are not yet supported for the shared deadlines calendar. |
+| **Todoist** | One project per case for tasks (protocols §12), the dashboard's task panels, the daily brief. |
+| **Microsoft 365 (Outlook)** or **Gmail** | Drafting time entries from your email (the timesheets skill reads Outlook mail and Google Calendar), and the daily brief's "email to act on" section (either provider). |
+| **Westlaw** | The research skills write Westlaw search strings and citation lists for you to run; you download the opinions and put them in the folder. Claude does not sign in to Westlaw. |
+
+**Optional**
+
+| Software | Used for |
+|---|---|
+| **Obsidian** | Browsing the case files as linked notes. Setup can install the folder settings (Section 4, Step 6). |
+| **FreshBooks**, with an **n8n** (or similar) automation | Posting approved timesheets and keeping the matter and timekeeper lookup current (Section 10). Without it, timesheets drafts entries only. |
+
+Nothing else needs installing. Python, LibreOffice, and the document libraries the
+skills use come with Claude's workspace.
+
+---
+
+## 2. Install the plugin
+
+1. In the Claude desktop app, select **Customize** in the sidebar, then **Plugins**.
+2. Use the upload option and select the `bartlebot-vX.Y.Z.plugin` file. (If your firm
+   distributes BartleBot through a GitHub repository set up as a plugin marketplace,
+   select **Add marketplace**, enter the repository, and install BartleBot from it.
+   **Check for updates** on that marketplace then pulls new versions.)
+3. Confirm BartleBot appears under your installed plugins. Commands show up as
+   `/bartlebot:<command>`, and skills start on their own when a request matches. The
+   `bartlebot:` prefix is optional: `/open-case` works as long as no other installed
+   plugin has a command of the same name.
+
+**Updating from a file:** remove the old version first (**Customize > Plugins**, open
+BartleBot, **Remove**), then install the new file. An in-place overwrite can
+silently clip a file that grew between versions.
+
+**Coming from the `legal` plugin?** BartleBot 1.0 is the same toolkit under a new name
+(the last `legal` version was 4.30.0). Remove `legal` before installing BartleBot, or
+every command will exist twice. Your Claude Cases folder, firm settings, and
+templates carry over unchanged.
+
+---
+
+## 3. Connect your tools
+
+### Step 1 — Connect the Claude Cases folder
+
+Create (or locate, if your firm already has one) the `Claude Cases` folder inside your
+synced Dropbox or SharePoint folder. In Cowork, connect that folder to your work
+session. Claude reads and writes the case files there, on your computer.
+
+### Step 2 — Add connectors
+
+A connector signs Claude in to one of your apps with your own account. For each app
+you use:
+
+1. Select **Customize** in the sidebar, then **Connectors**.
+2. Select **Discover**, search for the app, and open it.
+3. Select **Connect to Claude**, sign in to the app in your browser, and approve access.
+4. Confirm it shows **Connected** under **Your connectors**.
+
+On a Team or Enterprise plan, an organization Owner must add a connector for the
+organization before members can connect it; if you see **Request** instead of a
+connect button, ask the Owner.
+
+| Connector | What uses it |
+|---|---|
+| Google Calendar | Timesheets (your meetings and calls); calendaring in process-inbox, open-case, discovery-respond, and other commands; the dashboard; the daily brief |
+| Todoist | Tasks in the same commands; the dashboard; the daily brief |
+| Microsoft 365 | Timesheets (Outlook mail); the daily brief for Outlook users |
+| Gmail | The daily brief for Gmail users |
+| Dropbox (or Microsoft 365 for SharePoint) | A fallback when a scheduled task starts without the folder attached: reading for the daily brief, and recording a failed manager run. Never used to edit case files |
+| n8n | The firm's billing automation, if it has one |
+
+### Step 3 — Turn connectors on and set permissions
+
+In a chat, select **+** in the message box, then **Connectors**, and make sure the
+ones you need are on. The first time Claude uses a tool, it asks for approval:
+**Allow once** or **Always allow**. For tools a scheduled task uses (the daily brief,
+the time write-up), set them to **Always allow** on the connector's page under
+**Tool permissions**, or the unattended run will stop and wait for an approval.
+
+---
+
+## 4. Set up for your firm
+
+Run:
+
+```
+/bartlebot:setup
+```
+
+Setup checks the folder first. In an empty folder it builds the system for a new
+firm, the steps below. In a folder that already has `_system/protocols.md` it joins
+you to the existing setup or edits your own settings instead (Section 6), and never
+overwrites the firm's files without asking.
+
+### Step 1 — Folder structure
+
+Setup creates:
+
+- `_inbox/` — drop new documents here for processing (solo mode)
+- `_processed/` — processed documents move here
+- `_intake/` — prospective-client intake records
+- `_system/` — protocols, firm settings, templates, intake checklists, the case index,
+  and scripts
+- a project `CLAUDE.md` with the firm's voice, tone, credibility, and citation rules
+
+### Step 2 — Firm information
+
+Setup asks, in short rounds, for:
+
+- **Firm:** name as it appears on pleadings; short name; address; telephone and fax;
+  website; general email; the county and city where fees are payable; the state whose
+  law governs the contingent fee agreements; and the firm's standard contingency
+  percentages.
+- **People:** each attorney's name as signed, initials, email, and bar admissions
+  (state and number for each); paralegals and staff; titles and hourly rates if the
+  firm bills by the hour.
+- **Systems:** the deadlines calendar, the Todoist firm project, and the billing
+  system (`freshbooks` or `none`).
+- **Template defaults:** which attorneys appear in court-filing counsel blocks, and in
+  what order; who signs filings and letters by default; who signs fee agreements.
+
+The answers go into `_system/firm-settings.md`. Every skill reads that file instead of
+assuming. Anything you don't know yet stays `{verify}`; Claude reports it when a
+document needs it. To change a firm fact later, edit that file, or say "update the
+firm settings."
+
+### Step 3 — Word templates
+
+Setup fills the plugin's generic templates with your firm's information and saves the
+filled copies in `_system/templates/`:
+
+- court and discovery templates (California line-numbered pleading paper and an
+  unlined set for other courts);
+- one letterhead per attorney, the fax cover, and the memo;
+- the termination-of-engagement letter and the Hearing Notebook models;
+- three fee agreements: class action, individual contingent, and hourly.
+
+Review them before first use. In particular:
+
+- **Use your own templates where you have them.** Save your firm's file under the same
+  name in `_system/templates/` (for example, a letterhead with an embedded signature
+  image). Claude always uses the firm's copy before the plugin's.
+- **Fee agreements need a lawyer's review for your state.** The generic agreements
+  keep Texas-specific provisions (the State Bar of Texas notice; in the hourly
+  agreement, also a California notice and the Texas Lawyers' Creed).
+- **To regenerate a template** after changing firm settings, delete the filled copy in
+  `_system/templates/` and run `/bartlebot:setup` again (template step). Setup never
+  overwrites a file already there.
+
+### Step 4 — Calendar and task IDs
+
+Open `_system/protocols.md` and fill in:
+
+- **Section 11 (Calendaring):** the deadlines calendar ID, color preferences, and the
+  case nickname table (add a nickname as you open each case).
+- **Section 12 (Todoist):** the Todoist project ID for each case.
+
+With the connectors from Section 3, Claude can look these up: say "fill in our
+calendar and Todoist IDs in the protocols."
+
+### Step 5 — House style and working rules
+
+- **`CLAUDE.md`** (in the Claude Cases folder) sets voice, tone, citation, and
+  collaboration rules for every session. Edit it to match your firm's style.
+- **`_system/protocols.md`** sets the folder structure, intake procedures, calendaring
+  and task conventions, and closing procedures. Change anything that doesn't fit how
+  your firm works.
+- **`_system/intake-checklists/`** holds the document intake checklists; add your own.
+- **Timesheets:** list anyone who drafts time for an attorney in
+  `_system/timesheet-assistants.md`. Firm-specific matching rules (how to recognize a
+  client or matter in an email) go in `_system/timesheet-matching-rules.md`.
+
+### Step 6 — Scripts and Obsidian
+
+Setup copies the link-check, case-view, team-mode, and template-fill scripts into
+`_system/scripts/`. If you browse the folder in Obsidian, setup also installs the
+folder settings; reload Obsidian afterward.
+
+### Step 7 — Solo or team
+
+Setup asks whether one lawyer will use this folder (**solo**, the default) or
+several lawyers, each on their own Claude account (**team**). It then writes your
+profile, `_system/users/<Initials>.md`, which holds your email folders and daily-brief
+settings and, in team mode, your cases and roles (Section 6). A solo firm can switch to
+team mode later by re-running `/bartlebot:setup`.
+
+### Step 8 — Optional scheduled tasks
+
+Setup offers to schedule a daily brief, a nightly time write-up, a manager run (team
+mode), and a dashboard refresh (solo mode). You choose which, when, and how often.
+Setup runs each one once as a test and tells you its approval setting.
+
+---
+
+## 5. Open your first case
+
+Provide the complaint or other case documents (attach them in chat, or, in solo mode,
+drop them in `_inbox/`) and run `/bartlebot:process-inbox`, or ask Claude to build the
+case files (the case-analysis skill). When the firm is retained on a new matter, run
+`/bartlebot:open-case` to set up its Todoist project, limitations deadlines, client
+preservation letter, and news monitoring.
+
+---
+
+## 6. Working as a team
+
+In team mode several lawyers share one Claude Cases folder (Dropbox, or a
+SharePoint library synced to each computer) without overwriting each other's work.
+
+- **Roles.** For each case you follow, you are its **manager**, **backup**, or a
+  **subscriber**. Your choices live in your own profile, `_system/users/<Initials>.md`;
+  only your Claude writes it. One person is also the **firm-wide manager**, who keeps
+  the case index, protocols, firm settings, and templates.
+- **One writer per file.** The case's acting manager writes its case files and files
+  its documents. Everyone else's Claude leaves **suggestions** in the case's `_queue/`
+  folder and tells you what it queued. Drafts, research, and new letters are written by
+  anyone, as always.
+- **Deadlines and tasks.** Anyone may calendar a deadline or add a task, after Claude
+  checks for a duplicate; a subscriber's addition leaves a notice for the manager.
+- **Documents come in through your chat.** Attach a document and say "file this."
+  Claude checks it hasn't already been handled by someone else, then files it (if you
+  manage the case) or queues it for the manager.
+- **Manager runs.** `/bartlebot:manage-cases` applies routine suggestions, flags the ones
+  that need your judgment, and writes a run report. Run it by hand, or schedule it.
+- **Away.** Tell Claude "I'm out until November 20." Your backups act for your cases
+  until then. Nobody takes over a case without agreeing to.
+
+**Joining a team:** install BartleBot, connect the shared Claude Cases folder, and run
+`/bartlebot:setup`. It creates your profile and asks which cases to follow and in what
+role. Nothing else is changed. Re-run setup any time to change your cases or roles.
+
+---
+
+## 7. How the file system works
+
+Everything lives under your connected `Claude Cases` folder.
+
+- Each matter is a subfolder named by its **short name** (e.g., `Smith-v-Acme`).
+- Inside a case folder, the **case analysis files** (numbered `00`–`07`) hold the
+  master summary, claims and elements, chronology, witness summaries, legal issues,
+  discovery status, deadlines and tasks, and procedural history.
+- `docket/` holds pleadings and filings. `key-documents/` is reserved for
+  discovery-produced evidence — keep filings out of it.
+- `work-product/meeting-notes/` holds meeting notes. Drop notes in any format
+  (Word, PDF scan, email, transcript, photo) in the inbox; Claude files the original
+  and writes a Markdown summary beside it.
+- `_system/protocols.md` is the roadmap. When a command needs a fact, it looks in
+  the appropriate case file rather than guessing. Verify against primary sources.
+
+`_system/protocols.md` is the single source of truth for folder structure, intake
+procedures, context-loading rules, and calendaring/task standards. Read it once.
+
+---
+
+## 8. Command catalog
+
+Commands are run explicitly with `/bartlebot:<name>`.
+
+**Setup & intake**
+
+- `/bartlebot:setup` — create the Claude Cases structure (first user), join a team, or
+  change your own cases, roles, away dates, and scheduled tasks.
+- `/bartlebot:open-case` — convert a signed matter into an active case: Todoist project,
+  limitations calendaring, client preservation letter, news monitoring, FreshBooks +
+  firm lookup registration.
+- `/bartlebot:process-inbox` — process new documents in `_inbox/`: identify, file to the
+  right case, update case files, create todos and calendar deadlines, archive.
+- `/bartlebot:client-intake` — vet a prospective client or class representative: core
+  questionnaire plus a case-type module (pixel-healthcare, vppa, general-claim), the
+  adequacy screen, and an intake record in `_intake/`.
+- `/bartlebot:close-case` — close a case that is over (protocols §19): confirm finality,
+  protective-order returns, termination-of-engagement letter, delete future calendar
+  events and Todoist tasks after your approval, case index and dashboard, move the
+  folder to `zz_closed/`.
+
+**Drafting**
+
+- `/bartlebot:draft-brief` — draft a brief via the outline → approve → draft protocol
+  (auto-selects motion, response, or reply); pauses for your approval between sections.
+- `/bartlebot:discovery-draft` — draft requests for production, interrogatories, or
+  requests for admission to propound on opponents.
+- `/bartlebot:discovery-respond` — analyze incoming discovery, calendar response dates,
+  produce a request-by-request chart with suggested objections, then draft responses.
+- `/bartlebot:discovery-meet-and-confer-letter` — draft a meet-and-confer letter on the other
+  side's deficient responses; calendars the motion deadline and follows the court's conferral rule.
+- `/bartlebot:draft-deposition-outline` — draft a deposition outline for a named deponent.
+- `/bartlebot:client-update` — draft a periodic client update letter from the most
+  recent one in the case file.
+
+**Research & review**
+
+- `/bartlebot:summarize-authorities` — pull authorities from the inbox and produce structured
+  case summaries, filed per protocol.
+- `/bartlebot:cite-check` — verify every citation in a brief for form, accurate quotation,
+  and support; iterates until clean.
+- `/bartlebot:proofread` — three parallel review passes (grammar/punctuation, defined
+  terms/consistency, style) following Chicago Manual of Style.
+
+**Hearings & trial**
+
+- `/bartlebot:hearing-notebook` — assemble a print-ready binder of documents and
+  authorities with tabbed slipsheets, cover, and spine.
+- `/bartlebot:trial-prep` — Phase 1 builds the trial-prep task list; Phase 2 assembles
+  the Trial and Deposition Notebooks.
+
+**Team mode**
+
+- `/bartlebot:manage-cases` — process the suggestion queues for the cases you manage or
+  back up: apply routine items, flag judgment items, verify notices, report problems.
+  `/bartlebot:manage-cases review flagged` walks through flagged items with you.
+
+**Status & dashboards**
+
+- `/bartlebot:status-briefing` — short status memo across cases (or a named group); in
+  team mode, the cases you follow.
+- `/bartlebot:case-dashboard` — build/refresh the live Case Dashboard artifact with
+  Google Calendar and Todoist integration.
+- `/bartlebot:case-view` — an ad hoc, filterable chronology or docket view for one case
+  (mini-chron by issue or witness; docket by category), generated from the tagged
+  `02`/`07` files and published as an artifact. Nothing is written to the case folder.
+
+**Maintenance**
+
+- `/bartlebot:learn` — at the end of a session, review what was learned and propose
+  updates to skills, commands, or protocols (waits for your approval before writing).
+
+---
+
+## 9. Skill catalog
+
+Skills trigger automatically when your request matches their purpose; you don't
+invoke them by name. The major ones:
+
+- **help** — answers how-to questions about the plugin and the firm's systems, gives new users a tour of what Claude can do, and points to the right command.
+- **case-analysis** — create/maintain the numbered case files for a matter.
+- **client-intake** — the questionnaire, modules, and adequacy screen behind
+  `/bartlebot:client-intake`; feeds the named-plaintiff section of case-evaluation.
+- **case-evaluation** — structured go/no-go evaluation of a prospective matter,
+  ending in an evaluation memo.
+- **close-case** — the seven-step closing checklist behind `/bartlebot:close-case`;
+  every deletion, the letter, and the folder move wait for your approval.
+- **fee-agreement** — fill the firm's POA and contingent fee agreement template for
+  signature; `/bartlebot:open-case` expects the executed copy in `_control/`.
+- **opinion-summary** — structured summaries of judicial opinions, with PDF highlighting.
+- **legal-research** — formulate Westlaw Terms & Connectors queries, process the
+  results you download, and produce a research memo.
+- **motion-brief / response-brief / reply-brief** — the drafting engines behind
+  `/bartlebot:draft-brief`.
+- **deposition-outline** — examination outlines for adverse and third-party witnesses.
+- **draft-memo** — package research or evaluation into a firm-styled internal memo.
+- **convert-to-word** — convert markdown into a properly styled Word document using
+  the firm's legal styles (this replaces the old paste-and-format macro).
+- **case-dashboard** — the dashboard builder behind `/bartlebot:case-dashboard`.
+- **case-view** — the chronology/docket view builder behind `/bartlebot:case-view`; parses the
+  tagged tables in `02-chronology.md` and `07-procedural-history.md` (protocols §17).
+- **team-mode** — the roles, queue, chat-intake, and coverage rules for team mode;
+  also handles "I'm out until …" and "who manages this case?"
+- **daily-brief** — a short morning brief in chat for the cases you follow: today's
+  events, deadlines in the next week, tasks due, and emails that need action. Writes
+  nothing. Setup can schedule it.
+- **timesheets** — draft time entries from email, calendar, and daily
+  activity, your own or (for a listed assistant) an attorney's (see Section 10).
+
+---
+
+## 9A. For paralegals
+
+The shared Claude Cases folder already exists, so just connect the folder; in team
+mode, also run `/bartlebot:setup` to create your profile. The commands paralegals use most:
+
+- `/bartlebot:process-inbox` — file incoming documents and update the case files
+- `/bartlebot:cite-check` and `/bartlebot:proofread` — check a brief before filing
+- `/bartlebot:hearing-notebook` and `/bartlebot:trial-prep` — assemble notebooks and trial lists
+- `/bartlebot:summarize-authorities` — summarize authorities and link each summary to its PDF
+- `/bartlebot:case-view` — filtered chronology and docket views
+- `/bartlebot:client-intake` and `/bartlebot:close-case` — intake records and case closing
+
+The Word skills (convert-to-word, word-templates, filing-checklist,
+table-of-authorities) and the timesheets skill trigger on their own. The timesheets skill
+drafts your own time by default. If you draft time for an attorney from a copy
+mailbox, ask your plugin administrator to add you to `_system/timesheet-assistants.md`; the skill then starts
+in Assistant Summary mode for you.
+
+---
+
+## 10. Firm billing integration (timesheets)
+
+The timesheets skill drafts time entries from your email, calendar, files, and tasks.
+How far it goes depends on the `billing:` block of `_system/firm-settings.md`:
+
+- **`system: none`** — Claude drafts the entries in a workbook for your review. You
+  enter them in your billing software yourself.
+- **`system: freshbooks`** — the firm keeps a lookup spreadsheet of projects, services,
+  and people, synced to a local lookup file by an automation (the `sync` setting,
+  e.g., n8n). Claude matches each entry to a FreshBooks project and service, and an
+  approved workbook is posted to FreshBooks by the firm's submit path
+  (`submit_path`; for users without the synced app folder, a Dropbox File Request link
+  in `file_request_url`). `/bartlebot:open-case` walks you through adding a new matter
+  to FreshBooks and the lookup sheet.
+
+Who drafts whose time: everyone drafts their own by default. People who draft time for
+an attorney are listed in `_system/timesheet-assistants.md` (assistant, account email,
+attorney, copy mailbox); for them the skill starts in Assistant Summary mode. Other
+billing systems are not yet supported for automatic posting; the drafting half works
+with any of them.
+
+---
+
+## 11. House style and conventions
+
+The project `CLAUDE.md` and `_system/protocols.md` enforce the firm's standards.
+Highlights worth knowing on day one:
+
+- **Voice:** authoritative, confident, concise. Say it once; cut filler.
+- **Credibility:** verify every figure, defined term, and procedural detail against
+  source documents. A `{verify}` placeholder or a question is always better than an
+  invented fact or citation.
+- **Court filings:** the skills draft body text in markdown; the convert-to-word skill
+  drops it into the firm's Word templates (`_system/templates/` first, then the plugin's generic `references/templates/` — California
+  and federal pleadings, declarations, proposed orders (California and non-California), written discovery and deposition
+  notices, initial disclosures, letterheads, fax, memo) at each template's `{BODY}`
+  placeholder, keeping the caption and signature block, and fills the rest from
+  `--fill` flags. Don't hard-code outline numbers (`I.`, `A.1`) in headings — Word
+  styles supply them.
+- **Word format rules (v4.0.0):** Times New Roman throughout, heading numbers included;
+  preliminary matter (notice, TOC/TOA) numbered i, ii, … with the memorandum restarting
+  at 1 and a caption-only cover unnumbered; Table of Authorities left-aligned; signature
+  lines are underlined tabs at exact 15 pt, never underscores. Details in
+  `skills/convert-to-word/references/word-document-conventions.md` §§15–18.
+- **Punctuation:** em dashes take no surrounding spaces; periods and commas go inside
+  closing quotation marks; use en dashes for number ranges.
+
+---
+
+## 12. Keeping the system current
+
+As you and Claude work, use `/bartlebot:learn` at the end of a session to capture
+corrections and improvements into the skills, commands, or protocols. Over time the
+system gets more accurate to how your practice actually runs.
+
+For questions about a specific command or skill, open its file inside the installed
+plugin (`commands/<name>.md` or `skills/<name>/SKILL.md`) — each documents its own
+steps in detail.

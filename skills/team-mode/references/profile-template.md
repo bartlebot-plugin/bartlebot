@@ -1,0 +1,31 @@
+---
+# One file per user: Claude Cases/_system/users/<Initials>.md. Only this user's Claude writes it.
+name: "{Full Name}"
+initials: "{Initials}"
+email: "{Claude account email}"        # how Claude knows who is signed in
+calendar_provider: google               # google | outlook
+email_provider: gmail                   # gmail | outlook
+task_app: todoist
+firm_role: none                         # firm-manager | firm-backup | none
+away_until: ""                          # YYYY-MM-DD while away; the backup acts until then
+run_cadence: manual                     # manual | daily | weekly (day)
+email_folders: [Inbox]                  # e.g. [Action, Tomorrow, Next Week, Pending]
+email_lookback_days: 7                  # inbox users; folder users are scanned in full
+email_repeat_control: log               # log | sent-items
+---
+
+# Cases I Follow
+
+Cases not listed here are not followed: still readable, but left out of this user's brief and dashboard.
+Roles: manager (one per case), backup (one per case), subscriber.
+
+| Case | Role |
+|------|------|
+| {Case-Folder} | {manager / backup / subscriber} |
+
+# Coverage
+
+Agreed temporary takeovers (team-mode skill, "Backup and coverage"). Written only after the backup agrees in a live session.
+
+| Case | Covering for | Until | Agreed |
+|------|--------------|-------|--------|
