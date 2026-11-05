@@ -15,7 +15,7 @@ When `_system/firm-settings.md` sets `team.mode: team`, run the team-mode skill'
 
 1. Runs (or completes from notes) the **core questionnaire** — contact and background facts every intake needs — plus one **case-type module** with the questions that establish class membership and preserve the evidence for that kind of case.
 2. Applies the **adequacy and typicality screen** to the answers and lists every red flag with the fact behind it.
-3. Writes the **intake record** to `Claude Cases/_intake/<Last-First>_<YYYY-MM-DD>/` (a prospect has no case folder yet). When the matter is opened, `/bartlebot:open-case` moves the folder into the case's `_control/`.
+3. Writes the **intake record** to `_intake/<Last-First>_<YYYY-MM-DD>/` (a prospect has no case folder yet). When the matter is opened, `/bartlebot:open-case` moves the folder into the case's `_control/`.
 4. On request, drafts a **recommendation memo** (draft-memo skill) — one paragraph on the person, the screen results, and what documents remain to be collected.
 
 ## Inputs

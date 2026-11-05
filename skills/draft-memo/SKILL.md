@@ -27,8 +27,8 @@ The data sources depend on the memo type.
 
 **Legal research memo** — invoke or reference bartlebot:legal-research:
 
-- Research memo draft from `Claude Cases/[case]/legal-research/[topic]/research-memo.md`
-- Case summaries in `Claude Cases/[case]/legal-research/[topic]/case-summaries/`
+- Research memo draft from `[case]/legal-research/[topic]/research-memo.md`
+- Case summaries in `[case]/legal-research/[topic]/case-summaries/`
 - Westlaw query log and downloaded opinions
 - Any prior research notes in the case file
 
@@ -36,7 +36,7 @@ The data sources depend on the memo type.
 
 - Evaluation framework outputs (threshold barriers, liability, class cert prospects, damages, defendant solvency, named plaintiff adequacy, expert costs, evidence gaps, competing litigation)
 - Pre-filing investigation notes
-- Intake materials from `Claude Cases/[case]/correspondence/`
+- Intake materials from `[case]/correspondence/`
 - Any case summaries of supporting/adverse authority produced via bartlebot:opinion-summary
 
 **Work-attribution / fee-split memo:**
@@ -50,7 +50,7 @@ The data sources depend on the memo type.
 **Other internal memos:**
 
 - Ask the user what data sources are relevant
-- Check `Claude Cases/[case]/` first for anything responsive
+- Check `[case]/` first for anything responsive
 
 ### Step 3 — Confirm scoping questions
 
@@ -62,7 +62,7 @@ Memo-type-specific:
 
 ### Step 4 — Draft section by section in Markdown
 
-Save to `Claude Cases/[case]/work-product/[memo-name].md` (or `legal-research/[topic]/` for research memos that fit the standard research workflow).
+Save to `[case]/work-product/[memo-name].md` (or `legal-research/[topic]/` for research memos that fit the standard research workflow).
 
 #### Standard structure for legal research memos
 
@@ -106,11 +106,11 @@ Pause for review after the first draft. Apply corrections without re-revising ot
 
 ### Step 6 — Convert to Word
 
-Use bartlebot:convert-to-word with `Memorandum.dotx`: the firm's own copy in `Claude Cases/_system/templates/` when one exists (it may use the firm's licensed fonts), otherwise the plugin's `references/templates/Memorandum.dotx` (Times New Roman and Arial). The template is a frame: the Memorandum banner, the TO / FROM / DATE / RE block, the initials line, and the cc: line are kept and the markdown body replaces `{BODY}` after the RE: line — so the markdown holds the memo body only (headings such as Question Presented, Short Answer, Facts, Analysis, Conclusion come from the markdown, not the template). Fill the header from the command line; the continuation header repeats the recipient and date from the same keys:
+Use bartlebot:convert-to-word with `Memorandum.dotx`: the firm's own copy in `_system/templates/` when one exists (it may use the firm's licensed fonts), otherwise the plugin's `references/templates/Memorandum.dotx` (Times New Roman and Arial). The template is a frame: the Memorandum banner, the TO / FROM / DATE / RE block, the initials line, and the cc: line are kept and the markdown body replaces `{BODY}` after the RE: line — so the markdown holds the memo body only (headings such as Question Presented, Short Answer, Facts, Analysis, Conclusion come from the markdown, not the template). Fill the header from the command line; the continuation header repeats the recipient and date from the same keys:
 
 ```bash
 python {convert-to-word SKILL_DIR}/scripts/md2docx.py memo.md memo.docx \
-    --reference "Claude Cases/_system/templates/Memorandum.dotx" \
+    --reference "<BartleBot folder>/_system/templates/Memorandum.dotx" \
     --fill "{Recipient}=Jane Q. Roe; John Smith" --fill "{Author}=Robert Smith" \
     --fill "{Date}=September 8, 2026" --fill "{Subject}=Venue transfer exposure in Smith" \
     --fill "{Initials}=A.E.T."
@@ -163,5 +163,5 @@ These are uncommon, but when they come up:
 
 ## Output
 
-- Markdown draft saved to `Claude Cases/[case]/work-product/[memo-name].md` (or `legal-research/[topic]/` for research memos)
+- Markdown draft saved to `[case]/work-product/[memo-name].md` (or `legal-research/[topic]/` for research memos)
 - Word version (if requested) saved alongside as `[memo-name].docx`

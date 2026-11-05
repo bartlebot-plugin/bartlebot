@@ -1,6 +1,6 @@
 ---
 name: case-analysis
-description: Generate and maintain comprehensive case analysis files for litigation matters. Creates and updates a structured set of Markdown files within the Claude Cases file system — including master summary, claims and elements, chronology, witness summaries, legal issues, discovery status, deadlines, and procedural history. Use when starting a new case, receiving new documents, updating case files, or when any task requires loading case context.
+description: Generate and maintain comprehensive case analysis files for litigation matters. Creates and updates a structured set of Markdown files within the BartleBot folder — including master summary, claims and elements, chronology, witness summaries, legal issues, discovery status, deadlines, and procedural history. Use when starting a new case, receiving new documents, updating case files, or when any task requires loading case context.
 ---
 
 # Case Analysis Skill
@@ -11,20 +11,20 @@ When `_system/firm-settings.md` sets `team.mode: team`, run the team-mode skill'
 
 ## Overview
 
-This skill enables Claude to generate and maintain a comprehensive, file-based case analysis system for litigation matters. Rather than a single monolithic document, the case analysis is distributed across a set of specialized Markdown files stored in a persistent folder structure under `Claude Cases/`. This system supports efficient context-loading for different task types and grows with the case as new documents and developments arrive.
+This skill enables Claude to generate and maintain a comprehensive, file-based case analysis system for litigation matters. Rather than a single monolithic document, the case analysis is distributed across a set of specialized Markdown files stored in a persistent folder structure under ``. This system supports efficient context-loading for different task types and grows with the case as new documents and developments arrive.
 
 ## File System Integration
 
 ### Location
 All case files live under the user's selected folder at:
 ```
-Claude Cases/[Case-Short-Name]/
+<BartleBot folder>/[Case-Short-Name]/
 ```
 
 ### System Files
 Protocols, templates, and the case index live at:
 ```
-Claude Cases/_system/
+<BartleBot folder>/_system/
 ```
 
 ### Before Any Case-Related Task
@@ -65,7 +65,7 @@ Most cases will be class actions. The master summary includes class definition, 
 
 ### Step 1: Create Folder Structure
 ```bash
-mkdir -p "Claude Cases/[Case-Short-Name]"/{docket,discovery/requests,discovery/responses,depositions,correspondence,key-documents,legal-research,court-procedures,jury-charge,work-product,drafts,templates,settlement,_control}
+mkdir -p "<BartleBot folder>/[Case-Short-Name]"/{docket,discovery/requests,discovery/responses,depositions,correspondence,key-documents,legal-research,court-procedures,jury-charge,work-product,drafts,templates,settlement,_control}
 ```
 A `press/` folder (news and media coverage, named `YYYY-MM-DD_[Outlet]_[Short-Title]` by publication date) is created only when the first item arrives.
 
@@ -161,10 +161,10 @@ Summarize what was updated and flag any new deadlines, action items, or strategi
 Every document a case note cites gets a relative Markdown link, path relative to the note, spaces as `%20`, visible text unchanged: `[docket/2024-01-09_Complaint.pdf](docket/2024-01-09_Complaint.pdf)`. Notes in subfolders climb with `../`. No wikilinks. Files under `drafts/` and `templates/` carry no links (they become Word documents). After editing a case's notes, run the link check on that case:
 
 ```
-python3 "<Claude Cases>/_system/scripts/link_case_files.py" "<Claude Cases>" --case <Case-Folder> --apply
+python3 "<BartleBot folder>/_system/scripts/link_case_files.py" "<BartleBot folder>" --case <Case-Folder> --apply
 ```
 
-Report any unresolved items it lists (missing file, ambiguous name) instead of guessing a target. If `02-chronology.md` or `07-procedural-history.md` changed, also rebuild the case's standing view: `python3 "<Claude Cases>/_system/scripts/case-view/build_case_views.py" "<Claude Cases>" --case <Case-Folder>` (case-view skill).
+Report any unresolved items it lists (missing file, ambiguous name) instead of guessing a target. If `02-chronology.md` or `07-procedural-history.md` changed, also rebuild the case's standing view: `python3 "<BartleBot folder>/_system/scripts/case-view/build_case_views.py" "<BartleBot folder>" --case <Case-Folder>` (case-view skill).
 
 ### Calendar Reconciliation
 

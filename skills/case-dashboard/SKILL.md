@@ -1,6 +1,6 @@
 ---
 name: case-dashboard
-description: Build and maintain a Case Dashboard — a private claude.ai artifact that shows every active case in the firm's Claude Cases folder as a card grid with live Google Calendar and Todoist integration. MANDATORY TRIGGERS — build dashboard, case dashboard, dashboard, refresh dashboard, rebuild dashboard, firm dashboard, case overview dashboard, case tracker, cases dashboard. Use when first setting up the dashboard for a user, when rebuilding it from scratch, or when refreshing it from updated case files. Invoked by the /case-dashboard command.
+description: Build and maintain a Case Dashboard — a private claude.ai artifact that shows every active case in the firm's BartleBot folder as a card grid with live Google Calendar and Todoist integration. MANDATORY TRIGGERS — build dashboard, case dashboard, dashboard, refresh dashboard, rebuild dashboard, firm dashboard, case overview dashboard, case tracker, cases dashboard. Use when first setting up the dashboard for a user, when rebuilding it from scratch, or when refreshing it from updated case files. Invoked by the /case-dashboard command.
 ---
 
 # Case Dashboard Skill
@@ -25,9 +25,9 @@ The artifact is private to the user until they share it from the page's Share me
 ## File Locations
 
 - Template: `{plugin root}/skills/case-dashboard/dashboard-template.html` — Artifact page content with `{{PLACEHOLDER}}` tokens in place of firm-specific data.
-- Live dashboard: a claude.ai artifact. Its URL is recorded in `Claude Cases/_system/protocols.md` Section 11 as "Case Dashboard URL".
-- Source copy: `Claude Cases/_system/dashboard/case-dashboard_source_<YYYY-MM-DD>.html` — an exact copy of what is live. Every refresh starts from the newest source copy, and every successful publish replaces it.
-- Firm configuration: `Claude Cases/_system/protocols.md` Sections 11 (Calendar) and 12 (Todoist).
+- Live dashboard: a claude.ai artifact. Its URL is recorded in `_system/protocols.md` Section 11 as "Case Dashboard URL".
+- Source copy: `_system/dashboard/case-dashboard_source_<YYYY-MM-DD>.html` — an exact copy of what is live. Every refresh starts from the newest source copy, and every successful publish replaces it.
+- Firm configuration: `_system/protocols.md` Sections 11 (Calendar) and 12 (Todoist).
 
 ## Page Format — Read Before Editing the Template or a Source Copy
 
@@ -36,7 +36,7 @@ The artifact is private to the user until they share it from the page's Share me
 - `GCAL_TOOL`, `TODOIST_FIND_TASKS`, and `TODOIST_FIND_BY_DATE` are internal route keys, not connector tool names. No connector UUID belongs anywhere in the page.
 - Dates: calendar all-day values go through `parseGCalDate()` and Todoist due dates through `parseTaskDate()`. Never pass a date-only string (`YYYY-MM-DD` or `...T00:00:00Z`) straight to `new Date()` — it parses as UTC and shows the previous day in U.S. time zones. Do not remove or bypass either helper.
 - Never introduce `window.cowork` or any Cowork artifact API. Those tools were retired on 10/7/2026.
-- The popup's Status and Deadline notes render through `detailBulletsHtml()`; links are built by `obsidianHref()` from `OBSIDIAN_VAULT` ("Claude Cases"). Each link is a plain `<a href="obsidian://open?vault=…&file=…" target="_blank">` with no click handler. Users open them with claude.ai's "open links in default browser" option, which hands the link to Obsidian, so keep them plain anchors. Never edit `detailBulletsHtml`, `obsidianHref`, or `OBSIDIAN_VAULT`.
+- The popup's Status and Deadline notes render through `detailBulletsHtml()`; links are built by `obsidianHref()` from `OBSIDIAN_VAULT` (the `{{VAULT_NAME}}` token). Each link is a plain `<a href="obsidian://open?vault=…&file=…" target="_blank">` with no click handler. Users open them with claude.ai's "open links in default browser" option, which hands the link to Obsidian, so keep them plain anchors. Never edit `detailBulletsHtml`, `obsidianHref`, or `OBSIDIAN_VAULT`.
 - The page keeps no browser storage and writes nothing. All changes flow from case files to the dashboard, never the reverse.
 
 ## Configuration Discovery
@@ -77,7 +77,7 @@ Load the `artifact-capabilities` skill and read its live connector roster. Recor
 
 ### Which folders to inventory
 
-List every direct subfolder of `Claude Cases/` whose name does NOT start with `_`. Skip `_inbox`, `_processed`, `_system`, `_templates`, `_closed`, `zz_closed` (closed cases, protocols §19), and any folder the user excludes. Folders that are not cases (for example, `AI Legal Librarian` or `Claude outputs`) are excluded too.
+List every direct subfolder of `` whose name does NOT start with `_`. Skip `_inbox`, `_processed`, `_system`, `_templates`, `_closed`, `zz_closed` (closed cases, protocols §19), and any folder the user excludes. Folders that are not cases (for example, `AI Legal Librarian` or `Claude outputs`) are excluded too.
 
 Also skip any folder that has no `00-master-summary.md` (not a case folder), and any folder whose `00-master-summary.md` first heading contains "EVALUATION ONLY" or "not engaged" (a matter under evaluation, not an active case). List skipped evaluation folders by name in the report so the user can add one deliberately once the firm is engaged.
 
@@ -149,7 +149,7 @@ Read if present:
 - Each is an array of `{ text, file?, label? }`, 3–6 items, rendered as bullets in the popup's Status and Deadline notes, matching the Next field.
 - Each `text` is one line, about 80 characters or fewer. Status says where the case stands. Deadline notes carry what the Next bullets can't: open {verify}/{confirm} flags, conflicts, and items with no fixed date.
 - No calendar event IDs, rule computations, source chains, or narrative in `text`. That detail lives in the case files; link to it instead. Never paste long text back into either field.
-- `file` is a path from the Claude Cases vault root, forward slashes, spaces as-is, to an existing `.md` note or `.pdf` in the case folder. The page builds the `obsidian://` URL. No links into `_system/` or `drafts/`, and none to `.msg` or `.docx` files. `label` is short link text (defaults to the file name without `.md`).
+- `file` is a path from the BartleBot folder (the vault root), forward slashes, spaces as-is, to an existing `.md` note or `.pdf` in the case folder. The page builds the `obsidian://` URL. No links into `_system/` or `drafts/`, and none to `.msg` or `.docx` files. `label` is short link text (defaults to the file name without `.md`).
 - The last Status item is always `{ text: "Full case summary", file: "<Case>/00-master-summary.md", label: "00 master summary" }`; the last Deadline notes item is always `{ text: "Full deadlines table", file: "<Case>/06-deadlines-and-tasks.md", label: "06 deadlines" }`. Link the controlling order, brief, or letter where a bullet rests on one.
 - A plain string in either field still renders (legacy), but never write one.
 
@@ -159,12 +159,13 @@ If any field cannot be extracted from the case files, use `{verify}` (not an emp
 
 ## Template Substitution
 
-Load `dashboard-template.html` from this skill's folder and replace all nine tokens. Leaving any `{{...}}` in the final page is a build failure.
+Load `dashboard-template.html` from this skill's folder and replace all ten tokens. Leaving any `{{...}}` in the final page is a build failure.
 
 ### Text tokens
 
 - **`{{DASHBOARD_TITLE}}`** (in `<title>` and `<h1>`) — default `Case Dashboard`.
 - **`{{FIRM_NAME}}`** (sub-header and Co-Counsel tab copy) — plain text, e.g., `Smith & Jones LLP`; a bare `&` renders correctly in both places.
+- **`{{VAULT_NAME}}`** (footer, Obsidian links, court-procedures path) — `vault.name` from `_system/firm-settings.md`, the BartleBot folder's name (default `BartleBot`).
 - **`{{USER_CAL_LABEL}}`** (footer, event source tags, comments) — the user's initials, e.g., `JQR`. Display-only; the CSS class key is the literal `User`.
 
 ### Connector tokens
@@ -196,7 +197,7 @@ Work on a copy in the outputs directory named `case-dashboard.html`, then:
 1. Confirm zero occurrences of `{{`.
 2. Extract ALL `<script>` blocks, join them, and run `node --check`.
 3. Evaluate the `const CASES = [ ... ];` array with `new Function(... + '; return CASES;')`; confirm the entry count equals the confirmed inventory and the `short_name:` count matches.
-4. Confirm every case has a `next_items` array whose entries each have a `date` (YYYY-MM-DD or null) and a non-empty `text`, and that `status_summary` and `next_deadline` are each non-empty arrays whose entries have a non-empty `text`; confirm every `file` exists under Claude Cases (`test -f` with device_bash).
+4. Confirm every case has a `next_items` array whose entries each have a `date` (YYYY-MM-DD or null) and a non-empty `text`, and that `status_summary` and `next_deadline` are each non-empty arrays whose entries have a non-empty `text`; confirm every `file` exists under the BartleBot folder (`test -f` with device_bash).
 5. Confirm zero occurrences of `cowork` and of `mcp__` (no connector UUIDs).
 6. Confirm the file starts with `<title>` and contains no `<!doctype>`, `<html>`, `<head>`, or `<body>` tag.
 7. Confirm `function parseTaskDate` and `function parseGCalDate` are present and that no `new Date(` call takes a `dueDate` argument directly.
@@ -216,7 +217,7 @@ Load the `artifact-capabilities` skill before the first publish (it governs the 
   ```
   Record the returned URL in protocols.md Section 11 as "Case Dashboard URL".
 - **Rebuild or refresh of an existing dashboard:** pass `url` = the recorded Case Dashboard URL, `file_path`, and a short `label` naming the cases changed. OMIT `capabilities` and `icon` so the stored declaration and icon carry forward. If the publish is refused because the artifact changed since your copy, read the live version (`action: "read"`), re-apply the changes to it, and publish again.
-- **After every successful publish:** copy the published file to `Claude Cases/_system/dashboard/case-dashboard_source_<today>.html` and delete the previous source copy. If `rm` fails with "Operation not permitted", request delete permission for the folder first. The source copy must always match what is live.
+- **After every successful publish:** copy the published file to `_system/dashboard/case-dashboard_source_<today>.html` and delete the previous source copy. If `rm` fails with "Operation not permitted", request delete permission for the folder first. The source copy must always match what is live.
 - **If the publish fails or the `Artifact` tool is unavailable:** do not replace or delete the existing source copy. Save the patched file as `_system/dashboard/case-dashboard_PENDING-PUSH_<today>.html` and say so at the top of the report.
 - After publishing, say in one sentence what changed. Do not paste the URL unless the user asks.
 
@@ -227,7 +228,7 @@ If the user opts into a weekly refresh, create a scheduled task:
 - Tool: the session's scheduled-task creation tool (resolve from the live tool list)
 - Name: `refresh-case-dashboard`
 - Cron: `0 7 * * 1` (Mondays, 7:00 a.m. local)
-- Prompt: the **Incremental Refresh Prompt** below, with the dashboard URL, calendar IDs, and Claude Cases path filled in. A scheduled run cannot ask the user questions, so the prompt must carry those values rather than deferring to protocols.md for them.
+- Prompt: the **Incremental Refresh Prompt** below, with the dashboard URL, calendar IDs, and BartleBot folder path filled in. A scheduled run cannot ask the user questions, so the prompt must carry those values rather than deferring to protocols.md for them.
 
 ### Incremental Refresh Prompt
 
@@ -251,7 +252,7 @@ sections.
    If no source copy exists, read the live page with the Artifact tool and save it
    as the source copy first.
 
-3. Inventory Claude Cases/ — every direct subfolder not starting with "_",
+3. Inventory the BartleBot folder — every direct subfolder not starting with "_",
    excluding zz_closed/. Skip any folder with no 00-master-summary.md (not a
    case) and any folder whose 00-master-summary.md first heading says
    "EVALUATION ONLY" or "not engaged"; list skipped evaluation folders in the
@@ -343,4 +344,4 @@ carried forward.
 | Refresh reintroduces stale data | Source copy drifted from the live page (a publish without a source-copy update) | Read the live page with the Artifact tool, rebuild the source copy from it, then re-apply the changes |
 | Publish refused | The artifact changed since your copy | Read the live version, re-apply the changes, publish again |
 | All-day event shows one day early | The connector returns all-day dates as UTC-midnight ISO strings | Keep the template's `parseGCalDate` helper when editing |
-| Obsidian link does nothing | Browser blocked the custom-scheme link, or Obsidian not running | Use claude.ai's "open links in default browser" option; confirm the vault is named "Claude Cases" in Obsidian |
+| Obsidian link does nothing | Browser blocked the custom-scheme link, or Obsidian not running | Use claude.ai's "open links in default browser" option; confirm the Obsidian vault name matches `vault.name` in firm settings |

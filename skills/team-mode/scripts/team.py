@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """BartleBot team mode: profiles, roster, roles, queue names, intake markers.
 
-Standard library only. Every command takes the Claude Cases root as its first
-argument. Runtime copy: <Claude Cases>/_system/scripts/team.py.
+Standard library only. Every command takes the BartleBot folder as its first
+argument. Runtime copy: <BartleBot folder>/_system/scripts/team.py.
 
   mode         ROOT                              -> solo | team
   whoami       ROOT --email E                    -> the user's profile (JSON); exit 2 if none
@@ -323,6 +323,9 @@ def roster_data(root):
     fm, fb = firm_people(profs)
     if len(fm) != 1:
         issues.append("Firm-wide manager: %s." % ("none named" if not fm else "claimed by " + ", ".join(p["initials"] for p in fm)))
+    for p in profs:
+        if not str(p.get("inbox_folder", "")).strip():
+            issues.append("%s has no private inbox set (inbox_folder); setup, Step 13." % p["initials"])
     emails = {}
     for p in profs:
         emails.setdefault(str(p.get("email", "")).lower(), []).append(p["initials"])

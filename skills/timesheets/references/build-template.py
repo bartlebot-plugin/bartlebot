@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Build/refresh the canonical timesheet template at
-Claude Cases/_system/templates/timesheet-template.xlsx from cm-lookup-data.json.
+<BartleBot folder>/_system/templates/timesheet-template.xlsx from cm-lookup-data.json.
 
 The skill copies this template to the working file at the start of each
 timesheet run. The template is only rebuilt when the lookup data *content*
@@ -12,8 +12,8 @@ Usage:
     python3 build-template.py [TEMPLATE_PATH] [LOOKUP_JSON_PATH]
 
 Defaults:
-    TEMPLATE_PATH:    Claude Cases/_system/templates/timesheet-template.xlsx
-    LOOKUP_JSON_PATH: Claude Cases/_system/cm-lookup-data.json
+    TEMPLATE_PATH:    <BartleBot folder>/_system/templates/timesheet-template.xlsx
+    LOOKUP_JSON_PATH: <BartleBot folder>/_system/cm-lookup-data.json
 
 Exit codes:
     0  template already fresh (skipped) or successfully rebuilt
@@ -31,8 +31,8 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.workbook.defined_name import DefinedName
 
-DEFAULT_TEMPLATE = Path("Claude Cases/_system/templates/timesheet-template.xlsx")
-DEFAULT_LOOKUP   = Path("Claude Cases/_system/cm-lookup-data.json")
+DEFAULT_TEMPLATE = Path("_system/templates/timesheet-template.xlsx")  # relative to the BartleBot folder
+DEFAULT_LOOKUP   = Path("_system/cm-lookup-data.json")  # relative to the BartleBot folder
 
 METADATA_LABELS = [
     "submitted_by", "submitted_by_email", "timekeeper", "timekeeper_email",
@@ -96,7 +96,7 @@ def fetch_lookup(lookup_path: Path) -> dict:
     if not lookup_path.is_file():
         raise RuntimeError(
             f"Lookup file not found: {lookup_path}\n"
-            "Expected location: Claude Cases/_system/cm-lookup-data.json\n"
+            "Expected location: <BartleBot folder>/_system/cm-lookup-data.json\n"
             "This file is kept in sync by the firm's sync workflow "
             "(billing.sync in _system/firm-settings.md). Run it manually to populate the file."
         )

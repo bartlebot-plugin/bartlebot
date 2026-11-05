@@ -340,7 +340,7 @@ header.top .meta .date { font-weight: 600; color: #1f2937; font-size: 13px; }
 <div class="cards" id="cards"></div>
 
 <p class="footnote">
-  Case data from <code>Claude Cases</code> folder · Calendar from Google Calendar (Deadlines + {{USER_CAL_LABEL}}) · Click any card for details.
+  Case data from <code>{{VAULT_NAME}}</code> folder · Calendar from Google Calendar (Deadlines + {{USER_CAL_LABEL}}) · Click any card for details.
 </p>
 </div>
 
@@ -415,7 +415,7 @@ async function callMcp(toolConst, args) {
 </script>
 <script>
 // =================================================================
-// DATA: extracted from Claude Cases folder (as of today)
+// DATA: extracted from BartleBot folder (as of today)
 // =================================================================
 {{CASES_ARRAY}}
 
@@ -446,10 +446,10 @@ function nextItemsHtml(c) {
 
 // =================================================================
 // DETAIL BULLETS: modal Status + Deadline notes. Each item is
-// { text, file?, label? }; `file` is a path from the Claude Cases vault
+// { text, file?, label? }; `file` is a path from the BartleBot folder (vault root)
 // root and opens in Obsidian. A plain string still renders (legacy).
 // =================================================================
-const OBSIDIAN_VAULT = "Claude Cases";
+const OBSIDIAN_VAULT = "{{VAULT_NAME}}";
 function obsidianHref(file) {
   return "obsidian://open?vault=" + encodeURIComponent(OBSIDIAN_VAULT) + "&file=" + encodeURIComponent(file);
 }
@@ -638,7 +638,7 @@ function docList(files, basePath) {
 }
 
 function renderTab(c, tab) {
-  const basePath = `Claude Cases\\${c.short_name}\\court-procedures`;
+  const basePath = `${OBSIDIAN_VAULT}\\${c.short_name}\\court-procedures`;
   switch (tab) {
     case "overview":
       renderCaseOverview(c);

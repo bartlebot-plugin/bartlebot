@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Link case-file notes to the documents they cite (Obsidian, protocols §20).
 
-Scans the Markdown knowledge-base notes in each case folder of Claude Cases
+Scans the Markdown knowledge-base notes in each case folder of the BartleBot folder
 and, for every document the notes cite, writes a relative Markdown link:
 
   * a code span naming a file that exists in the case folder
@@ -25,7 +25,7 @@ any folder whose name starts with "_" or "." (drafts are written for Word,
 which never carries links). Nothing outside case folders is touched.
 
 Usage:
-  python3 link_case_files.py "<Claude Cases root>"            # dry run, report only
+  python3 link_case_files.py "<BartleBot folder>"            # dry run, report only
   python3 link_case_files.py "<root>" --apply                  # write changes
   python3 link_case_files.py "<root>" --case Smith-v-Acme --apply
 Options: --report PATH (default _system/link-reports/YYYY-MM-DD_link-report.md),
@@ -248,7 +248,7 @@ def _bare(text, note_dir, case_dir, index, res, note_rel, n):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    ap.add_argument('root', help='Path to the Claude Cases folder')
+    ap.add_argument('root', help='Path to the BartleBot folder')
     ap.add_argument('--case', action='append', help='Limit to this case folder (repeatable)')
     ap.add_argument('--apply', action='store_true', help='Write changes (default: dry run)')
     ap.add_argument('--report', default=None)
@@ -258,7 +258,7 @@ def main():
     root = os.path.abspath(a.root)
     VAULT['root'] = root
     if not os.path.isdir(os.path.join(root, '_system')):
-        sys.exit(f'Error: {root} does not look like Claude Cases (no _system/).')
+        sys.exit(f'Error: {root} does not look like a BartleBot folder (no _system/).')
     now = datetime.datetime.now()
     stamp = now.strftime('%Y-%m-%d_%H%M')
     reports = os.path.join(root, '_system', 'link-reports')

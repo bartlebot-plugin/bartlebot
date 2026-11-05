@@ -7,7 +7,7 @@ HTML page based on view-template.html.
 The Markdown files stay the source of truth. This script only reads them.
 
 Usage (typical):
-  python3 build_view.py --case-dir "Claude Cases/Smith-v-Acme" --out /tmp/acme-view.html \
+  python3 build_view.py --case-dir "<BartleBot folder>/Smith-v-Acme" --out /tmp/acme-view.html \
       --dataset docket --categories settlement,scheduling --title "Prime — settlement docket"
 
   python3 build_view.py --case-dir DIR --out FILE --dataset chron --issues release-scope --witnesses smith

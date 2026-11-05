@@ -9,7 +9,7 @@ description: Create comprehensive deposition outlines for adverse and third-part
 
 Draft the outline in Markdown, then convert it to Word with the convert-to-word skill and `Depo Outline.dotx` — the firm's own copy in `_system/templates/` when one exists, otherwise the plugin's (Arial and Times New Roman):
 
-`python {md2docx} outline.md "YYYY-MM-DD_Depo_Outline_[Deponent].docx" --reference "Claude Cases/_system/templates/Depo Outline.dotx" --title "[Case] Depo – [Deponent]" --fill "{Date}=[deposition date]"`
+`python {md2docx} outline.md "YYYY-MM-DD_Depo_Outline_[Deponent].docx" --reference "<BartleBot folder>/_system/templates/Depo Outline.dotx" --title "[Case] Depo – [Deponent]" --fill "{Date}=[deposition date]"`
 
 Every question is a heading. The heading level is its place in the outline: `#` for a topic (I.), `##` for a question (A.), `###` for a follow-up (1.), then `####`, `#####`, and `######` for deeper follow-ups (a., i., bullet). Do not use body text, bullets, or numbered lists; the template has no styles for them. Do not type outline numbers.
 

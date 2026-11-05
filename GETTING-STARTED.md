@@ -19,7 +19,7 @@ Joining a firm that already uses BartleBot? Do Sections 1–3, then run
 
 ---
 
-**Questions?** Ask Claude in the Claude Cases folder ("how do I…," "what can you
+**Questions?** Ask Claude in the BartleBot folder ("how do I…," "what can you
 do," "is there a command for…"). The help skill answers from this guide and the
 skill files, and points to the exact command.
 
@@ -30,7 +30,7 @@ skill files, and points to the exact command.
 | Software | Why |
 |---|---|
 | **Claude desktop app**, on a plan that includes Cowork | BartleBot runs in Cowork. Team mode needs each lawyer on their own Claude account; a Team or Enterprise plan lets the firm share the Case Dashboard inside the organization. |
-| **A synced folder for the case files**: the Dropbox desktop app, or OneDrive syncing a SharePoint library | The `Claude Cases` folder must be an ordinary folder on your computer. In team mode everyone syncs the same folder. With OneDrive, set the folder to **Always keep on this device** so Claude can read files that would otherwise be online-only. |
+| **A synced folder for the case files**: the Dropbox desktop app, or OneDrive syncing a SharePoint library | The BartleBot folder must be an ordinary folder on your computer. In team mode everyone syncs the same folder. With OneDrive, set the folder to **Always keep on this device** so Claude can read files that would otherwise be online-only. |
 | **Microsoft Word** (desktop) | Briefs, letters, and discovery come out as Word documents on the firm's templates, with content controls, line-numbered pleading paper, and Table of Authorities fields. |
 
 **Recommended**
@@ -72,17 +72,19 @@ silently clip a file that grew between versions.
 
 **Coming from the `legal` plugin?** BartleBot 1.0 is the same toolkit under a new name
 (the last `legal` version was 4.30.0). Remove `legal` before installing BartleBot, or
-every command will exist twice. Your Claude Cases folder, firm settings, and
+every command will exist twice. Your BartleBot folder, firm settings, and
 templates carry over unchanged.
 
 ---
 
 ## 3. Connect your tools
 
-### Step 1 — Connect the Claude Cases folder
+### Step 1 — Connect the BartleBot folder
 
-Create (or locate, if your firm already has one) the `Claude Cases` folder inside your
-synced Dropbox or SharePoint folder. In Cowork, connect that folder to your work
+Create (or locate, if your firm already has one) the folder that will hold all your
+cases, inside your synced Dropbox or SharePoint folder. Naming it `BartleBot` is
+suggested, but any name works; setup records the name you choose. This guide calls it
+the **BartleBot folder** whatever its name. In Cowork, connect that folder to your work
 session. Claude reads and writes the case files there, on your computer.
 
 ### Step 2 — Add connectors
@@ -199,7 +201,7 @@ calendar and Todoist IDs in the protocols."
 
 ### Step 5 — House style and working rules
 
-- **`CLAUDE.md`** (in the Claude Cases folder) sets voice, tone, citation, and
+- **`CLAUDE.md`** (in the BartleBot folder) sets voice, tone, citation, and
   collaboration rules for every session. Edit it to match your firm's style.
 - **`_system/protocols.md`** sets the folder structure, intake procedures, calendaring
   and task conventions, and closing procedures. Change anything that doesn't fit how
@@ -243,7 +245,7 @@ preservation letter, and news monitoring.
 
 ## 6. Working as a team
 
-In team mode several lawyers share one Claude Cases folder (Dropbox, or a
+In team mode several lawyers share one BartleBot folder (Dropbox, or a
 SharePoint library synced to each computer) without overwriting each other's work.
 
 - **Roles.** For each case you follow, you are its **manager**, **backup**, or a
@@ -256,15 +258,17 @@ SharePoint library synced to each computer) without overwriting each other's wor
   anyone, as always.
 - **Deadlines and tasks.** Anyone may calendar a deadline or add a task, after Claude
   checks for a duplicate; a subscriber's addition leaves a notice for the manager.
-- **Documents come in through your chat.** Attach a document and say "file this."
-  Claude checks it hasn't already been handled by someone else, then files it (if you
-  manage the case) or queues it for the manager.
+- **Your own inbox.** Each person has a private `BartleBot Inbox` folder that only they
+  can see, outside the shared folder. Right-click a file > **Send to > BartleBot Inbox**
+  (or attach it in chat), then run `/bartlebot:process-inbox`. Claude checks the document
+  hasn't already been handled by someone else, then files it (if you manage the case) or
+  queues it for the manager. Setup creates the shortcut with you.
 - **Manager runs.** `/bartlebot:manage-cases` applies routine suggestions, flags the ones
   that need your judgment, and writes a run report. Run it by hand, or schedule it.
 - **Away.** Tell Claude "I'm out until November 20." Your backups act for your cases
   until then. Nobody takes over a case without agreeing to.
 
-**Joining a team:** install BartleBot, connect the shared Claude Cases folder, and run
+**Joining a team:** install BartleBot, connect the shared BartleBot folder, and run
 `/bartlebot:setup`. It creates your profile and asks which cases to follow and in what
 role. Nothing else is changed. Re-run setup any time to change your cases or roles.
 
@@ -272,7 +276,7 @@ role. Nothing else is changed. Re-run setup any time to change your cases or rol
 
 ## 7. How the file system works
 
-Everything lives under your connected `Claude Cases` folder.
+Everything lives under your connected BartleBot folder.
 
 - Each matter is a subfolder named by its **short name** (e.g., `Smith-v-Acme`).
 - Inside a case folder, the **case analysis files** (numbered `00`–`07`) hold the
@@ -297,7 +301,7 @@ Commands are run explicitly with `/bartlebot:<name>`.
 
 **Setup & intake**
 
-- `/bartlebot:setup` — create the Claude Cases structure (first user), join a team, or
+- `/bartlebot:setup` — create the BartleBot folder structure (first user), join a team, or
   change your own cases, roles, away dates, and scheduled tasks.
 - `/bartlebot:open-case` — convert a signed matter into an active case: Todoist project,
   limitations calendaring, client preservation letter, news monitoring, FreshBooks +
@@ -404,7 +408,7 @@ invoke them by name. The major ones:
 
 ## 9A. For paralegals
 
-The shared Claude Cases folder already exists, so just connect the folder; in team
+The shared BartleBot folder already exists, so just connect the folder; in team
 mode, also run `/bartlebot:setup` to create your profile. The commands paralegals use most:
 
 - `/bartlebot:process-inbox` — file incoming documents and update the case files

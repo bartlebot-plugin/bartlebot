@@ -36,7 +36,7 @@ Do not skip to the memo. The quality of the output depends on the thoroughness o
 
 ### Step 1: Load Existing Context
 
-If a case folder already exists in Claude Cases:
+If a case folder already exists in the BartleBot folder:
 1. Read `00-master-summary.md`
 2. Read `01-claims-and-elements.md`
 3. Read any existing work product in the `work-product/` folder

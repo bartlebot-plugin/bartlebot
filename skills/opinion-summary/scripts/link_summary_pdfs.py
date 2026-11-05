@@ -24,7 +24,7 @@ legal-research/ (a cross-case link). Anything unmatched or ambiguous is
 reported, not linked.
 
 Usage:
-  python3 -I -B link_summary_pdfs.py "<Claude Cases root>"             # dry run
+  python3 -I -B link_summary_pdfs.py "<BartleBot folder>"             # dry run
   python3 -I -B link_summary_pdfs.py "<root>" --apply [--case Smith-v-Acme]
 With --apply, each changed summary is first copied to
 _system/link-reports/backups/<timestamp>/<case>/<path>; the report goes to
@@ -180,7 +180,7 @@ def main():
     a = ap.parse_args()
     root = os.path.abspath(a.root)
     if not os.path.isdir(os.path.join(root, '_system')):
-        sys.exit(f'Error: {root} does not look like Claude Cases (no _system/).')
+        sys.exit(f'Error: {root} does not look like a BartleBot folder (no _system/).')
     allc = cases(root, set(a.case) if a.case else None)
     idx = {name: pdf_index(p) for name, p, _ in allc}
     everything = [e for v in idx.values() for e in v]

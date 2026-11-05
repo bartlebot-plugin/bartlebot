@@ -9,7 +9,7 @@ Convert legal markdown to styled .docx files using Python (`mistune` + `python-d
 
 ## Read First
 
-Before any conversion or other Word-document work, read `references/word-document-conventions.md` in this skill's folder (firm formatting rules, letterhead-template gotchas, tracked-change editing) and, if it exists, `Claude Cases/_system/word-conventions-pending.md` (rules announced since this plugin was built).
+Before any conversion or other Word-document work, read `references/word-document-conventions.md` in this skill's folder (firm formatting rules, letterhead-template gotchas, tracked-change editing) and, if it exists, `_system/word-conventions-pending.md` (rules announced since this plugin was built).
 
 ## When to Use
 
@@ -97,7 +97,7 @@ Fill every other placeholder from the command line — the script replaces `{…
 
 ```bash
 python {SKILL_DIR}/scripts/md2docx.py body.md "Motion to Compel.docx" \
-    --reference "Claude Cases/_system/templates/CA Pleading.dotx" \
+    --reference "<BartleBot folder>/_system/templates/CA Pleading.dotx" \
     --case-no 1:26-cv-00001 --title "Compel Further Responses" \
     --fill "{County}=Los Angeles" --fill "{Hearing Date}=March 3, 2027" \
     --fill "{Hearing Time}=9:00 a.m." --fill "{Department}=12" --fill "{Judge}=Hon. A. Judge" \
@@ -112,7 +112,7 @@ A letterhead (an attorney's `<Initials> Letterhead.dotx` in `_system/templates/`
 
 ```bash
 python {SKILL_DIR}/scripts/md2docx.py letter.md "2026-09-15_Client-Update.docx" \
-    --reference "Claude Cases/_system/templates/JQS Letterhead.dotx" \
+    --reference "<BartleBot folder>/_system/templates/JQS Letterhead.dotx" \
     --fill "{METHOD}=EMAIL" \
     --fill "{addressee}=Jane Doe\n123 Main Street\nHouston, Texas 77002" \
     --fill "{subject}=Doe v. Example — Status" --fill "{Name}=Ms. Doe"

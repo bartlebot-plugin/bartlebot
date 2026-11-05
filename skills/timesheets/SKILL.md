@@ -9,7 +9,7 @@ Generate draft attorney time entries by analyzing email correspondence, calendar
 
 ## Firm Configuration
 
-Read `Claude Cases/_system/firm-settings.md` first. Its `billing:` block says how this firm bills:
+Read `_system/firm-settings.md` first. Its `billing:` block says how this firm bills:
 
 | Key | Meaning |
 |---|---|
@@ -47,7 +47,7 @@ After timesheets are generated, the assistant moves processed emails to the appr
 
 ## Architecture overview
 
-The firm's lookup data (projects, services, people) lives in the firm's lookup spreadsheet (`billing.lookup_sheet`). The sync workflow (`billing.sync`) copies it to the local lookup file (`billing.lookup_file`, default `Claude Cases/_system/cm-lookup-data.json`) on its schedule, and can be triggered manually. This skill reads that local JSON file at the start of each run — no network calls. ---
+The firm's lookup data (projects, services, people) lives in the firm's lookup spreadsheet (`billing.lookup_sheet`). The sync workflow (`billing.sync`) copies it to the local lookup file (`billing.lookup_file`, default `_system/cm-lookup-data.json`) on its schedule, and can be triggered manually. This skill reads that local JSON file at the start of each run — no network calls. ---
 
 ## Step-by-Step Workflow
 
@@ -94,7 +94,7 @@ Run this before gathering any data.
 **For Timekeeper Writeup:**
 - Use the Microsoft 365 connector to search the user's Outlook sent and received emails for the date range
 - Use the Google Calendar connector to pull calendar events for the date range
-- Sweep the share for the period's work product. This is the highest-priority data source — it is what shows drafting and research that never generated an email. Run, against the connected Claude Cases root:
+- Sweep the share for the period's work product. This is the highest-priority data source — it is what shows drafting and research that never generated an email. Run, against the connected BartleBot folder:
   `find "$R" -newermt "<start date> 00:00" -not -newermt "<end date +1> 00:00" -type f \( -name "*.md" -o -name "*.docx" -o -name "*.pdf" -o -name "*.xlsx" \) -printf '%TY-%Tm-%Td %TH:%TM  %p\n' | sort`
   Read any work-product or draft file the sweep returns that bears on the period, and log the case/matter, the write time and the nature of the work before turning to email. Exclude `_system/` maintenance writes, `_references/timesheets/` (this skill's own output) and plugin-build artifacts per the standing not-billed convention.
 - Check Todoist completions for the period as a second artifact proxy: `find-activity` with `objectType: "task"`, `eventType: "completed"`, the timekeeper's `initiatorId` from `user-info`, and `dateFrom`/`dateTo` set to the period. A completed per-case task with no file write and no email is work the sweep would otherwise miss.
@@ -113,7 +113,7 @@ Run this before gathering any data.
 
 For each item of work identified, determine:
 
-1. **Project**: Match to a project from the lookup data (fetched in Step 4). Read the firm's matching rules — `Claude Cases/_system/timesheet-matching-rules.md` when it exists, otherwise the plugin's `references/matching-rules.md` — for project matching rules and subject-matter cues. Every entry must be assigned to a real project — never leave the project blank or label it "UNMATCHED." If the work does not match a specific billable matter, assign it to the firm's **general project** (`billing.general_project`, with its project and client IDs) and mark the entry "Low" confidence so the reviewer can reassign it. If torn between two billable matters, choose the most likely and mark "Low" confidence.
+1. **Project**: Match to a project from the lookup data (fetched in Step 4). Read the firm's matching rules — `_system/timesheet-matching-rules.md` when it exists, otherwise the plugin's `references/matching-rules.md` — for project matching rules and subject-matter cues. Every entry must be assigned to a real project — never leave the project blank or label it "UNMATCHED." If the work does not match a specific billable matter, assign it to the firm's **general project** (`billing.general_project`, with its project and client IDs) and mark the entry "Low" confidence so the reviewer can reassign it. If torn between two billable matters, choose the most likely and mark "Low" confidence.
 
 2. **Service code**: Infer the litigation phase from the substantive work, not the medium. Always choose the **most specific** applicable code, and **prefer a motion practice, discovery, hearing preparation, appeal, or settlement code whenever the work relates to one** — even if the activity itself was an email or call. Use the catch-all codes **02 - Internal file and administrative work**, **09 - Communications with counsel and clients**, and **10 - Legal research** only when no substantive phase code fits. Read the matching rules (Step 5) for the full inference rules and any case-group call convention.
 
@@ -169,7 +169,7 @@ When in doubt, ask: "Would this description help an opposing party or a fee obje
 
 ### Step 5: Read lookup data, build the template, fill in the entries
 
-⚠️ CRITICAL — TEMPLATE-COPY WORKFLOW. The structural skeleton lives at `Claude Cases/_system/templates/timesheet-template.xlsx` — a four-sheet workbook with Lookup Reference populated from the firm's lookup spreadsheet (via the sync workflow into the local lookup file). On each timesheet run, the skill refreshes the template only if the underlying JSON has changed, then copies the template to the working file and fills in entries. Do NOT inspect prior timesheet files in `Claude Cases/_references/timesheets/` for structural cues — older files there may have been generated under earlier broken versions of this skill. The canonical template and the build script are the only sources of truth for structure.
+⚠️ CRITICAL — TEMPLATE-COPY WORKFLOW. The structural skeleton lives at `_system/templates/timesheet-template.xlsx` — a four-sheet workbook with Lookup Reference populated from the firm's lookup spreadsheet (via the sync workflow into the local lookup file). On each timesheet run, the skill refreshes the template only if the underlying JSON has changed, then copies the template to the working file and fills in entries. Do NOT inspect prior timesheet files in `_references/timesheets/` for structural cues — older files there may have been generated under earlier broken versions of this skill. The canonical template and the build script are the only sources of truth for structure.
 
 ⚠️ Do NOT attempt to make HTTP calls to fetch lookup data. Cowork's sandbox blocks outbound traffic to sync services and Google APIs. If the lookup file is missing or stale, the fix is for the user to trigger the sync workflow — not to bypass it from inside the skill.
 
@@ -182,10 +182,10 @@ When in doubt, ask: "Would this description help an opposing party or a fee obje
    **Freshness check (advisory only):** before running the script, read the `generated_at` timestamp inside `cm-lookup-data.json`. If it is more than 48 hours old, the daily sync may not be running — warn the user, tell them the lookup data may be missing recently added matters, and ask whether to proceed or trigger the sync first. This check never forces a template rebuild; rebuilds remain driven solely by the content hash below (a fresh timestamp with unchanged projects/services data is a no-op by design).
 
    First, run `python3 <skill-dir>/references/build-template.py`. With no arguments, the script:
-   - Compares a content hash of the current `Claude Cases/_system/cm-lookup-data.json` (projects + services only) against the hash recorded in the template's `.sha256` sidecar. If the lookup content is unchanged, it prints "Template up to date" and exits (fast — no work). Only an actual change to the projects/services data triggers a rebuild, so a no-op daily sync no longer forces one.
-   - Otherwise it reads the JSON, rebuilds the four-sheet workbook (Draft Time Entries empty, FreshBooks Upload empty, Metadata column A pre-filled, Lookup Reference populated from the JSON, ServiceNames named range, Service dropdown on D2:D100), and writes to `Claude Cases/_system/templates/timesheet-template.xlsx`.
+   - Compares a content hash of the current `_system/cm-lookup-data.json` (projects + services only) against the hash recorded in the template's `.sha256` sidecar. If the lookup content is unchanged, it prints "Template up to date" and exits (fast — no work). Only an actual change to the projects/services data triggers a rebuild, so a no-op daily sync no longer forces one.
+   - Otherwise it reads the JSON, rebuilds the four-sheet workbook (Draft Time Entries empty, FreshBooks Upload empty, Metadata column A pre-filled, Lookup Reference populated from the JSON, ServiceNames named range, Service dropdown on D2:D100), and writes to `_system/templates/timesheet-template.xlsx`.
 
-   Then copy the canonical template to the working file path: `cp "Claude Cases/_system/templates/timesheet-template.xlsx" "Claude Cases/_references/timesheets/[filename].xlsx"`. Open the working file (the copy) with openpyxl. Subsequent fill-in steps modify the working file only — the canonical template stays untouched.
+   Then copy the canonical template to the working file path: `cp "<BartleBot folder>/_system/templates/timesheet-template.xlsx" "<BartleBot folder>/_references/timesheets/[filename].xlsx"`. Open the working file (the copy) with openpyxl. Subsequent fill-in steps modify the working file only — the canonical template stays untouched.
 
    If the build script errors, surface the exact error to the user. Common failures:
    - `Lookup file not found` — the sync workflow hasn't run yet, or file sync hasn't propagated the file. Tell the user to trigger the sync workflow manually.
@@ -247,14 +247,14 @@ In Timekeeper Writeup mode, `submitted_by` and `timekeeper` are the same person.
    - **Edit only the Draft Time Entries sheet.** The FreshBooks Upload, Metadata, and Lookup Reference sheets are locked because they are formula-driven; the Draft sheet is the only one you edit. **Save the file in Excel before posting** so the formulas recalculate into the values that get posted.
    - **The Draft sheet is protected against inserting or deleting rows** (no password — Review > Unprotect Sheet if you ever truly need to), so a stray row-delete can't misalign the Upload formulas. Therefore: **to add an entry, type into the next empty row; to remove one, clear its cells** (select them and press Delete). Use the Project and Service **dropdowns** so values always resolve to FreshBooks IDs. Prefer clearing entries from the bottom up to avoid leaving a blank row in the middle.
 4. State once, in the run summary, the standing coverage caveat: entries are derived from file writes, Todoist completions, calendar and email, so work that produced none of those four is not on the sheet and must be added by hand. Do not restate it as a defect or a tooling flag, and do not record it in the tracking log as a recurring finding.
-5. **Do not upload the file anywhere.** The skill never posts the file or triggers the posting workflow. The reviewer opens the workbook, makes any changes, saves, then posts it by the firm's submit path (`billing.submit_path`). The audit-trail copy at `Claude Cases/_references/timesheets/[filename].xlsx` (written in Step 5) stays put.
+5. **Do not upload the file anywhere.** The skill never posts the file or triggers the posting workflow. The reviewer opens the workbook, makes any changes, saves, then posts it by the firm's submit path (`billing.submit_path`). The audit-trail copy at `_references/timesheets/[filename].xlsx` (written in Step 5) stays put.
 
    Do NOT state in the run summary that the file was not posted, and do not remind the reviewer to submit it. This is the standing process and needs no restatement.
 6. Update the tracking log (see below).
 
 ### Tracking Log for Deduplication
 
-Maintain a tracking log at `Claude Cases/_references/timesheets/tracking-log.md` (or create it if it doesn't exist). After each successful run, append an entry:
+Maintain a tracking log at `_references/timesheets/tracking-log.md` (or create it if it doesn't exist). After each successful run, append an entry:
 
 ```
 ## [Attorney Name] — [Date Range]
@@ -278,10 +278,10 @@ Read these files when the skill triggers:
 
 - **`_system/timesheet-matching-rules.md`** (the firm's copy; falls back to the plugin's generic **`references/matching-rules.md`**) — Project Matching Rules, Subject-Matter Matching Cues, Service Code Inference Rules, case-group call conventions, Co-Counsel Name Expansion. Read every run for entry-categorization logic. The plugin copy holds only generic rules; matter-specific cues and co-counsel names belong in the firm's copy.
 - **`references/time-entry-format.md`** — Description (note) formatting, duration rules, and the **FreshBooks JSON schema**, including the required `started_at` format (`YYYY-MM-DDT09:00:00.000Z`). Read every run before filling Sheet 2.
-- **The lookup file** (`billing.lookup_file`, default `Claude Cases/_system/cm-lookup-data.json`) — Live lookup data (projects, services, people), synced from the firm's lookup spreadsheet by the sync workflow.
-- **`Claude Cases/_system/templates/timesheet-template.xlsx`** — Canonical empty timesheet workbook. Refreshed from cm-lookup-data.json by `build-template.py` when stale; copied to the working file at the start of each timesheet run.
-- **`references/build-template.py`** — Python script that refreshes `Claude Cases/_system/templates/timesheet-template.xlsx` from cm-lookup-data.json. Invoked at the start of Step 5; self-skips when the template is already up to date.
-- **`Claude Cases/_references/timesheets/tracking-log.md`** — Append-only log of past runs. Created automatically on first run if it doesn't exist.
+- **The lookup file** (`billing.lookup_file`, default `_system/cm-lookup-data.json`) — Live lookup data (projects, services, people), synced from the firm's lookup spreadsheet by the sync workflow.
+- **`_system/templates/timesheet-template.xlsx`** — Canonical empty timesheet workbook. Refreshed from cm-lookup-data.json by `build-template.py` when stale; copied to the working file at the start of each timesheet run.
+- **`references/build-template.py`** — Python script that refreshes `_system/templates/timesheet-template.xlsx` from cm-lookup-data.json. Invoked at the start of Step 5; self-skips when the template is already up to date.
+- **`_references/timesheets/tracking-log.md`** — Append-only log of past runs. Created automatically on first run if it doesn't exist.
 
 The single source of truth for lookup data is the firm's lookup spreadsheet, which `/bartlebot:open-case` and any manual edits write into. The sync workflow copies it to the lookup file; this skill never fetches it over the network.
 

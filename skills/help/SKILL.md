@@ -1,6 +1,6 @@
 ---
 name: help
-description: Answer questions about how to use BartleBot and the Claude Cases system, and show new users what it can do. MANDATORY TRIGGERS — help, how do I, how does, what can you do, what can the plugin do, which command, is there a command for, can you, where do I find, where does this go, getting started, new user, show me how, explain the filing checklist, explain the drafting protocol, word templates, team mode, why did, what is the. Use whenever someone asks how the plugin, a command, a skill, the case file system, the firm templates, or the firm settings work, or asks whether something can be done, before guessing.
+description: Answer questions about how to use BartleBot and its case file system, and show new users what it can do. MANDATORY TRIGGERS — help, how do I, how does, what can you do, what can the plugin do, which command, is there a command for, can you, where do I find, where does this go, getting started, new user, show me how, explain the filing checklist, explain the drafting protocol, word templates, team mode, why did, what is the. Use whenever someone asks how the plugin, a command, a skill, the case file system, the firm templates, or the firm settings work, or asks whether something can be done, before guessing.
 ---
 
 # Help
@@ -14,7 +14,7 @@ Read these before answering. Never answer from memory of what the plugin "probab
 1. **`references/how-it-works.md`** (this skill): the firm's systems in plain language, a capability tour, and common questions. Read it for every help request.
 2. **`GETTING-STARTED.md`** at the plugin root: setup, the file system, and the full command and skill catalogs.
 3. **The specific skill or command file** the question is about (`skills/<name>/SKILL.md`, `commands/<name>.md`), whenever the answer depends on how that tool actually works. Read it, then answer.
-4. **The user's own system:** `Claude Cases/_system/protocols.md` (the firm's working rules), `_system/firm-settings.md` (firm, people, billing, templates), `_system/case-index.md` (cases), and in team mode `_system/case-roster.md` and the user's own profile in `_system/users/`. A question about "our" process is answered from these.
+4. **The user's own system:** `_system/protocols.md` (the firm's working rules), `_system/firm-settings.md` (firm, people, billing, templates), `_system/case-index.md` (cases), and in team mode `_system/case-roster.md` and the user's own profile in `_system/users/`. A question about "our" process is answered from these.
 
 ## How to Answer
 

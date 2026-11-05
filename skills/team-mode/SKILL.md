@@ -1,17 +1,17 @@
 ---
 name: team-mode
-description: The rules for several lawyers sharing one Claude Cases folder — case managers, backups, subscribers, the suggestion queue, chat intake, and coverage while a manager is away. MANDATORY TRIGGERS — team mode, who manages, case manager, backup manager, subscriber, my cases, follow a case, stop following, queue, suggestion queue, flagged items, I'm out until, I'll be away, mark me away, cover for, take over a case, roster, case roster, join the team. Read it before any skill writes a shared file while firm-settings.md sets team.mode to team, and whenever a user asks to change their roles, mark themselves away, or take over a case.
+description: The rules for several lawyers sharing one BartleBot folder — case managers, backups, subscribers, the suggestion queue, chat intake, and coverage while a manager is away. MANDATORY TRIGGERS — team mode, who manages, case manager, backup manager, subscriber, my cases, follow a case, stop following, queue, suggestion queue, flagged items, I'm out until, I'll be away, mark me away, cover for, take over a case, roster, case roster, join the team, private inbox, BartleBot Inbox, my inbox. Read it before any skill writes a shared file while firm-settings.md sets team.mode to team, and whenever a user asks to change their roles, mark themselves away, or take over a case.
 ---
 
 # Team Mode
 
-Several lawyers, each on their own Claude account, share one Claude Cases folder. **Every shared file has exactly one writer**: for a case, its acting manager; for firm-wide files, the firm-wide manager. Everyone else proposes changes through a queue, so no two people's Claude ever overwrites the same file.
+Several lawyers, each on their own Claude account, share one BartleBot folder. **Every shared file has exactly one writer**: for a case, its acting manager; for firm-wide files, the firm-wide manager. Everyone else proposes changes through a queue, so no two people's Claude ever overwrites the same file.
 
 **Solo mode** (`team.mode: solo` in `_system/firm-settings.md`, or no `team:` key) is unchanged: one user writes everything, and nothing in this skill applies except the optional profile that holds daily-brief settings.
 
 ## The Script
 
-`python3 -I -B "<Claude Cases>/_system/scripts/team.py" <command> "<Claude Cases>" …` (the plugin copy is `skills/team-mode/scripts/team.py`; setup copies it to `_system/scripts/`). Use the signed-in account email as `--email`.
+`python3 -I -B "<BartleBot folder>/_system/scripts/team.py" <command> "<BartleBot folder>" …` (the plugin copy is `skills/team-mode/scripts/team.py`; setup copies it to `_system/scripts/`). Use the signed-in account email as `--email`.
 
 | Command | Use |
 |---|---|
@@ -22,7 +22,7 @@ Several lawyers, each on their own Claude account, share one Claude Cases folder
 | `managed --email E` | Cases the user acts for today, and whether they process the firm queue. |
 | `queue-name --case C --initials I --type T --slug S` | Path and timestamp for a new queue file. |
 | `queue-list`, `queue-move`, `stale` | Used by `/manage-cases`. |
-| `intake-mark --sha D --name N --initials I [--case C]`, `intake-done --sha D --dest P` | Chat-intake duplicate markers. |
+| `intake-mark --sha D --name N --initials I [--case C]`, `intake-done --sha D --dest P` | Intake duplicate markers. |
 | `roster [--write]`, `problems` | Generated roster; double claims, unmanaged cases, sync conflicts, failed runs. |
 
 ## Roles
@@ -82,15 +82,23 @@ source: docket/2026-10-20_Defs-Rog-Responses.pdf, p. 4
 
 Before creating a deadline or event, search the target calendar for events on the same date carrying the case's nickname. If one describes the same deadline, do not create a second; report the existing event. Do the same for Todoist tasks in the case's project. When unsure whether two entries describe the same deadline, ask the user. Then follow protocols §11–§12 as usual.
 
-## Chat Intake (team mode)
+## Intake (team mode)
 
-Documents come in through each user's own chat ("file this," or `/process-inbox` with attachments), not the shared `_inbox/`. For each document:
+Documents come in two ways, and both are handled only by the user's own session, so no two people's Claude ever process the same file:
 
-1. **Claim it first.** Compute the document's SHA-256 where the attachment is (`sha256sum <file>` in the session workspace, or `team.py sha256 <file>`), then run `team.py intake-mark --sha <digest> --name "<file name>" --initials <me> --case <Case-Folder>` before saving, filing, queuing, or calendaring anything. `SEEN` (exit 3): report "already handled by [initials] on [date]" and stop for that document. `CLAIMED`: continue; when the document is filed or queued, record where with `team.py intake-done --sha <digest> --dest <path>`.
-2. Identify the case as usual. If it cannot be identified, ask in chat; never leave the document in a shared folder.
-3. Acting manager: file and update as `/process-inbox` says. Anyone else: queue a `file-document` suggestion. Deadlines in the document are still calendared now, under the duplicate check, with a NOTICE.
+- **The user's private inbox.** A folder outside the shared BartleBot folder, in the user's own (unshared) Dropbox or OneDrive space or on their computer, named `BartleBot Inbox` by default. Its full path is `inbox_folder` in the user's profile, and it is connected in Cowork beside the BartleBot folder. No one else can see it, so no one else can drop files into it. The user adds a **Send to > BartleBot Inbox** shortcut so filing a document is right-click, Send to.
+- **Chat attachments** ("file this," or `/process-inbox` with attachments), for documents that arrive by email.
 
-The shared `_inbox/` is handled only by the firm-wide manager (or the firm-wide backup while the manager is away); the report reminds whoever dropped files there to send documents through chat.
+For each document:
+
+1. **Claim it first.** Compute the document's SHA-256 (`team.py sha256 <file>` for a file in the private inbox; `sha256sum <file>` for a chat attachment in the session workspace), then run `team.py intake-mark --sha <digest> --name "<file name>" --initials <me> --case <Case-Folder>` before saving, filing, queuing, or calendaring anything. `SEEN` (exit 3): report "already handled by [initials] on [date]," move an inbox copy to the inbox's `_processed/`, and stop for that document. `CLAIMED`: continue; when the document is filed or queued, record where with `team.py intake-done --sha <digest> --dest <path>`.
+2. **Identify the case** as usual. If it cannot be identified, ask; leave an inbox file where it is until the user answers.
+3. **Acting manager:** file and update as `/process-inbox` says. **Anyone else:** queue a `file-document` suggestion. Deadlines in the document are still calendared now, under the duplicate check, with a NOTICE.
+4. **Afterward:** move the original from the private inbox to `_processed/` inside that same inbox.
+
+**No private inbox connected:** if `inbox_folder` is empty, or that folder is not among the session's connected folders, say so, take chat attachments only, and point the user to setup ("Private inbox") to finish it.
+
+**The shared `_inbox/`** is not used in team mode. If files appear there anyway, only the firm-wide manager (or the firm-wide backup while the manager is away) processes them, with the same claim-and-route steps, and the report reminds whoever left them to use their private inbox.
 
 ## Backup and Coverage
 

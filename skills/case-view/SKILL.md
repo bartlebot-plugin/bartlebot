@@ -45,7 +45,7 @@ Each case folder also keeps a standing, unfiltered page: `views/<Case> - Chronol
 Rebuild a case's page after any edit to its `02-chronology.md` or `07-procedural-history.md`:
 
 ```
-python3 "<Claude Cases>/_system/scripts/case-view/build_case_views.py" "<Claude Cases>" --case <Case-Folder>
+python3 "<BartleBot folder>/_system/scripts/case-view/build_case_views.py" "<BartleBot folder>" --case <Case-Folder>
 ```
 
 Without `--case` it rebuilds every active case; the weekly link-check run does that. Never hand-edit the page. Ad hoc filtered views (the procedure above) are unchanged; when the request concerns privileged material and the user has not asked for a claude.ai page, save the filtered view locally under `work-product/` (below) instead of publishing it.

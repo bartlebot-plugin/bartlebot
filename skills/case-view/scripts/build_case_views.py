@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the standing Chronology and Docket page in each case folder.
 
-For every case folder in Claude Cases (a folder holding 00-master-summary.md,
+For every case folder in the BartleBot folder (a folder holding 00-master-summary.md,
 including zz_closed/ cases only when named with --case), renders the case's
 tagged 02-chronology.md and 07-procedural-history.md into one self-contained
 HTML page:
@@ -16,7 +16,7 @@ fonts). The Markdown files stay the source of truth; the page says the date
 it was built. A page is rewritten only when its data changed.
 
 Usage:
-  python3 build_case_views.py "<Claude Cases root>"                 # all active cases
+  python3 build_case_views.py "<BartleBot folder>"                 # all active cases
   python3 build_case_views.py "<root>" --case Smith-v-Acme
 Prints one line per case and a JSON summary; exit 1 on an error.
 """
@@ -130,7 +130,7 @@ def main():
     a = ap.parse_args()
     root = os.path.abspath(a.root)
     if not os.path.isdir(os.path.join(root, '_system')):
-        sys.exit(f'Error: {root} does not look like Claude Cases (no _system/).')
+        sys.exit(f'Error: {root} does not look like a BartleBot folder (no _system/).')
     tpl = FONT_LINK_RE.sub('', open(TEMPLATE, encoding='utf-8').read())
     if 'fonts.googleapis' in tpl or 'fonts.gstatic' in tpl:
         sys.exit('Error: template still loads web fonts.')

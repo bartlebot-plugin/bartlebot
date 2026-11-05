@@ -9,7 +9,7 @@ A shell is a Word document that already contains everything constant about a cas
 
 ## Read First
 
-Before filling or creating any shell, read `{plugin}/skills/convert-to-word/references/word-document-conventions.md` (firm footer, signature-block, list-style, small-caps, and shell-audit rules) and, if present, `Claude Cases/_system/word-conventions-pending.md`.
+Before filling or creating any shell, read `{plugin}/skills/convert-to-word/references/word-document-conventions.md` (firm footer, signature-block, list-style, small-caps, and shell-audit rules) and, if present, `_system/word-conventions-pending.md`.
 
 ## Where Shells Live
 
@@ -23,7 +23,7 @@ Not every case needs every type; create them as needed.
 
 ## Base Templates (when no filed document exists)
 
-The firm's base templates live in `Claude Cases/_system/templates/` (its own, or the copies `/bartlebot:setup` filled from the plugin's generic `references/templates/`); use the plugin's version only when the firm has none (conventions §15, template lookup). Use them to create a case's first shell when nothing has been filed yet, and as the formatting reference when auditing an existing shell.
+The firm's base templates live in `_system/templates/` (its own, or the copies `/bartlebot:setup` filled from the plugin's generic `references/templates/`); use the plugin's version only when the firm has none (conventions §15, template lookup). Use them to create a case's first shell when nothing has been filed yet, and as the formatting reference when auditing an existing shell.
 
 Court:
 

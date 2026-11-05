@@ -13,7 +13,7 @@ One message the user can read in two minutes. **It writes nothing**: no case fil
 2. **Cases:** `team.py followed --email <email>` (solo mode: every active case). Leave every other case out entirely.
 3. **Calendars:** the firm deadlines calendar (`calendars.deadlines_calendar` in `_system/firm-settings.md`) and the user's own calendar (`calendar_provider` in the profile).
 4. **Email:** `email_provider`, `email_folders`, `email_lookback_days` (inbox users), and `email_repeat_control` from the profile.
-5. **Folder.** If the Claude Cases folder is not attached (a scheduled run that started without it), read the settings, profile, and case files through the Dropbox or Microsoft 365 connector if available; this skill only reads, so that is allowed. If neither works, build the brief from calendar, tasks, and email alone, and say the case files could not be read.
+5. **Folder.** If the BartleBot folder is not attached (a scheduled run that started without it), read the settings, profile, and case files through the Dropbox or Microsoft 365 connector if available; this skill only reads, so that is allowed. If neither works, build the brief from calendar, tasks, and email alone, and say the case files could not be read.
 
 ## Step 2: Gather
 

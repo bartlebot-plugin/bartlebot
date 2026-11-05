@@ -59,11 +59,11 @@ Commands are typed `/bartlebot:<command>`, or just `/<command>` when no other pl
 | `CHANGELOG.md` | Version history |
 | `.claude-plugin/` | `plugin.json` (the plugin's name, version, and description) and `marketplace.json` (lets this repository serve as a plugin marketplace) |
 
-Firm-specific information (names, addresses, bar numbers, calendars, billing) is not stored in the plugin. Setup writes it into the firm's own `Claude Cases/_system/firm-settings.md`, and fills the firm's copies of the Word templates from that file.
+Firm-specific information (names, addresses, bar numbers, calendars, billing) is not stored in the plugin. Setup writes it into the firm's own `_system/firm-settings.md`, and fills the firm's copies of the Word templates from that file.
 
 ## Help
 
-Ask Claude in your Claude Cases folder: "how do I …," "what can you do," "is there a command for …." The help skill answers from the plugin's own documentation. To suggest an improvement, describe it and run `/bartlebot:learn` at the end of the session.
+Ask Claude in your BartleBot folder: "how do I …," "what can you do," "is there a command for …." The help skill answers from the plugin's own documentation. To suggest an improvement, describe it and run `/bartlebot:learn` at the end of the session.
 
 ## Author
 

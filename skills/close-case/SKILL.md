@@ -17,7 +17,7 @@ When `_system/firm-settings.md` sets `team.mode: team`, run the team-mode skill'
 
 ## Inputs
 
-- The case short name (the folder name under `Claude Cases/`).
+- The case short name (the folder name under ``).
 - Read `00-master-summary.md`, `06-deadlines-and-tasks.md`, `07-procedural-history.md`, `05-discovery-status.md`, `08-contacts.md`, and the `settlement/` and `_control/` folders. Read `docket/` for the dismissal order, judgment, or notice of nonsuit.
 - The closing log. Keep a running "Closing — [date]" entry in `06-deadlines-and-tasks.md` and add to it after every step, so an interrupted close can be resumed from the log.
 
@@ -40,7 +40,7 @@ Anything unverified is a `{placeholder}` in the table, not a guess. **PAUSE** if
 
 ## Step 3: Termination-of-engagement letter
 
-Draft from `Termination of Engagement Letter.dotx` — the firm's copy in `Claude Cases/_system/templates/` when one exists, otherwise the plugin's generic `references/templates/` version (conventions §15, template lookup); resolve any firm placeholder left open in the generic version. The template is a complete letter on firm letterhead, not a `{BODY}` frame: do not convert markdown into it. Copy it to `correspondence/YYYY-MM-DD_Termination-of-Engagement_[Client].docx` and edit in place with python-docx or XML surgery (conventions Part C):
+Draft from `Termination of Engagement Letter.dotx` — the firm's copy in `_system/templates/` when one exists, otherwise the plugin's generic `references/templates/` version (conventions §15, template lookup); resolve any firm placeholder left open in the generic version. The template is a complete letter on firm letterhead, not a `{BODY}` frame: do not convert markdown into it. Copy it to `correspondence/YYYY-MM-DD_Termination-of-Engagement_[Client].docx` and edit in place with python-docx or XML surgery (conventions Part C):
 
 - **Optional paragraphs** are marked with a bracketed label at the start — `[Settlement:]`, `[Release:]`, `[Continuing obligations:]`, `[Protective order:]`, `[Taxes:]`, `[Matters we are not handling:]`. Delete every optional paragraph that does not apply; strip the label from every one that stays.
 - **Fill-ins** are in braces. Choose one alternative wherever the template offers `{a | b}` and delete the rest; fill every other brace from the record — `{Caption}`, `{Case No.}`, `{Court}`, `{Name}`, `{addressee}`, `{METHOD}`, `{Defendant}`, dates, amounts, released parties, scope of release, continuing obligations. Amounts and dates come from the settlement agreement and the closing statement in `settlement/`, never from memory. Where the record is silent, leave `{placeholder}` and list it in the report.
@@ -71,7 +71,7 @@ Flag for the attorney whether to add the result to the firm website. Before anyt
 
 1. Add a final entry to `00-master-summary.md` (Posture: CLOSED, disposition, date) and to `07-procedural-history.md`. Complete the closing log entry in `06-deadlines-and-tasks.md`: each step above and its result, with file paths, event and task IDs, and the letter's send date.
 2. Process anything left in `_inbox` for the case. List working files in `drafts/` the case no longer needs and propose moving or deleting them. **PAUSE**; the attorney decides.
-3. **PAUSE** before the move. Then move the entire case folder to `Claude Cases/zz_closed/[Case-Short-Name]/` (`mv` on the mount; create `zz_closed/` if it does not exist). Do not rename or reorganize the folder's contents. Record the new location in the case-index Closed row.
+3. **PAUSE** before the move. Then move the entire case folder to `zz_closed/[Case-Short-Name]/` (`mv` on the mount; create `zz_closed/` if it does not exist). Do not rename or reorganize the folder's contents. Record the new location in the case-index Closed row.
 4. Closed folders are read-only for ordinary work. Reopening a case (to enforce a settlement, for example) means moving the folder back and logging the reopening in the master summary.
 
 ## Report

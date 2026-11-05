@@ -1,6 +1,6 @@
 # Timesheet Matching Rules (generic)
 
-This is the plugin's generic version. A firm keeps its own copy at `Claude Cases/_system/timesheet-matching-rules.md`, which the skill reads instead of this file when it exists; matter-specific cues, case-group call conventions, and co-counsel names belong there, never in the plugin. The structured tables (projects, services, people, with billing-system IDs) come from the firm's lookup data (`Claude Cases/_system/cm-lookup-data.json` or the firm's equivalent), which the skill reads at runtime.
+This is the plugin's generic version. A firm keeps its own copy at `_system/timesheet-matching-rules.md`, which the skill reads instead of this file when it exists; matter-specific cues, case-group call conventions, and co-counsel names belong there, never in the plugin. The structured tables (projects, services, people, with billing-system IDs) come from the firm's lookup data (`_system/cm-lookup-data.json` or the firm's equivalent), which the skill reads at runtime.
 
 ---
 

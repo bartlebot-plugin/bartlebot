@@ -149,7 +149,7 @@ Near the top of every summary, below the citation, add a **File:** line linking 
 Every summary carries this line (11/4/2026). For summaries that lack it, `scripts/link_summary_pdfs.py` (runtime copy `_system/scripts/link_summary_pdfs.py`) inserts it: it matches the italic case name in the title to the PDF's file name (ignoring punctuation, Westlaw download numbers, and "(1)" re-download markers; a court or year parenthetical in the file name must agree with the title's citation), falls back to the summary's file name, links the highlighted copy too, and reports anything unmatched or ambiguous instead of guessing:
 
 ```
-python3 -I -B "<Claude Cases>/_system/scripts/link_summary_pdfs.py" "<Claude Cases>" --case <Case-Folder> --apply
+python3 -I -B "<BartleBot folder>/_system/scripts/link_summary_pdfs.py" "<BartleBot folder>" --case <Case-Folder> --apply
 ```
 
 ## PDF Highlighting

@@ -54,8 +54,8 @@ A plain-language guide for new users. Commands are typed as `/bartlebot:<name>` 
 
 ## The Firm's Systems
 
-### The Claude Cases file system
-Everything lives in the **Claude Cases** folder. Each case has a folder named `Plaintiff-v-Defendant` holding the numbered case files (`00-master-summary.md` through `08-contacts.md`) and subfolders such as `docket/`, `correspondence/`, `discovery/`, `drafts/`, `legal-research/`, and `templates/`. New documents go into `_inbox/`; `/bartlebot:process-inbox` files them. `_system/` holds the working rules (`protocols.md`), the firm settings, the firm's Word templates, and the case index. The Markdown case files are the source of truth: Claude reads them before working on a case and updates them as things happen.
+### The BartleBot folder
+Everything lives in the **BartleBot folder**. Each case has a folder named `Plaintiff-v-Defendant` holding the numbered case files (`00-master-summary.md` through `08-contacts.md`) and subfolders such as `docket/`, `correspondence/`, `discovery/`, `drafts/`, `legal-research/`, and `templates/`. New documents go into `_inbox/`; `/bartlebot:process-inbox` files them. `_system/` holds the working rules (`protocols.md`), the firm settings, the firm's Word templates, and the case index. The Markdown case files are the source of truth: Claude reads them before working on a case and updates them as things happen.
 
 ### The drafting protocol (briefs)
 `/bartlebot:draft-brief` never produces a whole brief in one pass. It works in four phases:
@@ -82,7 +82,7 @@ Claude drafts in Markdown and produces Word documents on the firm's templates, s
 - **The order Claude uses:** the case shell first, then the firm's template, then the plugin's generic template. A blank still in braces, like `{Signing Date}`, is reported until it is filled.
 
 ### Team mode
-When several lawyers share the folder (`team.mode: team` in firm settings), each shared file has one writer. Each case has a **manager** (with a **backup** who acts while the manager is away) who writes its case files and files its documents; **subscribers** and anyone else get their changes queued as suggestions in the case's `_queue/`, which the manager's `/bartlebot:manage-cases` run applies or flags. A **firm-wide manager** keeps the case index, protocols, firm settings, and templates. Each lawyer's cases and roles are in their own profile, `_system/users/<Initials>.md`. Documents come in through each lawyer's chat, not the shared `_inbox/`, and each is claimed with a marker so no document is filed twice. Why: two people's Claude writing the same file at once would silently lose one person's work; a single writer and a queue make that impossible.
+When several lawyers share the folder (`team.mode: team` in firm settings), each shared file has one writer. Each case has a **manager** (with a **backup** who acts while the manager is away) who writes its case files and files its documents; **subscribers** and anyone else get their changes queued as suggestions in the case's `_queue/`, which the manager's `/bartlebot:manage-cases` run applies or flags. A **firm-wide manager** keeps the case index, protocols, firm settings, and templates. Each lawyer's cases and roles are in their own profile, `_system/users/<Initials>.md`. Documents come in through each lawyer's private `BartleBot Inbox` (a folder outside the shared folder that only they can see; right-click a file > Send to > BartleBot Inbox) or their chat, never the shared `_inbox/`, and each is claimed with a marker so no document is filed twice. Why: two people's Claude writing the same file at once would silently lose one person's work; a single writer and a queue make that impossible.
 
 ### Calendar and tasks
 Court deadlines go on the firm's deadlines calendar; to-dos go into the task app (Todoist), one project per case. The calendar is the system of record for dates: when a case file and the calendar disagree, Claude reports it rather than guessing. Commands that add deadlines or tasks (inbox processing, open-case, discovery) say what they added.
@@ -108,4 +108,4 @@ Court deadlines go on the firm's deadlines calendar; to-dos go into the task app
 - **Every command appears twice** — both `legal` and BartleBot are installed. Uninstall `legal`.
 - **"No profile carries your email"** — team mode, and you have not joined yet. Run `/bartlebot:setup`.
 - **"Queued for [initials]"** — you are not the acting manager of that case, so the change waits in its `_queue/` for the manager's next run. Nothing is lost.
-- **A scheduled manager run did nothing** — look for `_system/manager-runs/…_FAILED.md`; the run started without the Claude Cases folder attached. Run `/bartlebot:manage-cases` by hand.
+- **A scheduled manager run did nothing** — look for `_system/manager-runs/…_FAILED.md`; the run started without the BartleBot folder attached. Run `/bartlebot:manage-cases` by hand.

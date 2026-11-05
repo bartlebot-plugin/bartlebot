@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fill the plugin's generic Word templates with the firm's details.
 
-Reads Claude Cases/_system/firm-settings.md (YAML front matter + the People
+Reads <BartleBot folder>/_system/firm-settings.md (YAML front matter + the People
 table) and writes filled copies of the plugin's templates into the firm's
 _system/templates/ folder:
 
@@ -18,7 +18,7 @@ template always wins. Document-level placeholders ({Case No.}, {BODY},
 {Defendant}, ...) are left for convert-to-word to fill per document.
 
 Usage:
-  python3 -I -B fill_firm_templates.py "<Claude Cases root>" [--dry-run] [--only "<file name>"]
+  python3 -I -B fill_firm_templates.py "<BartleBot folder>" [--dry-run] [--only "<file name>"]
 Prints one line per template and a JSON summary; exit 1 on a settings error.
 """
 import argparse
@@ -247,7 +247,7 @@ def main():
     a = ap.parse_args()
     root = os.path.abspath(a.root)
     if not os.path.isdir(os.path.join(root, '_system')):
-        sys.exit(f'Error: {root} does not look like Claude Cases (no _system/).')
+        sys.exit(f'Error: {root} does not look like a BartleBot folder (no _system/).')
     cfg, people = load_settings(root)
     t = cfg.get('templates', {}) or {}
     by_init = {p.get('initials'): p for p in people}

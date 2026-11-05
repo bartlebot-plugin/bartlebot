@@ -1,5 +1,5 @@
 ---
-# One file per user: Claude Cases/_system/users/<Initials>.md. Only this user's Claude writes it.
+# One file per user: <BartleBot folder>/_system/users/<Initials>.md. Only this user's Claude writes it.
 name: "{Full Name}"
 initials: "{Initials}"
 email: "{Claude account email}"        # how Claude knows who is signed in
@@ -12,6 +12,7 @@ run_cadence: manual                     # manual | daily | weekly (day)
 email_folders: [Inbox]                  # e.g. [Action, Tomorrow, Next Week, Pending]
 email_lookback_days: 7                  # inbox users; folder users are scanned in full
 email_repeat_control: log               # log | sent-items
+inbox_folder: ""                        # team mode: this user's private inbox, full path on their computer (setup, "Private inbox")
 ---
 
 # Cases I Follow
