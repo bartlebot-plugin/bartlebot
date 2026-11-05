@@ -1,0 +1,14 @@
+{
+  "name": "bartlebot",
+  "description": "BartleBot, a Claude Cowork plugin for litigation attorneys and paralegals.",
+  "owner": {
+    "name": "Amy E. Tabor"
+  },
+  "plugins": [
+    {
+      "name": "bartlebot",
+      "source": "./",
+      "description": "For the work you would prefer not to do. Litigation toolkit for attorneys and paralegals, solo or as a team sharing one case folder."
+    }
+  ]
+}
