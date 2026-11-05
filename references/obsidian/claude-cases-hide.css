@@ -1,0 +1,17 @@
+/* Claude Cases: hide system and working folders from the file explorer
+   (protocols §20). Turn off in Settings > Appearance > CSS snippets to see
+   everything. Links into hidden folders still open. */
+.nav-folder:has(> .nav-folder-title[data-path="_system"]),
+.nav-folder:has(> .nav-folder-title[data-path="_inbox"]),
+.nav-folder:has(> .nav-folder-title[data-path="_processed"]),
+.nav-folder:has(> .nav-folder-title[data-path="_intake"]),
+.nav-folder:has(> .nav-folder-title[data-path="_references"]),
+.nav-folder:has(> .nav-folder-title[data-path="_to_delete"]),
+.nav-folder:has(> .nav-folder-title[data-path$="/_control"]),
+.nav-folder:has(> .nav-folder-title[data-path$="/templates"]),
+.nav-folder:has(> .nav-folder-title[data-path$="/drafts"]),
+.nav-folder:has(> .nav-folder-title[data-path*="/_archive"]),
+.nav-folder:has(> .nav-folder-title[data-path*="/_superseded"]),
+.nav-folder:has(> .nav-folder-title[data-path$="/_to_delete"]) {
+  display: none;
+}

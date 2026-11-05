@@ -1,0 +1,27 @@
+Class Action Complaint Intake
+
+- Written sign-off from client
+- Build out court procedures file
+  - Local Rules
+    - Motion and Response deadlines
+    - Brief format/ page limitations
+    - Procedure/deadlines for setting hearings
+    - Any special rules for class actions?
+    - Any discovery allowed before initial status conference?
+  - General Standing Orders
+  - Judge's Procedure's/Standing Orders
+    - Are courtesy copies required?
+    - Are proposed orders required with motions?
+    - What are procedures for resolving discovery disputes?
+    - Any other unusual procedures?
+- Build list of key contacts
+  - Client
+  - Co-Counsel
+- Research Judge
+  - Internet search for political affinations and reputation
+  - Robing Room
+  - Judgepedia
+  - Contact other counsel
+  - Search Westlaw for rulings on class certification, key legal issues, attorneys fees
+- Create a todo for sending a document preservation letter to Defendant
+- Create a todo for sending filed Complaint to client with reminder to preserve all potentially relevant documents (template: `_system/templates/client-complaint-filed-email.md`)

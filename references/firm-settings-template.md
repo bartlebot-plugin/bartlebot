@@ -1,0 +1,69 @@
+---
+# Firm settings — one file per firm, kept at Claude Cases/_system/firm-settings.md.
+# Written by /bartlebot:setup from the user's answers; edit by hand or ask Claude ("update the firm settings").
+# Unknown values stay {verify}. Never guess a bar number, address, or phone number.
+firm:
+  name: "{verify}"                      # e.g. Smith & Jones LLP
+  short_name: "{verify}"                # used in the fee agreement, e.g. S&J
+  street: "{verify}"                    # e.g. 100 Main Street, Suite 200
+  city_state_zip: "{verify}"            # e.g. Austin, Texas 78701
+  address: "{verify}"                   # one line: street, city, state ZIP
+  phone: "{verify}"                     # as it should print, e.g. (512) 555-0100
+  fax: "{verify}"                       # or "" if none
+  website: "{verify}"                   # e.g. www.smithjones.com
+  email: "{verify}"                     # general firm address, e.g. info@smithjones.com
+  email_domain: "{verify}"
+  office_county_city: "{verify}"        # fee agreement payment clause, e.g. Travis County, Austin, Texas
+  state: "{verify}"                     # governing law in the contingent fee agreements, e.g. Texas
+  county: "{verify}"                    # where obligations are performable, e.g. Travis County
+fees:
+  contingency: "{verify}"               # contingent fee agreements, written out, e.g. forty percent (40%)
+  contingency_after_appeal: "{verify}"  # after a notice of appeal, e.g. forty-five percent (45%)
+team:
+  mode: solo                            # solo | team (team-mode skill); setup Step 9 sets it
+  storage: dropbox                      # dropbox | sharepoint (library synced to each computer)
+vault:
+  name: Claude Cases                    # the case-system folder (and Obsidian vault) name
+calendars:
+  provider: google                      # google | outlook
+  deadlines_calendar: "{verify}"        # calendar ID for court deadlines
+  firm_calendar: "{verify}"             # calendar ID for firm events (optional)
+tasks:
+  app: todoist                          # todoist | none
+  firm_project: "{verify}"              # project for firm-level tasks that belong to no case
+  firm_project_id: "{verify}"
+billing:
+  system: none                          # freshbooks | none (none: timesheets drafts entries only)
+  lookup_file: _system/cm-lookup-data.json   # projects, services, people (FreshBooks firms)
+  lookup_sheet: "{verify}"              # the spreadsheet the lookup file is synced from
+  sync: "{verify}"                      # the tool that syncs it, e.g. n8n
+  submit_path: "{verify}"               # how reviewers post an approved timesheet
+  file_request_url: ""
+  timesheet_assistants: _system/timesheet-assistants.md
+  general_project: "{verify}"           # catch-all project when no billable matter fits
+  general_project_id: "{verify}"
+  general_client_id: "{verify}"
+  confirmation_sender: "{verify}"       # address that sends "Timesheet posted:" emails
+templates:
+  folder: _system/templates             # the firm's own Word templates; skills use these before the plugin's
+  counsel_block: []                     # initials of the attorneys listed in court-filing counsel blocks, in order
+  default_signer: "{verify}"            # initials of the attorney who signs filings, notices, and letters by default
+  fee_agreement_signer: "{verify}"      # initials of the attorney who signs fee agreements (often the managing partner)
+  typist_initials: ""                   # optional; letters end "{Attorney Initials}/{Typist Initials}"
+---
+
+# People
+
+One row per person. `role`: attorney | paralegal | staff. `letterhead` names the .dotx in `_system/templates/`
+(setup creates `<Initials> Letterhead.dotx` for each attorney). Bar admissions: list each as `ST 12345678`
+(two-letter state code, then the number), separated by semicolons; leave `{verify}` rather than guessing.
+`Title` and `Hourly rate` (e.g. `Partner`, `$500`) build the rate schedule in the hourly fee agreement; leave `—` for anyone who does not bill by the hour.
+
+| Name | Initials | Role | Email | Bar admissions | Letterhead | Signature image | Timekeeper | Title | Hourly rate |
+|---|---|---|---|---|---|---|---|---|---|
+| {verify} | {verify} | attorney | {verify} | {verify} | {Initials} Letterhead.dotx | — | yes | {verify} | {verify} |
+
+# Notes
+
+- Who drafts time for whom: `_system/timesheet-assistants.md`.
+- Co-counsel and opposing counsel are case facts: they belong in each case's `08-contacts.md` and `00-master-summary.md`, not here.
