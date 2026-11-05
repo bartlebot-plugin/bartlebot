@@ -1,4 +1,6 @@
-# BartleBot — Getting Started
+   ![BartleBot: For the work you would prefer not to do.](BartleBot-banner.png)
+   
+   # BartleBot — Getting Started
 
 *For the work you would prefer not to do.*
 
