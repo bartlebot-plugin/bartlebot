@@ -18,19 +18,35 @@ It works for one lawyer (**solo mode**) or for several lawyers who share one cas
 
 ## Install
 
-**From this repository (recommended; updates come from here):**
+BartleBot is installed from this repository, https://github.com/bartlebot-plugin/bartlebot, which is private. The repository owner is Amy E. Tabor.
+
+**Before you start**
+
+1. **Get access to the repository.** Ask Amy E. Tabor to add your GitHub account as a collaborator, then accept the invitation GitHub emails you. Sign in to GitHub and open https://github.com/bartlebot-plugin/bartlebot to confirm you can see it.
+2. **Connect GitHub to Claude.** In the Claude desktop app, open **Customize > Connectors**, select **GitHub Integration**, and click **Connect**. Sign in to GitHub when asked.
+3. **If GitHub shows the Claude app's installation page,** choose **bartlebot-plugin** and select **Request** access to the **bartlebot** repository. Amy E. Tabor approves the request.
+
+**Install**
 
 1. In the Claude desktop app, open **Customize > Plugins** and select **Add marketplace**.
-2. Enter `{owner}/{repo}` (this repository).
-3. Install **BartleBot** from that marketplace. To get a new version later, select **Check for updates** on the marketplace, or turn on **Sync automatically**.
+2. Enter `bartlebot-plugin/bartlebot`.
+3. Install **BartleBot** from that marketplace.
+4. Follow **[GETTING-STARTED.md](GETTING-STARTED.md)**. It covers the software you need, how to connect your calendar, task, and email apps, and how to set the plugin up for your firm with `/bartlebot:setup`.
 
-**From a file:** download the newest `bartlebot-vX.Y.Z.plugin`, open **Customize > Plugins**, choose the upload option, and select the file.
+**Keep it up to date**
 
-Then follow **[GETTING-STARTED.md](GETTING-STARTED.md)**. It covers the software you need, how to connect your calendar, task, and email apps, and how to set the plugin up for your firm with `/bartlebot:setup`.
+On the **Plugins** page, open the **bartlebot-plugin/bartlebot** marketplace and turn on **Sync automatically**, so new versions arrive on their own. Or select **Check for updates** whenever you want the latest version.
+
+**If adding the marketplace fails**
+
+| Message | Fix |
+|---|---|
+| "Repository not accessible. If it's private, the Claude GitHub App needs access to this repository." | Finish the three steps under "Before you start." Your GitHub account must be able to see the repository, and the Claude GitHub App must have access to it. |
+| "This repository isn't a marketplace — no manifest found at .claude-plugin/marketplace.json." | Tell Amy E. Tabor; the repository needs a fix. |
+
+**Using it**
 
 Commands are typed `/bartlebot:<command>`, or just `/<command>` when no other plugin uses the same name. Skills start on their own when a request matches ("convert this to Word," "summarize these opinions").
-
-**Updating:** remove the old version under **Customize > Plugins** before installing the new one. **Coming from the `legal` plugin?** Remove `legal` first. Your Claude Cases folder, firm settings, and templates carry over.
 
 ## What's in the repository
 
