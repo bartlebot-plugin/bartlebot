@@ -13,7 +13,7 @@ $ARGUMENTS
 ## Steps
 
 1. Confirm the three inputs — prospect, matter, case type — and the source of answers. If the case type is unclear, ask; if no module fits, say so and run the core questionnaire alone.
-2. Check `Claude Cases/_intake/` for an existing folder for this person. If one exists, update it rather than starting over, and say what changed.
+2. Check `_intake/` for an existing folder for this person. If one exists, update it rather than starting over, and say what changed.
 3. Run the core questionnaire and the module per the skill: one topic at a time in a live interview; otherwise read the notes, form, or email and map each answer to its question. Leave `{not asked}` and `{does not recall}` where the source is silent. Do not infer.
 4. Stop and report at any threshold red flag; continue only on the attorney's instruction.
 5. Run the screen (S1–S9) and write the intake record to `_intake/<Last-First>_<YYYY-MM-DD>/intake-record.md`; place collected documents in `documents/` beside it.

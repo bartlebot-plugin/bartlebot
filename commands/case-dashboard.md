@@ -1,6 +1,6 @@
 ---
 name: case-dashboard
-description: Build (or refresh) the live Case Dashboard claude.ai artifact for the user. Discovers the user's calendars and Todoist projects, inventories every active case in Claude Cases, extracts per-case metadata from the case analysis files, and assembles a self-contained HTML dashboard with live calendar + Todoist integration. Run once to create the dashboard; re-run any time to rebuild from current case data.
+description: Build (or refresh) the live Case Dashboard claude.ai artifact for the user. Discovers the user's calendars and Todoist projects, inventories every active case in the BartleBot folder, extracts per-case metadata from the case analysis files, and assembles a self-contained HTML dashboard with live calendar + Todoist integration. Run once to create the dashboard; re-run any time to rebuild from current case data.
 argument-hint: '<optional: leave blank for interactive setup, or pass "refresh" to skip questions and use existing config>'
 ---
 
@@ -20,7 +20,7 @@ When `_system/firm-settings.md` sets `team.mode: team`, one person owns the dash
 
 ## Step 1: Prerequisites Check
 
-Confirm that `Claude Cases/` exists and has a `_system/` subfolder. If not, tell the user to run `/setup` first and stop.
+Confirm that `` exists and has a `_system/` subfolder. If not, tell the user to run `/setup` first and stop.
 
 Check whether a dashboard already exists:
 
@@ -39,7 +39,7 @@ Follow the skill's **Configuration Discovery** section:
 
 ## Step 3: Inventory Active Cases
 
-List every direct subfolder of `Claude Cases/` that does NOT start with `_`. For each case, read:
+List every direct subfolder of `` that does NOT start with `_`. For each case, read:
 
 - `00-master-summary.md` — caption, court, judge, phase, posture, status
 - `06-deadlines-and-tasks.md` — upcoming deadlines, for `next_items` (short bullets) and `next_deadline` (full detail)
@@ -63,7 +63,7 @@ Follow the skill's **Publishing** section: first build with `icon` and the `mcp`
 
 ## Step 7: Offer Weekly Refresh (Opt-In)
 
-Ask: *Do you want the dashboard refreshed weekly from your Claude Cases files and calendar?* Default yes. If yes, create the `refresh-case-dashboard` scheduled task per the skill, with the dashboard URL and calendar IDs filled into the prompt. If no, tell the user they can ask Claude to "refresh the dashboard" at any time.
+Ask: *Do you want the dashboard refreshed weekly from your case files and calendar?* Default yes. If yes, create the `refresh-case-dashboard` scheduled task per the skill, with the dashboard URL and calendar IDs filled into the prompt. If no, tell the user they can ask Claude to "refresh the dashboard" at any time.
 
 ## Step 8: Final Summary
 

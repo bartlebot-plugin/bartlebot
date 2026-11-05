@@ -1,27 +1,29 @@
 ---
 name: process-inbox
-description: Process new documents in the Claude Cases/_inbox folder (solo mode) or attached in chat (team mode). Identifies each document, files it in the correct case folder, updates case analysis files, creates todo items and calendar deadlines, and moves processed documents to _processed. Use when new filings, correspondence, or case documents have been added to the inbox.
+description: Process new documents in the _inbox folder (solo mode), or in the user's private inbox and chat attachments (team mode). Identifies each document, files it in the correct case folder, updates case analysis files, creates todo items and calendar deadlines, and moves processed documents to _processed. Use when new filings, correspondence, or case documents have been added to the inbox.
 ---
 
 # Process Inbox
 
-Check the `Claude Cases/_inbox` folder for new documents and process each one according to the system protocols.
+Check the `_inbox` folder for new documents and process each one according to the system protocols.
 
-## Team Mode: Documents Come Through Chat
+## Team Mode: Each User's Private Inbox
 
-When `_system/firm-settings.md` sets `team.mode: team`, documents arrive as attachments in the user's own chat ("file this," or this command with attachments), not through the shared `_inbox/`. Follow the team-mode skill, "Chat Intake," for each document:
+When `_system/firm-settings.md` sets `team.mode: team`, this command processes only the signed-in user's own documents: the files in their **private inbox** (`inbox_folder` in their profile; a folder outside the shared BartleBot folder that only they can see) and any documents attached in chat. Follow the team-mode skill, "Intake (team mode)," for each document:
 
-1. **Claim it** with `team.py intake-mark` before anything else. Already seen: report who handled it and when, and skip it.
-2. **Identify it** as Step 1 says. If the case cannot be identified, ask in chat.
-3. **Acting manager of that case:** save the document into the case folder and run Steps 2–4 as written, then `team.py intake-done`. There is no `_processed/` move.
-4. **Anyone else:** save the document into the case's `_queue/` with a `file-document` suggestion naming the destination (Step 2's subfolder and file name) and every case-file update Step 3 would make; then `team.py intake-done` with the queue path. Calendar deadlines and add tasks now (Step 4), after the duplicate check, with a NOTICE for each.
-5. **Report** as Step 6 says, adding what was queued and for whom.
+1. **Find the inbox.** `team.py whoami --email <signed-in email>` gives `inbox_folder`; locate it among the session's connected folders. If it is missing or not connected, say so, process chat attachments only, and point the user to setup ("Private inbox").
+2. **Claim each document** with `team.py intake-mark` before anything else. Already seen: report who handled it and when, move it to the inbox's `_processed/`, and skip it.
+3. **Identify it** as Step 1 says. If the case cannot be identified, ask, and leave it in the inbox until the user answers.
+4. **Acting manager of that case:** save the document into the case folder and run Steps 2–4 as written, then `team.py intake-done`.
+5. **Anyone else:** save the document into the case's `_queue/` with a `file-document` suggestion naming the destination (Step 2's subfolder and file name) and every case-file update Step 3 would make; then `team.py intake-done` with the queue path. Calendar deadlines and add tasks now (Step 4), after the duplicate check, with a NOTICE for each.
+6. **Move the original** from the private inbox to `_processed/` inside that inbox (create it if needed). Never move it into the shared BartleBot folder's `_processed/`.
+7. **Report** as Step 6 says, adding what was queued and for whom.
 
-**The shared `_inbox/` in team mode:** process it only if the user is the firm-wide manager (or the firm-wide backup while the manager is away), using the same claim-and-route steps; the report reminds whoever left the files to send documents through chat. Anyone else who runs this command with no attachments is told to attach the documents.
+**The shared `_inbox/` in team mode** is not used. If files appear there, process them only if the user is the firm-wide manager (or the firm-wide backup while the manager is away), with the same claim-and-route steps; the report reminds whoever left them to use their private inbox. Anyone else leaves them alone and mentions them.
 
 ## Step 1: Scan the Inbox
 
-List all files in the `Claude Cases/_inbox` folder. For each document:
+List all files in the `_inbox` folder. For each document:
 
 1. **Identify the document** — Read the document and determine:
    - What type of document it is (court order, motion, brief, correspondence, discovery, exhibit, meeting notes, etc.)
@@ -35,7 +37,7 @@ List all files in the `Claude Cases/_inbox` folder. For each document:
 
 For each identified document:
 
-1. **Locate the correct case folder** in the Claude Cases directory.
+1. **Locate the correct case folder** in the BartleBot folder.
 2. **Determine the appropriate subfolder** per `_system/protocols.md` Section 1. Anything filed on the court docket — complaints, motions, briefs, orders, stipulations, notices — goes in `docket/`. `key-documents/` is for evidentiary documents produced in discovery only; never file a pleading there. News and media coverage of the case (articles, screenshots, press releases) goes in `press/`, named `YYYY-MM-DD_[Outlet]_[Short-Title]` by publication date; create the folder if it does not exist.
 3. **Copy the document** to the correct location using the appropriate naming convention:
    - **Docket filings**: `YYYY-MM-DD_[DocumentType]_[Description].[ext]`
@@ -56,7 +58,7 @@ For each processed document, check whether it triggers updates to existing case 
 6. **Deadlines** — Does this document set or modify any deadlines?
 7. **Contacts** — does this document identify new counsel, court staff, or contact details? Update `08-contacts.md`.
 
-Update the relevant files with the new information. Every reference to the filed document is a relative Markdown link to its new location (protocols §20): `[docket/2026-10-29_Reply-ISO-Petition.pdf](docket/2026-10-29_Reply-ISO-Petition.pdf)` from a root note, `../` from a note in a subfolder. When the case's notes are updated, run the link check on the case — `python3 "<Claude Cases>/_system/scripts/link_case_files.py" "<Claude Cases>" --case <Case-Folder> --apply` — so earlier mentions of the document are linked too. If the chronology or procedural history changed, rebuild the case's standing view (`_system/scripts/case-view/build_case_views.py "<Claude Cases>" --case <Case-Folder>`; case-view skill).
+Update the relevant files with the new information. Every reference to the filed document is a relative Markdown link to its new location (protocols §20): `[docket/2026-10-29_Reply-ISO-Petition.pdf](docket/2026-10-29_Reply-ISO-Petition.pdf)` from a root note, `../` from a note in a subfolder. When the case's notes are updated, run the link check on the case — `python3 "<BartleBot folder>/_system/scripts/link_case_files.py" "<BartleBot folder>" --case <Case-Folder> --apply` — so earlier mentions of the document are linked too. If the chronology or procedural history changed, rebuild the case's standing view (`_system/scripts/case-view/build_case_views.py "<BartleBot folder>" --case <Case-Folder>`; case-view skill).
 
 ## Step 4: Update Todo Items and Calendar
 

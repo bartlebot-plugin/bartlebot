@@ -33,7 +33,7 @@ The `templates/` folder holds the case's Word shell documents (pre-formatted cap
 
 ## Step 3: File the Engagement Documents
 
-0. If `Claude Cases/_intake/` holds a folder for the client or any named plaintiff, move it into the case's `_control/` (keep the folder name). The intake record's device list feeds the preservation letter in Step 8.
+0. If `_intake/` holds a folder for the client or any named plaintiff, move it into the case's `_control/` (keep the folder name). The intake record's device list feeds the preservation letter in Step 8.
 
 1. Move the fee agreement (and any other engagement documents) from `_inbox` to `_control/` with the naming convention `YYYY-MM-DD_description.pdf`.
    - If no executed fee agreement is in `_inbox` or already in `_control/`, stop here: prepare one with the fee-agreement skill (`skills/fee-agreement/SKILL.md`) and wait for the executed copy before continuing. The rest of this command assumes an executed agreement exists.

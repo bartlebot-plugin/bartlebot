@@ -14,7 +14,7 @@ $ARGUMENTS
 
 ## Before You Begin
 
-1. Locate the target document. If the user specified a path, use that. If the user said "inbox" or did not specify, look for the most recent document in `Claude Cases/_inbox/`.
+1. Locate the target document. If the user specified a path, use that. If the user said "inbox" or did not specify, look for the most recent document in `_inbox/`.
 2. Read the full document into memory.
 3. If the document is a PDF, extract the text first using `pdfplumber` or `pdftotext`. Note that you will not be able to directly fix errors in PDFs — you will deliver a report only.
 4. If the document is a `.docx`, use `python-docx` or `mammoth` to extract the text content. Preserve paragraph breaks, heading structure, and footnotes as Markdown equivalents. Do not attempt to preserve complex formatting — the Markdown copy is a working document only and will never be delivered to the user.

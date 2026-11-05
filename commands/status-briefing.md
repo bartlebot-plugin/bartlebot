@@ -16,8 +16,8 @@ When `_system/firm-settings.md` sets `team.mode: team` and no argument is given,
 
 ## Step 1: Determine Scope
 
-- **If no argument is provided**: Include all active cases listed in `Claude Cases/_system/case-index.md`.
-- **If a case-group name is specified** (e.g., "Data Privacy"): Look up the group's members in the **Case Groups** section of `Claude Cases/_system/case-index.md`. The index is the single source of truth for group membership — when cases join or leave a group, update the index, not this command.
+- **If no argument is provided**: Include all active cases listed in `_system/case-index.md`.
+- **If a case-group name is specified** (e.g., "Data Privacy"): Look up the group's members in the **Case Groups** section of `_system/case-index.md`. The index is the single source of truth for group membership — when cases join or leave a group, update the index, not this command.
   - Fallback: if case-index.md has no Case Groups section or the named group is missing, ask the user which cases belong to the group and suggest adding it to the index.
 - **If specific case names are provided**: Include only those cases.
 
@@ -78,7 +78,7 @@ Format the memo as follows:
 
 ## Step 5: Save the Memo
 
-Save the memo as a Markdown file in `Claude Cases/_references/status-briefings/`:
+Save the memo as a Markdown file in `_references/status-briefings/`:
 - Filename: `YYYY-MM-DD_Status_Briefing.md`
 - If a case-group scope, use: `YYYY-MM-DD_[Group]_Status_Briefing.md` (e.g., `YYYY-MM-DD_Data_Privacy_Status_Briefing.md`)
 

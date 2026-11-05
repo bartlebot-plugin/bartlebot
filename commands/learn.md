@@ -46,11 +46,11 @@ Read through the full conversation and identify:
 
 For each learning, determine where it belongs. The plugin's files are read-only at runtime and are rebuilt in batches, so plugin changes are **queued**, not applied live:
 
-- **Plugin skills, commands, references, and templates** — queue the change in `Claude Cases/_system/plugin-builds/pending-plugin-edits.md` (create the file from the format below if it does not exist). This file is the single intake queue for the next plugin build; the build session reads it, applies every entry, and archives it. Never edit the installed plugin directory or a `.claude/skills` duplicate.
-- **Firm Word-formatting conventions that must apply before the next build** — append to `Claude Cases/_system/word-conventions-pending.md` (the Word skills read it at runtime) AND queue the same text in `pending-plugin-edits.md` so it is folded into `references/word-document-conventions.md` at the build.
+- **Plugin skills, commands, references, and templates** — queue the change in `_system/plugin-builds/pending-plugin-edits.md` (create the file from the format below if it does not exist). This file is the single intake queue for the next plugin build; the build session reads it, applies every entry, and archives it. Never edit the installed plugin directory or a `.claude/skills` duplicate.
+- **Firm Word-formatting conventions that must apply before the next build** — append to `_system/word-conventions-pending.md` (the Word skills read it at runtime) AND queue the same text in `pending-plugin-edits.md` so it is folded into `references/word-document-conventions.md` at the build.
 - **`_system/protocols.md`** — firm-wide case-management rules the user wants in force immediately. Edit the live file directly (after approval) and queue a matching entry for `references/protocols-template.md` so new installs get it.
-- **Project `CLAUDE.md`** (root of Claude Cases) — broad voice/tone/collaboration rules. Edit directly after approval; queue a matching entry for the `setup` command's CLAUDE.md block.
-- **Case analysis files** (`Claude Cases/[case]/`) — case-specific facts or context. Edit directly after approval.
+- **Project `CLAUDE.md`** (root of the BartleBot folder) — broad voice/tone/collaboration rules. Edit directly after approval; queue a matching entry for the `setup` command's CLAUDE.md block.
+- **Case analysis files** (`[case]/`) — case-specific facts or context. Edit directly after approval.
 
 If the argument specifies a focus area, limit the review to learnings relevant to that area.
 

@@ -8,11 +8,11 @@ argument-hint: '[optional: one case folder, or "review flagged"]'
 
 Invocation: `/manage-cases $ARGUMENTS`
 
-The manager run is how suggestions from the team become case-file changes. Rules: the team-mode skill. Script: `python3 -I -B "<Claude Cases>/_system/scripts/team.py" …`.
+The manager run is how suggestions from the team become case-file changes. Rules: the team-mode skill. Script: `python3 -I -B "<BartleBot folder>/_system/scripts/team.py" …`.
 
 ## Step 0: Preconditions
 
-1. **Folder.** Confirm the Claude Cases folder is attached (the computer link, with `_system/firm-settings.md` readable). If it is not — a scheduled run that started without the folder — write nothing else, create `_system/manager-runs/YYYY-MM-DD_[Initials]_FAILED.md` (time, task name, reason) through the Dropbox or Microsoft 365 connector if one is available (it can create a new file; never use a connector to edit one), and stop.
+1. **Folder.** Confirm the BartleBot folder is attached (the computer link, with `_system/firm-settings.md` readable). If it is not — a scheduled run that started without the folder — write nothing else, create `_system/manager-runs/YYYY-MM-DD_[Initials]_FAILED.md` (time, task name, reason) through the Dropbox or Microsoft 365 connector if one is available (it can create a new file; never use a connector to edit one), and stop.
 2. **Mode.** `team.py mode` must be `team`. In solo mode, say so and stop.
 3. **Who.** `team.py managed --email <signed-in email>` lists the cases the user acts for today and whether they process the firm queue. Exit 2: no profile; stop and run setup in join mode. An argument naming one case limits the run to it.
 4. **Unattended?** A scheduled run never applies a judgment item, never decides a flagged item, and never takes over a case.

@@ -20,7 +20,7 @@ When `_system/firm-settings.md` sets `team.mode: team`, run the team-mode skill'
 2. Read **our requests and their served responses** in full, from the case's `discovery/` folder — every set at issue, with service dates, verification status, and any production cover letters. Never work from a summary of the responses.
 3. Read the operative complaint (for the allegations section), the protective order, any ESI protocol, the scheduling order, and the judge's procedures and standing orders in `court-procedures/`.
 4. Read prior meet-and-confer correspondence in `correspondence/` so the letter does not repeat a resolved issue or contradict an earlier position.
-5. **Firm models:** if `Claude Cases/_system/templates/models/meet-and-confer/` exists, read the letters there for the firm's structure and voice. Never carry a fact, party, or request number from a model into the new letter.
+5. **Firm models:** if `_system/templates/models/meet-and-confer/` exists, read the letters there for the firm's structure and voice. Never carry a fact, party, or request number from a model into the new letter.
 6. Ask who signs (default: `templates.default_signer` in `_system/firm-settings.md`), who is copied, and whether a conference is already scheduled.
 
 ## Step 2: Deadlines Before Drafting

@@ -16,7 +16,7 @@ When `_system/firm-settings.md` sets `team.mode: team`, run the team-mode skill'
 
 ## Step 1: Locate Discovery Documents
 
-1. Check the `Claude Cases/_inbox` folder for discovery documents (requests for production, interrogatories, requests for admission).
+1. Check the `_inbox` folder for discovery documents (requests for production, interrogatories, requests for admission).
 2. If the argument specifies a particular document or case, locate that instead.
 3. Read each discovery document completely.
 4. Check the case folder and related case folders for any **prior discovery responses** that can serve as a style and format template. If the user specifies a reference, use that.

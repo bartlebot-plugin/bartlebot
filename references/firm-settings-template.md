@@ -1,5 +1,5 @@
 ---
-# Firm settings — one file per firm, kept at Claude Cases/_system/firm-settings.md.
+# Firm settings — one file per firm, kept at <BartleBot folder>/_system/firm-settings.md.
 # Written by /bartlebot:setup from the user's answers; edit by hand or ask Claude ("update the firm settings").
 # Unknown values stay {verify}. Never guess a bar number, address, or phone number.
 firm:
@@ -23,7 +23,7 @@ team:
   mode: solo                            # solo | team (team-mode skill); setup Step 9 sets it
   storage: dropbox                      # dropbox | sharepoint (library synced to each computer)
 vault:
-  name: Claude Cases                    # the case-system folder (and Obsidian vault) name
+  name: BartleBot                       # the BartleBot folder's name (and Obsidian vault name); setup asks, default BartleBot
 calendars:
   provider: google                      # google | outlook
   deadlines_calendar: "{verify}"        # calendar ID for court deadlines

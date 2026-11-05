@@ -4,7 +4,7 @@
 
 ## 1. Directory Structure
 
-Each case lives in a subfolder of `Claude Cases/` named with a short hyphenated identifier (e.g., `Smith-v-Acme`). Every case folder follows this standard layout:
+Each case lives in a subfolder of `` named with a short hyphenated identifier (e.g., `Smith-v-Acme`). Every case folder follows this standard layout:
 
 ```
 [Case-Short-Name]/
@@ -262,7 +262,7 @@ Record the firm's side in the master summary's Posture field (Plaintiff or Defen
 
 ## 9. Creating a New Case
 
-1. Create a new subfolder under `Claude Cases/` using a short hyphenated name.
+1. Create a new subfolder under `` using a short hyphenated name.
 2. Copy all template files from `_system/templates/` into the new folder.
 3. Create the standard subfolders per Section 1 (docket, discovery, depositions, correspondence, key-documents, legal-research, court-procedures, jury-charge, work-product, drafts, templates, _control).
 4. Obtain the firm's internal billing reference number and include it in the master summary.
@@ -581,7 +581,7 @@ Cases created before this section existed have untagged tables. Tag a case's `02
 
 ## 18. Prospective Client Intake
 
-A prospective client or class representative has no case folder. Intake records live in `Claude Cases/_intake/<Last-First>_<YYYY-MM-DD>/` — `intake-record.md` (the completed core questionnaire, case-type module, and adequacy screen, marked attorney work product) with collected documents in `documents/`. The client-intake skill writes them; nothing else does.
+A prospective client or class representative has no case folder. Intake records live in `_intake/<Last-First>_<YYYY-MM-DD>/` — `intake-record.md` (the completed core questionnaire, case-type module, and adequacy screen, marked attorney work product) with collected documents in `documents/`. The client-intake skill writes them; nothing else does.
 
 - Intake creates no Todoist tasks and no calendar entries. Engagement decisions are the attorney's; the record carries facts and screen results only.
 - When the firm is retained, `/bartlebot:open-case` moves the prospect's `_intake/` folder into the case's `_control/` (keeping the folder name) and uses the record's device list for the preservation letter.
@@ -644,12 +644,12 @@ Flag for the attorney whether to add the result to the firm website. Before anyt
 
 1. Add a final entry to `00-master-summary.md` (Posture: CLOSED, disposition, date) and to `07-procedural-history.md`. In `06-deadlines-and-tasks.md`, add a closing log entry listing each step above and its result.
 2. Process anything left in `_inbox` for the case, and move or delete working files in `drafts/` that the case no longer needs. Raise deletions with the attorney first.
-3. Move the entire case folder to `Claude Cases/zz_closed/[Case-Short-Name]/`. (The `zz_` prefix sorts the folder last in File Explorer. The weekly dashboard refresh skips `zz_closed` when it inventories cases and drops any case found there.) Do not rename or reorganize the folder's contents. Record the new location in the case-index Closed row.
+3. Move the entire case folder to `zz_closed/[Case-Short-Name]/`. (The `zz_` prefix sorts the folder last in File Explorer. The weekly dashboard refresh skips `zz_closed` when it inventories cases and drops any case found there.) Do not rename or reorganize the folder's contents. Record the new location in the case-index Closed row.
 4. Closed folders are read-only for ordinary work. Reopening a case (for example, to enforce a settlement) means moving the folder back and logging the reopening in the master summary.
 
 ## 20. Links in Case Files (Obsidian)
 
-The Claude Cases folder is also an Obsidian vault, used to browse the case knowledge base (the case-analysis files, deposition and case summaries, research notes) and the documents they cite. Links serve that browsing; they are never part of a work product.
+The BartleBot folder is also an Obsidian vault, used to browse the case knowledge base (the case-analysis files, deposition and case summaries, research notes) and the documents they cite. Links serve that browsing; they are never part of a work product.
 
 **Markdown notes link; Word documents never do.** The knowledge base is every `.md` file in a case folder except under `drafts/`, `templates/`, and folders whose names start with `_`. Those notes link to the documents they cite. Letters, pleadings, and anything else drafted for use outside the vault carry no links: drafts meant for Word are written without them, and `md2docx.py` reduces any link it finds to its plain text (word-document-conventions §32).
 
@@ -665,7 +665,7 @@ No wikilinks (`[[…]]`), no links into `_system/`, and no links to web pages in
 
 **When links are written.** When a document is filed (the inbox workflow) and whenever a note first cites a document. Then run the link check on that case.
 
-**Link check.** `_system/scripts/link_case_files.py` (the plugin ships the same script at `skills/case-analysis/scripts/`). `python3 _system/scripts/link_case_files.py "<Claude Cases>" --case <Case-Folder> --apply` links every cited path or dated file name that resolves to exactly one file, repairs links whose target moved (unique name), copies each note it changes to `_system/link-reports/backups/` first, and writes a report to `_system/link-reports/`. It never guesses: missing files, elided names, and names shared by different files are reported and left as written. Without `--apply` it is a dry run. Run it after any session that files, moves, or renames documents or edits case notes; a weekly scheduled run covers all cases.
+**Link check.** `_system/scripts/link_case_files.py` (the plugin ships the same script at `skills/case-analysis/scripts/`). `python3 _system/scripts/link_case_files.py "<BartleBot folder>" --case <Case-Folder> --apply` links every cited path or dated file name that resolves to exactly one file, repairs links whose target moved (unique name), copies each note it changes to `_system/link-reports/backups/` first, and writes a report to `_system/link-reports/`. It never guesses: missing files, elided names, and names shared by different files are reported and left as written. Without `--apply` it is a dry run. Run it after any session that files, moves, or renames documents or edits case notes; a weekly scheduled run covers all cases.
 
 **Case summaries link their opinions.** Every case summary has a **File:** line under its title linking the Westlaw PDF of the opinion (and the highlighted copy, if any). `_system/scripts/link_summary_pdfs.py` adds the line to summaries that lack it, matching by case name and reporting anything it cannot match; the weekly run includes it.
 
@@ -682,6 +682,6 @@ Applies only when `_system/firm-settings.md` sets `team.mode: team`. The full ru
 - **One writer per shared file.** Each case's acting manager writes its case files `00`–`08` and files its documents; the firm-wide manager writes `case-index.md`, this file, `CLAUDE.md`, `firm-settings.md`, `_system/templates/`, and `_system/intake-checklists/`. Everyone else queues suggestions: `[Case]/_queue/` for a case, `_system/_queue/` for firm-wide files. New drafts are written by anyone.
 - **Profiles.** Each lawyer's cases, roles (manager, backup, subscriber), away dates, run cadence, and email settings are in `_system/users/[Initials].md`, written only by that lawyer's Claude. `_system/case-roster.md` is generated from the profiles.
 - **Calendar and Todoist.** Anyone may add a deadline, event, or task after the duplicate check (search the same date and case nickname first). A non-manager's write also leaves a NOTICE in the case queue.
-- **Intake.** Documents come in through each user's chat, claimed first with a marker in `_system/intake-seen/` so no document is handled twice. The shared `_inbox/` is processed only by the firm-wide manager.
+- **Intake.** Each user drops documents into a private inbox outside the shared folder (`inbox_folder` in their profile) or attaches them in chat. Only that user's Claude processes them, and each document is claimed first with a marker in `_system/intake-seen/`, so no document is handled twice. The shared `_inbox/` is not used in team mode.
 - **Manager runs.** `/manage-cases` applies routine suggestions, flags anything that needs judgment, verifies notices, and writes a report to `_system/manager-runs/`. A scheduled run that starts without the folder writes only a `_FAILED.md` file.
 - **Away and coverage.** A manager sets `away_until`; the backup acts until then. Items waiting more than 48 hours are reported to the backup, who takes over only by agreement, recorded as a coverage entry in the backup's own profile.

@@ -1,4 +1,4 @@
-/* Claude Cases: hide system and working folders from the file explorer
+/* BartleBot folder: hide system and working folders from the file explorer
    (protocols §20). Turn off in Settings > Appearance > CSS snippets to see
    everything. Links into hidden folders still open. */
 .nav-folder:has(> .nav-folder-title[data-path="_system"]),

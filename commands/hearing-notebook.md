@@ -20,7 +20,7 @@ $ARGUMENTS
 2. Load the **docx** skill — you will need it for cover pages and spines.
 3. Read `_system/protocols.md` and the case's `00-master-summary.md` to orient yourself.
 4. Load `04-legal-issues.md`, `06-deadlines-and-tasks.md`, and `07-procedural-history.md` for hearing context.
-5. Read the model documents — the firm's copy in `Claude Cases/_system/templates/` when one exists, otherwise the plugin's generic `references/templates/` version (conventions §15, template lookup):
+5. Read the model documents — the firm's copy in `_system/templates/` when one exists, otherwise the plugin's generic `references/templates/` version (conventions §15, template lookup):
    - `INDEX - Hearing Notebook.docx` — model index format
    - `COVER - Hearing Notebook.docx` — model cover page format (traditional California two-column pleading caption)
    - `SPINE - Hearing Notebook.docx` — model spine format

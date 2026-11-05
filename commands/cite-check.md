@@ -14,7 +14,7 @@ $ARGUMENTS
 
 ## Before You Begin
 
-1. Locate the target brief. If the user specified a path, use that. If the user said "inbox" or did not specify, look for the most recent brief in `Claude Cases/_inbox/`.
+1. Locate the target brief. If the user specified a path, use that. If the user said "inbox" or did not specify, look for the most recent brief in `_inbox/`.
 2. Read the full brief into memory.
 3. Read the citation format reference at the plugin root, `references/brief-writing/basic_citation_formats.pdf`, and the Citation Form and Citation Conventions sections of `references/brief-writing/brief-writing-conventions.md`, to refresh citation form rules.
 4. Determine the citation format in use:

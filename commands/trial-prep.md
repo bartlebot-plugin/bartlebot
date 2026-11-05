@@ -127,7 +127,7 @@ Assemble print-ready binders for trial. This phase assumes that the documents li
 
 1. Load the **pdf** skill — you will need it for PDF assembly.
 2. Load the **docx** skill — you will need it for cover pages and spines.
-3. Read the model documents — the firm's copy in `Claude Cases/_system/templates/` when one exists, otherwise the plugin's generic `references/templates/` version (conventions §15, template lookup) — (the same models the hearing-notebook command uses):
+3. Read the model documents — the firm's copy in `_system/templates/` when one exists, otherwise the plugin's generic `references/templates/` version (conventions §15, template lookup) — (the same models the hearing-notebook command uses):
    - `INDEX - Hearing Notebook.docx` — model index format
    - `COVER - Hearing Notebook.docx` — model cover page format
    - `SPINE - Hearing Notebook.docx` — model spine format
