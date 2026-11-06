@@ -11,7 +11,7 @@ Entries in reverse chronological order (most recent first). Include all signific
 | Category | Covers |
 |----------|--------|
 | `pleading` | Complaints, answers, amended pleadings, cross-complaints, stipulations or motions for leave to amend |
-| `dispositive` | Demurrers, motions to dismiss, judgment on the pleadings, summary judgment/adjudication, motions to strike claims, and rulings on them |
+| `dispositive` | Motions to dismiss, demurrers, judgment on the pleadings, summary judgment/adjudication, motions to strike claims, and rulings on them |
 | `class-cert` | Class certification motions, oppositions, replies, and orders; motions to strike class allegations; decertification |
 | `discovery` | Non-motion discovery activity on the docket: stipulated protective orders, ESI protocols, deposition notices, discovery referee appointments, discovery plans |
 | `discovery-motion` | Motions to compel, contested motions for protective order, motions to quash, discovery sanctions, IDC statements and rulings |
@@ -45,8 +45,8 @@ Entries in reverse chronological order (most recent first). Include all signific
 - **Complaint Filed**: [Date]
 - **Answer Filed**: [Date]
 - **Scheduling Order Entered**: [Date]
-- **Class Certification Motion Filed**: [Date]
-- **Class Certification Ruling**: [Date — Granted/Denied]
+- **Class Certification Motion Filed** (class actions): [Date]
+- **Class Certification Ruling** (class actions): [Date — Granted/Denied]
 - **Discovery Cutoff**: [Date]
 - **Dispositive Motion Deadline**: [Date]
 - **Trial Date**: [Date or TBD]

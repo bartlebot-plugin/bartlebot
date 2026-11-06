@@ -52,7 +52,7 @@ Based on the user's description and the case file, determine:
 **Document Production**
 - [status of production, outstanding requests]
 
-For each suggested topic, include a brief note explaining why it's relevant (e.g., "relevant to CMIA claim element re: disclosure without authorization" or "needed for class certification — uniformity of practices").
+For each suggested topic, include a brief note explaining why it's relevant (e.g., "relevant to the disclosure-without-authorization element of the privacy claim" or, in a class action, "needed for class certification — uniformity of practices").
 
 **Ask the user:**
 > "Here are my suggested examination topics for [deponent]. Please review and let me know:
@@ -88,4 +88,4 @@ Present the user with a summary of:
 
 ## Deposition notices (on request)
 
-If the user also wants the notice, build it from the firm's templates (`_system/templates/` first, plugin `references/templates/` second): `Depo Notice.dotx` (Rule 30 individual, with a subpoena duces tecum section — `{BODY}` is the documents list) or `30(b)(6) Notice.dotx` (`{BODY}` is the topics list), using the `- CAND` / `- CACD` variant for N.D. or C.D. Cal. Convert with the convert-to-word skill: the markdown holds only the list; pass `--case-no`, `--title`, and `--fill` for `{Name}`, `{Names and Address}`, the date/time/place placeholders, `{Signing Date}`, and `{Service Date}`; resolve every placeholder the script reports open. Confirm the date, time, location, and court-reporter/videographer details with the user before delivering — never invent them.
+If the user also wants the notice, build it from the firm's templates (`_system/templates/` first, plugin `references/templates/` second): `Depo Notice.dotx` (Rule 30 individual, with a subpoena duces tecum section — `{BODY}` is the documents list) or `30(b)(6) Notice.dotx` (`{BODY}` is the topics list), using the `- CAND` / `- CACD` variant in California federal courts (`- CAND` for N.D., E.D., or S.D. Cal.; `- CACD` for C.D. Cal.). These are federal-rule notices; in a state-court case, adapt the case's pleading shell to the forum's deposition-notice rule. Convert with the convert-to-word skill: the markdown holds only the list; pass `--case-no`, `--title`, and `--fill` for `{Name}`, `{Names and Address}`, the date/time/place placeholders, `{Signing Date}`, and `{Service Date}`; resolve every placeholder the script reports open. Confirm the date, time, location, and court-reporter/videographer details with the user before delivering — never invent them.

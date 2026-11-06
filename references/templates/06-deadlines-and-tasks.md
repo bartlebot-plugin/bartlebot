@@ -4,9 +4,9 @@
 
 | Date | Deadline | Source | Owner | Status |
 |------|----------|--------|-------|--------|
-| [YYYY-MM-DD] | [Description] | [Order/Rule/Agreement — include the derivation where the date is computed rather than stated, e.g., "10 court days before the 9/22 hearing, Labor Day excluded, per the parties' joint request"] | [Attorney/Firm] | [On track / At risk / Needs attention; Todoist task ID and calendar event ID where they exist] |
+| [YYYY-MM-DD] | [Description] | [Order/Rule/Agreement — include the derivation where the date is computed rather than stated, e.g., "10 court days before the 9/22 hearing, Labor Day excluded, per the parties' joint request"] | [Attorney/Firm] | [On track / At risk / Needs attention; task ID (Todoist task ID or Task List document id) and calendar event ID where they exist] |
 
-Tasks live in Todoist, not here. This file records deadlines, their sources and derivations, open questions attached to dates, and history.
+Tasks live in the firm's task app (protocols §12), not here. This file records deadlines, their sources and derivations, open questions attached to dates, and history.
 
 ## Open Questions
 

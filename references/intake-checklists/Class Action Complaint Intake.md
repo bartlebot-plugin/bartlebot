@@ -1,27 +1,12 @@
 Class Action Complaint Intake
 
-- Written sign-off from client
-- Build out court procedures file
-  - Local Rules
-    - Motion and Response deadlines
-    - Brief format/ page limitations
-    - Procedure/deadlines for setting hearings
-    - Any special rules for class actions?
-    - Any discovery allowed before initial status conference?
-  - General Standing Orders
-  - Judge's Procedure's/Standing Orders
-    - Are courtesy copies required?
-    - Are proposed orders required with motions?
-    - What are procedures for resolving discovery disputes?
-    - Any other unusual procedures?
-- Build list of key contacts
-  - Client
-  - Co-Counsel
+Add-on to Complaint Intake. Run it, in addition to Complaint Intake and Filed Pleading Intake, when the complaint is pleaded as a class, collective, or representative action.
+
+- Build out court procedures file (class items)
+  - Any special local rules or standing orders for class actions (for example, a deadline to move for class certification)?
+  - Any rules or orders on communications with putative class members?
 - Research Judge
-  - Internet search for political affinations and reputation
-  - Robing Room
-  - Judgepedia
-  - Contact other counsel
-  - Search Westlaw for rulings on class certification, key legal issues, attorneys fees
-- Create a todo for sending a document preservation letter to Defendant
-- Create a todo for sending filed Complaint to client with reminder to preserve all potentially relevant documents (template: `_system/templates/client-complaint-filed-email.md`)
+  - Search Westlaw for rulings on class certification and class-counsel fee awards
+- Check for competing or related class, collective, or representative actions (first-filed, MDL, or coordination risk); record them in the case files
+- If we represent the defendant: assess removal under the Class Action Fairness Act (28 U.S.C. § 1332(d)) before the removal deadline
+- If we represent the plaintiffs: create a todo for sending the filed Complaint to each named plaintiff with a reminder of the class representative's duties and to preserve all potentially relevant documents (template: `_system/templates/client-complaint-filed-email.md`); this replaces the general client email in Complaint Intake

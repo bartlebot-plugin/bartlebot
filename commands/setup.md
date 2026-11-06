@@ -15,7 +15,7 @@ Read `_system/firm-settings.md` and `_system/protocols.md` in the selected folde
 |---|---|
 | No `_system/protocols.md` | **First user:** Steps 1–8, then Step 9 (solo or team) and Step 10. |
 | Exists, `team.mode: team`, no profile carries the signed-in email | **Join:** Step 11, then Step 10. Create nothing else. |
-| Exists, and the user has a profile (or the firm is solo) | **Edit:** ask what to change — own cases and roles, away dates, run cadence, email settings, private inbox (Steps 12–13); switch a solo firm to team mode (Step 9B); refill templates (Step 5A); scheduled tasks (Step 10). |
+| Exists, and the user has a profile (or the firm is solo) | **Edit:** ask what to change — own cases and roles, away dates, run cadence, email settings, private inbox (Steps 12–13); switch a solo firm to team mode (Step 9B); refill templates (Step 5A); the task app (Step 5C; firm-wide manager only in team mode); scheduled tasks (Step 10). |
 
 A second lawyer at a **solo** firm cannot join until the firm's current user switches to team mode (Step 9B); say so, and stop.
 
@@ -28,10 +28,10 @@ A second lawyer at a **solo** firm cannot join until the firm's current user swi
    - `_system/` — Protocols, templates, and the case index
 
 2. Populates `_system/` with:
-   - `protocols.md` — The case management system protocols (folder structure, intake procedures, context-loading rules, calendaring and task management standards)
+   - `protocols.md` — The case management system protocols (folder structure, intake procedures, context-loading rules, calendaring and task management standards, and the firm's forum rules)
    - `case-index.md` — Empty case index ready for new cases
    - `templates/` — All 9 case file templates (00 through 08), plus the firm's Word templates (pleadings, discovery, letterheads, fax, class and individual contingent and hourly fee agreements) filled with the firm and attorney information gathered in Step 5A
-   - `firm-settings.md` — Firm name, address, phones, attorneys, bar numbers, and template defaults
+   - `firm-settings.md` — Firm name, address, phones, practice areas and usual jurisdictions, citation manual, attorneys, bar numbers, and template defaults
    - `intake-checklists/` — Document intake checklists
 
 3. Creates a project-level `CLAUDE.md` with firm-standard voice, tone, credibility, and citation instructions.
@@ -60,7 +60,7 @@ _system/intake-checklists/
 
 ### Step 3: Write _system/protocols.md
 
-Write the full case management protocols file. Use the template version included in this plugin's `references/protocols-template.md` file. This version has placeholder tables for calendar IDs, Todoist project IDs, and case nicknames that the user will fill in during their first session.
+Write the full case management protocols file. Use the template version included in this plugin's `references/protocols-template.md` file. This version has placeholder tables for calendar IDs, Todoist project IDs (Todoist firms only), the Task List page URL (Task List firms only), case nicknames, and forum rules (Section 22) that the user will fill in during their first session.
 
 ### Step 4: Write _system/case-index.md
 
@@ -87,7 +87,7 @@ This file lists all active and closed litigation matters managed in this BartleB
 
 ## Notes
 
-- **Short Name** is the folder name under `` (e.g., `Smith-v-Acme`).
+- **Short Name** is the folder name under the BartleBot folder (e.g., `Smith-v-Acme`).
 - To start a new case, create a subfolder and populate it using the templates in `_system/templates/`.
 - When a case closes, move its row from Active to Closed and note the disposition.
 ```
@@ -109,7 +109,7 @@ Use the template files included in this plugin's `references/templates/` directo
 
 Also copy `skills/timesheets/references/timesheet-assistants-template.md` to `_system/timesheet-assistants.md` and fill in anyone who drafts time entries for an attorney (or leave the template row if no one does).
 
-Also copy `client-complaint-filed-email.md` from `references/templates/` into `_system/templates/`. It is the firm-standard email to named plaintiffs when a class action complaint is filed (protocols §5.1).
+Also copy `client-complaint-filed-email.md` from `references/templates/` into `_system/templates/`. It is the firm-standard email to named plaintiffs when a class action complaint is filed (protocols §5.1A).
 
 ### Step 5A: Firm and Attorney Information → Word Templates
 
@@ -119,10 +119,11 @@ The plugin's Word templates are generic: counsel and signature blocks, letterhea
 2. **Ask the user** (AskUserQuestion where it fits, otherwise in chat; one short round per group, never guess a value):
    - **Firm:** name as it appears on pleadings; short name for the fee agreements (e.g., "S&J"); street address (with suite); city, state, ZIP; telephone and fax as they should print; website; general firm email; the county and city where fees are payable; the state whose law governs the contingent fee agreements and the county where obligations are performable; and the firm's standard contingency percentages (through trial, and after a notice of appeal), written out as they should read (e.g., "forty percent (40%)").
    - **Attorneys:** for each attorney — full name as signed, initials, email, and bar admissions (state and number for each, e.g., `TX 12345678; CA 123456`). Also paralegals and staff who should appear in the People table (name, initials, email, role). For the hourly fee agreement's rate schedule, each timekeeper's title and hourly rate (optional; skip if the firm does not bill hourly).
-   - **Systems:** calendar provider and the deadlines and firm calendar IDs; the task app and the firm-level task project; the billing system (`freshbooks` or `none`). For a FreshBooks firm, also the lookup spreadsheet and sync tool, the general (administrative) project with its project and client IDs, the address that sends "Timesheet posted:" confirmations, and how approved timesheets are posted. A firm without a billing system answers `none`; timesheets then drafts entries only.
+   - **Systems:** the calendar provider (Google Calendar or Outlook Calendar; `calendars.provider`) and the firm's time zone (`calendars.time_zone`, an IANA name such as `America/Chicago`); the deadlines and firm calendars. Google: find their IDs with the Google Calendar `list_calendars` tool. Outlook: ask for each calendar's name, then get its id as protocols §11 "Calendar Tools by Provider" describes (search the calendar by name, read one event, take `calendar.id`; if it is empty, ask the user to add a placeholder event first); record the name in `deadlines_calendar_name` and the id in `deadlines_calendar`, and tell the user that the Microsoft 365 connector cannot set all-day events, colors, or reminders, so deadlines are entered as 15-minute events marked free, with importance standing in for color (§11). Confirm the matching connector is connected; the billing system (`freshbooks` or `none`). For a FreshBooks firm, also the lookup spreadsheet and sync tool, the general (administrative) project with its project and client IDs, the address that sends "Timesheet posted:" confirmations, and how approved timesheets are posted. A firm without a billing system answers `none`; timesheets then drafts entries only.
    - **Template defaults:** which attorneys are listed, and in what order, in court-filing counsel blocks; who signs filings, notices, and letters by default (usually the user); who signs fee agreements; the typist initials for letters (optional).
-3. **Write the answers** into `_system/firm-settings.md` (front-matter `firm:`, `fees:`, `calendars:`, `tasks:`, `billing:`, and `templates:` keys; one People row per person). Anything the user does not know stays `{verify}`.
-4. **Fill the templates.** Run `python3 -I -B "{plugin}/skills/convert-to-word/scripts/fill_firm_templates.py" "<BartleBot folder>"`. It writes filled copies into `_system/templates/`: the court and discovery templates under their plugin names, one `<Initials> Letterhead.dotx` per attorney, the fax, the termination letter, the Hearing Notebook cover, and the three fee agreements (class, individual contingent, hourly). It never overwrites a file already in `_system/templates/` — the firm's own templates always win — and it reports any placeholder it could not fill. California templates list each attorney's California bar number; the others list names and emails.
+   - **Practice:** the firm's practice areas (`practice.areas`); whether it represents plaintiffs, defendants, or both (`practice.posture`); whether it handles class, collective, or representative actions (`practice.class_actions`, true or false); the states and federal districts where it usually litigates (`practice.jurisdictions`); and the citation manual its courts require (`practice.citation_manual`: `bluebook` unless its courts require the California Style Manual or another state's manual). Then ask whether the firm has standing rules for those forums to record — response deadlines, motion-to-compel deadlines, conferral requirements, pleading-paper or caption formats.
+3. **Write the answers** into `_system/firm-settings.md` (front-matter `firm:`, `practice:`, `fees:`, `calendars:`, `billing:`, and `templates:` keys — `tasks:` is Step 5C; one People row per person). Anything the user does not know stays `{verify}`. Write any state- or court-specific rule the firm gives you (or that you confirm during setup) into Section 22 (Forum Rules) of the firm's `_system/protocols.md`, with its source — never into the plugin's files. If `practice.jurisdictions` names a court outside California that requires line-numbered pleading paper or another special format, tell the user the plugin's templates do not cover it and suggest saving the firm's own templates in `_system/templates/`.
+4. **Fill the templates.** Run `python3 -I -B "{plugin}/skills/convert-to-word/scripts/fill_firm_templates.py" "<BartleBot folder>"`. It writes filled copies into `_system/templates/`: the court and discovery templates under their plugin names, one `<Initials> Letterhead.dotx` per attorney, the fax, the termination letter, the Hearing Notebook cover, and the three fee agreements (class, individual contingent, hourly). It never overwrites a file already in `_system/templates/` — the firm's own templates always win — and it reports any placeholder it could not fill. The California (line-numbered) templates list each attorney's California bar number; the others list names and emails.
 5. **Tell the user** which templates were written, which existing files were kept, and which placeholders are still open (fill them in `firm-settings.md` and delete the affected template to regenerate it). Mention that a firm may replace any filled template with its own (for example, a letterhead with an embedded signature image) by saving it under the same name in `_system/templates/`, and that the generic fee agreements keep state-specific provisions (State Bar of Texas notice; in the hourly agreement also the California notice and the Texas Lawyers' Creed) that a firm in another state must review.
 
 Skills use `_system/templates/` first and the plugin's generic templates only when the firm has no copy (conventions §15, template lookup).
@@ -131,10 +132,27 @@ Skills use `_system/templates/` first and the plugin's generic templates only wh
 
 Copy `skills/case-analysis/scripts/link_case_files.py`, `skills/opinion-summary/scripts/link_summary_pdfs.py`, `skills/team-mode/scripts/team.py`, and `skills/convert-to-word/scripts/fill_firm_templates.py` to `_system/scripts/`, and `skills/case-view/scripts/build_view.py`, `skills/case-view/scripts/build_case_views.py`, and `skills/case-view/view-template.html` to `_system/scripts/case-view/` (protocols §20). If the user browses the folder in Obsidian, copy `references/obsidian/app.json` to `.obsidian/app.json` (merge its keys into an existing file rather than replacing it), copy `references/obsidian/claude-cases-hide.css` to `.obsidian/snippets/`, and add `"claude-cases-hide"` to `enabledCssSnippets` in `.obsidian/appearance.json`. Tell the user to reload Obsidian.
 
+### Step 5C: Task App
+
+Ask where the firm's tasks should live (AskUserQuestion), one choice:
+
+- **Todoist** — needs a Todoist account for each user and the Todoist connector in Claude. Reminders and phone notifications come from Todoist. One Todoist project per case.
+- **The built-in Task List** — no new account: a private claude.ai page, made now, whose database holds the tasks. People check tasks off on the page. It sends no reminders; the daily brief surfaces tasks that are due.
+- **None** — no task app. Commands that would add tasks list them in chat and in their reports instead.
+
+Write `tasks.app` (`todoist`, `tasklist`, or `none`) in `_system/firm-settings.md`, then:
+
+- **Todoist:** confirm the Todoist connector is connected. Ask for the firm-level project for tasks that belong to no case (`tasks.firm_project`, `tasks.firm_project_id`; find its ID with `find-projects`, or create the project after the user confirms). Case projects are created by `/bartlebot:open-case` and recorded in the protocols §12 table.
+- **Task List:** create the page per the task-list skill's "Create the Page", and record its URL in `tasks.page_url` and in protocols §12 (`{task-list-page-url}`). Leave the `firm_project` keys as they are; they are Todoist-only. In team mode (Step 9), remind the owner to share the page with each team member as Contributor (or Can edit) so they can check tasks off.
+- **None:** nothing to create.
+
+Changing the app later (Edit mode) does not move tasks; follow the task-list skill's "Moving Between Todoist and the Task List".
+
 ### Step 6: Write Intake Checklists
 
 Copy all intake checklists into `_system/intake-checklists/`:
-- `Class Action Complaint Intake.md`
+- `Complaint Intake.md`
+- `Class Action Complaint Intake.md` (add-on to Complaint Intake for class, collective, and representative actions)
 - `Discovery Responses Intake.md`
 - `Filed Pleading Intake.md`
 
@@ -201,9 +219,10 @@ After creating the folder structure, tell the user:
 1. **Setup is complete.** The BartleBot folder structure is ready.
 2. **Word templates.** Report the result of Step 5A: templates written, existing files kept, placeholders still open.
 3. **Next step: customize your protocols.** Open `_system/protocols.md` and fill in:
-   - Section 11 (Calendaring Protocol): Your Google Calendar IDs and color preferences
-   - Section 12 (Todoist Task Protocol): Your Todoist project IDs
+   - Section 11 (Calendaring Protocol): your calendar names and IDs (Outlook: both), and color preferences (Google) or the importance convention (Outlook)
+   - Section 12 (Task Protocol): Todoist firms add each case's Todoist project ID as cases are created (open-case does this); Task List firms check that the page URL from Step 5C is recorded; firms with no task app have nothing to fill
    - The case nickname table (Section 11): Add nicknames as you create cases
+   - Section 22 (Forum Rules): the rules of the courts where the firm litigates, if not already recorded in Step 5A
 4. **To create your first case**, provide a complaint or case documents and use the case-analysis skill, or run `/summarize-authorities` to process authorities.
 
 ### Step 9: Solo or Team
@@ -216,16 +235,22 @@ Ask: **solo** (one lawyer; today's behavior, no roles or queues) or **team** (se
 
 ### Step 9B: Switch a Solo Firm to Team Mode
 
-Run by the firm's current user. Confirm, then: set `team.mode: team`; make the user firm-wide manager and manager of every active case (add each to their profile's case table, letting them mark any as backup or subscriber instead); create the folders in 9A; set up the user's private inbox (Step 13); append §21 (Team Mode) of `references/protocols-template.md` to `_system/protocols.md` if it is missing; rebuild the roster; and run `team.py problems`. Then tell the user what each colleague does: install BartleBot, connect the BartleBot folder, and run `/setup` (join).
+Run by the firm's current user. Confirm, then: set `team.mode: team`; make the user firm-wide manager and manager of every active case (add each to their profile's case table, letting them mark any as backup or subscriber instead); create the folders in 9A; set up the user's private inbox (Step 13); on a Task List firm, share the Task List page with each colleague as Contributor (or Can edit); append §21 (Team Mode) of `references/protocols-template.md` to `_system/protocols.md` if it is missing; rebuild the roster; and run `team.py problems`. Then tell the user what each colleague does: install BartleBot, connect the BartleBot folder, and run `/setup` (join).
 
 ### Step 10: Optional Scheduled Tasks
 
-Offer these; the user picks which, the time, and the frequency. Write each prompt so it calls only tools that exist in a scheduled cloud run (connectors and the computer link), test-fire each once, and tell the user which approval setting it received and how to change it. Any task that needs the computer and starts without the BartleBot folder writes nothing and reports the failure (a manager run writes its `_FAILED.md` file, `/manage-cases` Step 0).
+Offer these; the user picks which, the time, and the frequency. **Claude does not create these tasks itself.** A task created from chat can show the folder as attached and still run without it. For each task the user picks:
+
+1. Write the prompt. Use only tools that exist in a scheduled cloud run (connectors and the computer link). Task reads and writes follow `tasks.app`: the Todoist connector for `todoist`; `ArtifactData` on `tasks.page_url` for `tasklist` (if the run lacks the tool, the report says tasks could not be read or lists the tasks to add, per the task-list skill); nothing for `none`. Start with a folder check: if the BartleBot folder is not mounted, write nothing, report the failure, and stop (a manager run writes its `_FAILED.md` file, `/manage-cases` Step 0). Save the prompt to `_system/scheduled-task-prompts/<task-name>.md`.
+2. Give the user these steps, with the prompt file's full path in a code block: in the Claude desktop app on the computer that holds the BartleBot folder, open Scheduled tasks and create a new task; enter the name and schedule; attach the BartleBot folder; turn on "Require this computer"; paste the prompt; then click run now and approve any folder or computer prompt that appears.
+3. After the test run, check for its output (a manager run's `_system/manager-runs/YYYY-MM-DD_<Initials>.md`, a time write-up's workbook). If a `_FAILED.md` appears instead, say so. The usual cause is a folder approval that wasn't given on the first run: delete the task and create it again in the desktop app.
+4. Tell the user which approval setting the task shows and how to change it.
 
 | Task | What it does | Needs the computer |
 |---|---|---|
 | Daily brief | The daily-brief skill, delivered as a chat message. Writes nothing. | Only to read case files; it falls back to a connector for reading |
 | Time write-up | The timesheets skill for the day; saves the draft workbook for review; never posts it. | Yes |
+| Email scan | The email-scan skill: reads the profile's email folders (`email_scan_folders`, or `email_folders`) and writes suggestions to case queues, citing each email. Never calendars, never edits case files. | Yes |
 | Manager run | `/manage-cases` (team mode, managers only) on the profile's `run_cadence`. | Yes |
 | Dashboard refresh | Solo mode only: `/case-dashboard` refresh. | Yes |
 
@@ -235,7 +260,7 @@ Record the cadence in the profile (`run_cadence`).
 
 1. Create the user's profile (Step 9's profile fields; `firm_role: none`, or `firm-backup` if the firm-wide manager named this user).
 2. Show the roster (`team.py roster`). For each case, offer manager (unmanaged cases only), backup (where none is named), subscriber, or not followed (the default).
-3. Confirm the user's connectors (calendar, Todoist, email) and the firm deadlines calendar's sharing; ask the dashboard owner to grant access if a dashboard is in use.
+3. Confirm the user's connectors (calendar, email, and Todoist if `tasks.app` is `todoist`) and the firm deadlines calendar's sharing. On a Task List firm (`tasklist`), ask the page's owner to share the Task List page (`tasks.page_url`) with this user as Contributor (or Can edit). If a dashboard is in use, ask its owner to share it with this user (Can edit for a case manager, Contributor otherwise). The user's followed cases reach the dashboard on the firm-wide manager's next `/manage-cases` run.
 4. If the user manages any case, ask the run cadence.
 5. Set up the user's private inbox (Step 13).
 6. Rebuild the roster and run `team.py problems`; report a double claim at once. Nothing else is created: the firm's `CLAUDE.md`, protocols, templates, and firm settings are shared and stay as they are.
@@ -261,5 +286,5 @@ Tell the user: drop documents in the BartleBot Inbox (or attach them in chat), t
 
 ### Important Notes
 
-- Check for existing files before writing. If `_system/protocols.md` already exists, it likely has been customized — do NOT overwrite it, `CLAUDE.md`, or `firm-settings.md` without explicit confirmation. Join and edit modes never write them.
-- The protocols template uses `{your-calendar-id}` and `{your-todoist-project-id}` placeholders. These must be filled in by the user.
+- Check for existing files before writing. If `_system/protocols.md` already exists, it likely has been customized — do NOT overwrite it, `CLAUDE.md`, or `firm-settings.md` without explicit confirmation. Join mode never writes them; edit mode changes `firm-settings.md` only for Steps 5A, 5C, and 9B, after confirmation.
+- The protocols template uses `{your-deadlines-calendar-id}`-style calendar placeholders, which the user must fill in; Todoist project-ID rows (Todoist firms, added as cases open); and `{task-list-page-url}` (written by Step 5C for Task List firms).

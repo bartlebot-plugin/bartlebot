@@ -25,7 +25,7 @@ $ARGUMENTS
 Analyze the user's background and instructions to determine which type of brief to draft:
 
 - **Motion Brief**: The user describes an affirmative motion (motion to dismiss, motion for summary judgment, motion for leave to amend, motion to compel, etc.). Keywords: "motion," "moving," "seek," "request relief," "affirmative."
-- **Response Brief**: The user describes opposing or responding to the other side's motion (opposition, response, demurrer response). Keywords: "oppose," "respond," "opposition," "defense," "counter," "demurrer."
+- **Response Brief**: The user describes opposing or responding to the other side's motion (opposition, response, response to a motion to dismiss or demurrer). Keywords: "oppose," "respond," "opposition," "defense," "counter," "demurrer."
 - **Reply Brief**: The user describes a reply in support of a previously filed motion, addressing the opposition's arguments. Keywords: "reply," "final word," "address opposition," "reply in support."
 
 If the brief type is ambiguous, ask the user to clarify before proceeding.
@@ -34,19 +34,19 @@ If the brief type is ambiguous, ask the user to clarify before proceeding.
 
 Before loading documents or drafting, identify and confirm the applicable filing constraints:
 
-1. **Identify the court and department** from the case's `00-master-summary.md`.
+1. **Identify the court and judge (courtroom or department)** from the case's `00-master-summary.md`.
 2. **Check the case's `court-procedures/` subfolder** for any local rules, standing orders, or judge's procedures on file.
 3. **Determine the page or word limit** for this type of brief. Check, in this order:
    - Any case-specific scheduling order or briefing order that sets page limits
    - The assigned judge's individual rules or procedures (if on file)
    - The court's local rules for the relevant motion type
-   - The default rules of procedure (e.g., Fed. R. Civ. P., Cal. Rules of Court)
+   - The forum's rules of procedure and court rules (e.g., Fed. R. Civ. P.; in California state court, the Cal. Rules of Court; in Texas, the Tex. R. Civ. P. and the county's local rules)
 4. **Identify any formatting requirements** imposed by local rules or judge's procedures:
    - Font and font size requirements
    - Line spacing requirements
    - Margin requirements
    - Table of contents or table of authorities requirements
-   - Requirements for separate statement of facts (e.g., California summary judgment motions)
+   - Requirements for a separate statement of facts (e.g., California state-court summary judgment motions; some federal judges' procedures)
    - Any required components specific to this motion type (e.g., meet-and-confer declaration, proposed order)
 
 **PAUSE.** Present the identified page/word limit and any special formatting or filing requirements to the user. Confirm before proceeding. If no local rules or judge's procedures are on file, ask the user to provide them or confirm the applicable limits.
@@ -68,7 +68,7 @@ Load and review the shared brief-writing references at the plugin root, `referen
 - **`brief-writing-conventions.md`** — firm conventions; controlling for voice and citation form
 - **`gold-standard-exemplars.md`** — counsel-edited paragraphs the drafts must read like
 - **`brief-review-checklist.md`** — the review questions the critics apply to every section
-- **`basic_citation_formats.pdf`** — Bluebook / California Style Manual comparison
+- **`basic_citation_formats.pdf`** — Bluebook / California Style Manual comparison (for California state-court filings)
 
 Then the **model brief** in the applicable skill's own `references/` directory (`motion_example.pdf`, `response_example.pdf`, or `reply_example.pdf`) — for structure, tone, and technique reference.
 
@@ -128,7 +128,7 @@ This framing supplies the theme for the Introduction and the Statement of Facts.
 5. **For each argument section**: one or two sentences on the approach, naming only the lead authority.
 6. **For response/reply briefs**: Confirmation that every opponent argument from the pre-draft inventory is addressed, showing which section addresses each
 7. **Conclusion form**: one sentence (default) or a wrap-up (conventions, "Conclusion") — counsel's call
-8. **Citation format** to be used (California Style Manual or Bluebook)
+8. **Citation format** to be used — the manual the court requires (Bluebook by default; California Style Manual in California state courts; another state's manual where its courts require one; see `practice.citation_manual` in `_system/firm-settings.md`)
 9. **Any gaps**: Note {cite} or {find authority} placeholders that will be needed
 
 Keep the outline to the headings and the approach; its length varies with the brief. Do not link a longer outline file unless counsel asks for one.

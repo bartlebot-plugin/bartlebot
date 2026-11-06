@@ -1,6 +1,6 @@
 ---
 name: close-case
-description: Close a case that is over. Confirms the dismissal or judgment is final, handles protective-order document returns, drafts the termination-of-engagement letter, deletes future calendar events and Todoist tasks after approval, turns off monitoring, updates the case index and dashboard, writes the closing entries, and moves the folder to zz_closed/. Use when a case has ended and needs to be closed out.
+description: Close a case that is over. Confirms the dismissal or judgment is final, handles protective-order document returns, drafts the termination-of-engagement letter, deletes future calendar events and open tasks (Todoist or the task list) after approval, turns off monitoring, updates the case index and dashboard, writes the closing entries, and moves the folder to zz_closed/. Use when a case has ended and needs to be closed out.
 argument-hint: '<case short name and any special instructions>'
 ---
 
@@ -16,11 +16,11 @@ When `_system/firm-settings.md` sets `team.mode: team`, run the team-mode skill'
 
 ## Steps
 
-1. Load the case: `00-master-summary.md`, `06-deadlines-and-tasks.md`, `07-procedural-history.md`, `05-discovery-status.md`, `08-contacts.md`, `docket/`, `settlement/`, `_control/`. If a "Closing" entry already exists in `06-deadlines-and-tasks.md`, resume from the last completed step and say so.
+1. Load the case: `00-master-summary.md`, `06-deadlines-and-tasks.md`, `07-procedural-history.md`, `05-discovery-status.md`, `08-contacts.md`, `docket/`, `settlement/`, `engagement/`. If a "Closing" entry already exists in `06-deadlines-and-tasks.md`, resume from the last completed step and say so.
 2. Step 1 — confirm the case is over. Show the table. If anything is open, stop and report; continue only on the attorney's instruction.
 3. Step 2 — protective orders and produced documents. Record the requirements in `05-discovery-status.md`; draft the certification and the return-or-destroy request letter where the orders call for them. Pause before anything is destroyed or sent.
 4. Step 3 — draft the termination-of-engagement letter from `Termination of Engagement Letter.dotx` into `correspondence/`. Pause; the attorney sends it.
-5. Step 4 — list future calendar events, open Todoist tasks, and monitors; pause for approval before each deletion; then delete, archive the project, strike the file entries.
+5. Step 4 — list future calendar events, the case's open tasks (per `tasks.app`), and monitors; pause for approval before each deletion; then delete, archive the Todoist project (Todoist only), strike the file entries.
 6. Step 5 — case index to Closed; rebuild the dashboard.
 7. Step 6 — flag the website question; draft nothing.
 8. Step 7 — final entries and the closing log; pause before the folder moves to `zz_closed/`; then move it and record the new path.

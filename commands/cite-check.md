@@ -17,9 +17,10 @@ $ARGUMENTS
 1. Locate the target brief. If the user specified a path, use that. If the user said "inbox" or did not specify, look for the most recent brief in `_inbox/`.
 2. Read the full brief into memory.
 3. Read the citation format reference at the plugin root, `references/brief-writing/basic_citation_formats.pdf`, and the Citation Form and Citation Conventions sections of `references/brief-writing/brief-writing-conventions.md`, to refresh citation form rules.
-4. Determine the citation format in use:
-   - **California Style Manual** — if the brief is filed in California Superior Court or California Court of Appeal
-   - **Bluebook** — for all other courts (federal courts, other state courts, appellate courts outside California)
+4. Determine the citation format in use — the manual the court requires (check the court's rules, the case's `court-procedures/` folder, and `practice.citation_manual` in `_system/firm-settings.md`; a court's own rule governs):
+   - **Bluebook** — the default: federal courts and state courts that do not require their own manual
+   - **California Style Manual** — if the brief is filed in a California state court (Superior Court, Court of Appeal, Supreme Court)
+   - **Another state's manual** — where that state's courts require one (e.g., the Texas Rules of Form for Texas state courts, where the court follows it). Apply that manual's rules; the house rules and examples below are written for Bluebook and California Style Manual form, so check each against the governing manual and flag differences.
 5. Read the case's `00-master-summary.md` to understand the procedural posture and claims at issue.
 
 ---
@@ -51,7 +52,7 @@ Initialize the change log with a header and empty body:
 
 ## House Citation Rules
 
-These rules supplement the Bluebook and California Style Manual and take precedence where they differ:
+These rules supplement the governing citation manual (examples below are in Bluebook and California Style Manual form) and take precedence where they differ:
 
 ### 1. Page Numbers
 Page numbers are preceded by "at" — never by "p." in Bluebook format.
@@ -187,7 +188,7 @@ After all sources are available, launch four sub-agents in parallel using the Ag
 >
 > You are a legal citation checking agent. Review the brief below and verify that every citation conforms to the applicable citation format rules.
 >
-> **Citation format:** [Bluebook / California Style Manual]
+> **Citation format:** [Bluebook / California Style Manual / other governing manual]
 >
 > **House rules (these override the style manual where they conflict):**
 >
@@ -309,7 +310,7 @@ After all sources are available, launch four sub-agents in parallel using the Ag
 >
 > You are a legal citation checking agent with a single, focused mission: verify that every case cited in the brief uses correct **full citation form** on first reference and correct **short form** on all subsequent references. This is the only thing you check — do it exhaustively.
 >
-> **Citation format:** [Bluebook / California Style Manual]
+> **Citation format:** [Bluebook / California Style Manual / other governing manual]
 >
 > **Step 1 — Build a case-by-case index.**
 > Read the entire brief from beginning to end. For every case citation you encounter, record:
@@ -429,7 +430,7 @@ Launch a **fresh** cite-check agent that reads the updated Markdown working copy
 >
 > You are a meticulous legal citation checker reading this brief for the first time. Review the entire brief and identify every citation error in the following categories:
 >
-> **Citation format:** [Bluebook / California Style Manual]
+> **Citation format:** [Bluebook / California Style Manual / other governing manual]
 >
 > 1. **Citation form**: Correct reporter abbreviation and spacing; correct court and year parenthetical; correct pinpoint format ("at [page]" for Bluebook, "at p. [page]" for California); en dashes for page ranges; proper use of *Id.*, *supra*, short forms; italicization of case names and signals.
 > 2. **Quotation accuracy**: Every quoted passage must be verbatim from the cited source. Compare against the source files provided. Flag any discrepancy, however minor.
@@ -477,7 +478,7 @@ The cumulative change log is the final deliverable. After the iteration loop is 
 # Cite Check Report: [Brief Title]
 
 **Date:** [date]
-**Citation format:** [Bluebook / California Style Manual]
+**Citation format:** [Bluebook / California Style Manual / other governing manual]
 **Total citations checked:** [count]
 **Errors found:** [count critical], [count significant], [count minor], [count advisory]
 **Iterations required:** [number]

@@ -1,6 +1,6 @@
 # Client Email — Complaint Filed (Template)
 
-**Use:** Send to each named plaintiff when a class action complaint is filed (protocols § 5.1). Attach the file-stamped complaint. Fill every `{placeholder}`. Keep or delete each `[OPTIONAL]` block based on the case, tailor it to the facts, then remove the bracket labels.
+**Use:** Send to each named plaintiff when a class action complaint is filed (protocols § 5.1A). Attach the file-stamped complaint. Fill every `{placeholder}`. Keep or delete each `[OPTIONAL]` block based on the case, tailor it to the facts, then remove the bracket labels.
 
 **Source:** the firm's standard new-client advice (plugin default, 10/5/2026). A firm's own copy in `_system/templates/` takes precedence.
 
@@ -47,11 +47,11 @@ Thanks, and I look forward to working with you on this matter.
 
 ## Drafting Notes — not part of the email
 
-- **Response periods for "What happens next":**
-  - Federal: 21 days after service, or 60 days after a waiver request is sent if the defendant waives service (Fed. R. Civ. P. 12(a)(1)).
-  - California state court: 30 days after service (Code Civ. Proc. § 412.20(a)(3)).
-  - Texas district or county court: 10:00 a.m. on the Monday after 20 days from service (Tex. R. Civ. P. 99(b)).
-  - Other forums: {verify}. Add the service deadline (e.g., "We have until {date} to complete service") only after it is calendared.
-- **Fee agreement section:** confirm the section number and title against the executed agreement in `_control/`. The current firm template uses § 3.1, "Your Duties as Class Representative."
+- **Response periods for "What happens next":** use the forum's answer deadline, from the case's `court-procedures/` folder, `_system/protocols.md`, or research ({verify} if not confirmed). Examples:
+  - E.g., federal court: 21 days after service, or 60 days after a waiver request is sent if the defendant waives service (Fed. R. Civ. P. 12(a)(1)).
+  - E.g., California state court: 30 days after service (Code Civ. Proc. § 412.20(a)(3)).
+  - E.g., Texas district or county court: 10:00 a.m. on the Monday after 20 days from service (Tex. R. Civ. P. 99(b)).
+  - Other forums: find the rule; until confirmed, {verify}. Add the service deadline (e.g., "We have until {date} to complete service") only after it is calendared.
+- **Fee agreement section:** confirm the section number and title against the executed agreement in `engagement/`. The current firm template uses § 3.1, "Your Duties as Class Representative."
 - **Optional blocks:** each is a general statement to adapt to the facts. Use the class-membership block whenever the class definition turns on a status the client could lose, and name the specific step that would end it. Use the continuing-obligations block when the client must keep performing under an ongoing relationship with the defendant. Use the other-remedies block when the client has filed, or might file, complaints or claims elsewhere about the same dispute. Delete any block that does not fit.
 - **Before sending:** run the current-date check (protocols § 15.3), attach the file-stamped complaint, and save a copy to the case's `correspondence/`.

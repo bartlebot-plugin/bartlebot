@@ -23,7 +23,7 @@ When `_system/firm-settings.md` sets `team.mode: team` and no argument is given,
 
 ## Step 2: Check the Calendar First
 
-Before reading any case file, pull all events from the Deadlines and personal calendars for the next 120 days (`list_events`, `orderBy: startTime`). The calendar is the system of record for dates and is routinely ahead of the case-analysis files — a briefing built from files alone will report hearings that moved weeks ago.
+Before reading any case file, pull all events from the Deadlines and personal calendars for the next 120 days (protocols §11, "Calendar Tools by Provider": Search; Outlook pages 25 events at a time). The calendar is the system of record for dates and is routinely ahead of the case-analysis files — a briefing built from files alone will report hearings that moved weeks ago.
 
 For every case in scope, compare the calendar's hearings and deadlines against `06-deadlines-and-tasks.md`. Where they disagree on a date, time, or setting, **the calendar controls**: use the calendar's date in the briefing, correct the case file, and note the correction in the briefing. Where an order in `docket/` contradicts the calendar, report both and flag it rather than choosing. See `_system/protocols.md` Section 11, "The Calendar Is the System of Record for Dates."
 
@@ -35,7 +35,7 @@ For each case in scope, review the case analysis files and gather:
 2. **Current procedural posture** (e.g., "pending motion to dismiss," "discovery phase," "awaiting ruling")
 3. **Recent developments** — What has happened since the last update? Check chronology, recent filings, and orders.
 4. **Pending deadlines** — List upcoming deadlines with dates, sorted by urgency.
-5. **Open action items** — What tasks are outstanding? Read the case's Todoist project (project ID in `_system/protocols.md` Section 12; `find-tasks` by project) and the discovery status file. Do not source tasks from `06-deadlines-and-tasks.md`; it carries deadlines and open questions, not tasks.
+5. **Open action items** — What tasks are outstanding? Read the case's open tasks per `tasks.app`: Todoist, the case's project (project ID in `_system/protocols.md` Section 12; `find-tasks` by project); Task List, the task-list skill's Find (`case` = the case folder, `status` open); `none`, skip. Also read the discovery status file. Do not source tasks from `06-deadlines-and-tasks.md`; it carries deadlines and open questions, not tasks.
 6. **Upcoming hearings** — Any scheduled hearing dates.
 7. **Key issues or risks** — Flag anything requiring immediate attention or strategic decisions.
 

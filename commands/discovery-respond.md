@@ -30,9 +30,9 @@ For each discovery set, extract:
 3. **Court and jurisdiction** — Determine whether this is federal or state court. This affects objection standards, verification requirements, and response format.
 4. **Type of discovery** (RFPs, interrogatories, RFAs, or combination)
 5. **Date served** and **method of service**
-6. **Response deadline** — Calculate based on applicable rules:
-   - California state: 30 days from service, extended 5 calendar days for service by mail within California (CCP § 1013) and 2 court days for electronic service (CCP § 1010.6 — {verify current subdivision; the electronic-service extension was renumbered in the 2023 amendments})
-   - Federal: 30 days from service (Fed. R. Civ. P. 33(b)(2), 34(b)(2)(A), 36(a)(3)). **No extra days for electronic service** — the 2016 amendment removed electronic service from Rule 6(d); the 3-day addition applies only to service by mail, by leaving with the clerk, or by other consented means under Rule 5(b)(2)(C), (D), or (F). Flag for attorney review any local rule or stipulation that alters this.
+6. **Response deadline** — Calculate under the forum's rules. Find them in the case's `court-procedures/` folder, `_system/protocols.md`, or `_references/`; if they are not there, research them or ask the user. Add any extension for the method of service the forum allows, apply any local rule, scheduling order, or stipulation, and flag the computation for attorney review. Examples:
+   - E.g., in California state court: 30 days from service, extended 5 calendar days for service by mail within California (CCP § 1013) and 2 court days for electronic service (CCP § 1010.6 — {verify current subdivision; the electronic-service extension was renumbered in the 2023 amendments})
+   - E.g., in federal court: 30 days from service (Fed. R. Civ. P. 33(b)(2), 34(b)(2)(A), 36(a)(3)). **No extra days for electronic service** — the 2016 amendment removed electronic service from Rule 6(d); the 3-day addition applies only to service by mail, by leaving with the clerk, or by other consented means under Rule 5(b)(2)(C), (D), or (F). Flag for attorney review any local rule or stipulation that alters this.
    - Note any agreements to extend
 7. **Number of requests** and whether they exceed limits requiring a declaration
 8. **Review all definitions and instructions** in the discovery requests — identify any that are inconsistent with ordinary meaning, the Complaint's definitions, or the applicable rules of procedure
@@ -42,7 +42,7 @@ For each discovery set, extract:
 Follow the **Calendaring Protocol** in `_system/protocols.md` Section 11.
 
 1. **Propose calendar entries** for the response deadline (our deadline on the Deadlines calendar, titled `[Nickname] - [Discovery Type] Responses Due`). Present the Section 11 confirmation table and wait.
-2. **Create todo items** per the **Todoist Task Protocol** in `_system/protocols.md` Section 12. Present the Section 12 confirmation table and wait:
+2. **Create todo items** per the **Task Protocol** in `_system/protocols.md` Section 12. Present the Section 12 confirmation table and wait:
    - "Review [discovery type] from [party] in [case name]" — due 7 days before deadline
    - "Draft responses to [discovery type] in [case name]" — due 5 days before deadline
    - "Contact client to collect information and documents for [discovery type] responses" — due at least **14 days** before deadline (see Step 5.5 for client input details)
@@ -72,7 +72,7 @@ Create a Markdown table analyzing each request. The chart should include:
 - Assumes facts not in evidence (for RFAs)
 - Information in propounding party's own possession
 - Invasion of privacy (state constitutional, HIPAA considerations)
-- Inconsistent definitions/instructions (flag specific terms that exceed FRCP or CCP obligations)
+- Inconsistent definitions/instructions (flag specific terms that exceed the obligations imposed by the forum's rules — e.g., the Federal Rules or the California Code of Civil Procedure)
 
 **Document Categories to Collect** — For each request that is at least partially responsive, suggest:
 - Types of documents likely to exist

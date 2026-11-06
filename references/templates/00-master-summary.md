@@ -1,14 +1,18 @@
 # [CASE CAPTION]
 
+**Docket and chronology view:** [_Docket and Chronology.html](_Docket%20and%20Chronology.html)
+
 **Billing Reference**: [Firm billing/matter number]
 **Court**: [Court name]
 **Case No.**: [Number]
 **Judge**: [Name]
 **Posture**: Plaintiff / Defendant
-**Phase**: [Pleading / Discovery / Class Certification / Dispositive Motions / Trial Prep / Appeal]
+**Phase**: [Pleading / Discovery / Class Certification (class actions) / Dispositive Motions / Trial Prep / Appeal]
 **Date Filed**: [Date]
 
 ## Class Action Status
+
+*(Class actions only; delete this section otherwise.)*
 
 - **Class Definition**: [Proposed class definition, or "N/A" if not a class action]
 - **Certification Status**: [Pre-certification / Motion Pending / Certified / Denied]
@@ -36,7 +40,7 @@
 
 | Name | Role | Significance |
 |------|------|--------------|
-| [Name] | Named Plaintiff / Class Representative | [One line] |
+| [Name] | Client (Named Plaintiff / Class Representative in a class action) | [One line] |
 | [Name] | Defendant | [One line] |
 | [Name] | Key Witness | [One line] |
 

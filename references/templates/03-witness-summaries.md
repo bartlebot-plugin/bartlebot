@@ -1,13 +1,13 @@
 # Witness Summaries — [Case Short Name]
 
-## Named Plaintiffs / Class Representatives
+## Clients / Named Parties (Class Representatives in a Class Action)
 
 ### [Name]
 - **Role**: [Relationship to claims]
 - **Key Knowledge**: [What they know that matters]
 - **Deposition Status**: [Not yet deposed / Deposed on DATE / Upcoming DATE]
 - **Credibility Notes**: [Strengths and concerns]
-- **Class Adequacy**: [Any adequacy concerns]
+- **Class Adequacy** (class actions only): [Any adequacy concerns]
 
 ## Defendants / Corporate Representatives
 

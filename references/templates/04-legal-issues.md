@@ -1,6 +1,6 @@
 # Legal Issues — [Case Short Name]
 
-## Issue 1: [e.g., Class Certification Standard]
+## Issue 1: [e.g., Preemption; Class Certification Standard]
 
 **Question Presented**: [Framed as a question]
 

@@ -24,14 +24,23 @@ team:
   storage: dropbox                      # dropbox | sharepoint (library synced to each computer)
 vault:
   name: BartleBot                       # the BartleBot folder's name (and Obsidian vault name); setup asks, default BartleBot
+practice:
+  areas: "{verify}"                     # e.g. consumer class actions; employment; commercial litigation
+  posture: "{verify}"                   # plaintiff | defense | both
+  class_actions: false                  # true if the firm handles class, collective, or representative actions
+  jurisdictions: "{verify}"             # states and federal districts where the firm usually litigates, e.g. Texas; S.D. Tex.; N.D. Cal.
+  citation_manual: bluebook             # bluebook | california-style-manual | another state's manual; a court's own rule governs
 calendars:
-  provider: google                      # google | outlook
-  deadlines_calendar: "{verify}"        # calendar ID for court deadlines
+  provider: google                      # google | outlook (setup asks; protocols §11 "Calendar Tools by Provider")
+  time_zone: "{verify}"                 # IANA name, e.g. America/Chicago; Outlook event times use it
+  deadlines_calendar: "{verify}"        # calendar ID for court deadlines (Google calendar ID, or the Outlook calendar's id)
+  deadlines_calendar_name: "{verify}"   # its display name (Outlook searches calendars by name)
   firm_calendar: "{verify}"             # calendar ID for firm events (optional)
 tasks:
-  app: todoist                          # todoist | none
-  firm_project: "{verify}"              # project for firm-level tasks that belong to no case
-  firm_project_id: "{verify}"
+  app: todoist                          # todoist | tasklist | none (setup asks)
+  page_url: ""                          # tasklist: the Task List page URL (setup writes it)
+  firm_project: "{verify}"              # todoist only: project for firm-level tasks that belong to no case
+  firm_project_id: "{verify}"           # todoist only
 billing:
   system: none                          # freshbooks | none (none: timesheets drafts entries only)
   lookup_file: _system/cm-lookup-data.json   # projects, services, people (FreshBooks firms)
@@ -66,4 +75,5 @@ One row per person. `role`: attorney | paralegal | staff. `letterhead` names the
 # Notes
 
 - Who drafts time for whom: `_system/timesheet-assistants.md`.
+- `practice` tells skills which forums and citation manual to expect; it never overrides a case's court. The firm's forum-specific rules (deadlines, conferral requirements, filing formats) go in `_system/protocols.md`.
 - Co-counsel and opposing counsel are case facts: they belong in each case's `08-contacts.md` and `00-master-summary.md`, not here.

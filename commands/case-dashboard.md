@@ -1,12 +1,12 @@
 ---
 name: case-dashboard
-description: Build (or refresh) the live Case Dashboard claude.ai artifact for the user. Discovers the user's calendars and Todoist projects, inventories every active case in the BartleBot folder, extracts per-case metadata from the case analysis files, and assembles a self-contained HTML dashboard with live calendar + Todoist integration. Run once to create the dashboard; re-run any time to rebuild from current case data.
+description: Build (or refresh) the live Case Dashboard claude.ai artifact for the user. Discovers the user's calendars and, for Todoist firms, Todoist projects, inventories every active case in the BartleBot folder, extracts per-case metadata from the case analysis files, and assembles a self-contained HTML dashboard with live calendar integration and live Todoist tasks (or a link to the task list). Run once to create the dashboard; re-run any time to rebuild from current case data.
 argument-hint: '<optional: leave blank for interactive setup, or pass "refresh" to skip questions and use existing config>'
 ---
 
 # Build Case Dashboard
 
-This command builds a Case Dashboard as a private claude.ai artifact. The page fetches Google Calendar events and Todoist tasks live through its `mcp` capability every time it opens, and displays a card grid of every active case, each with short dated "Next" bullets and drill-down tabs (Overview, Tasks, Events, Judge, Clients, Co-Counsel, Experts, Defense, Procedures).
+This command builds a Case Dashboard as a private claude.ai artifact. The page fetches calendar events (Google Calendar, or Outlook through the Microsoft 365 connector — `calendars.provider`) (and, when `tasks.app` is `todoist`, Todoist tasks) live through its `mcp` capability every time it opens; for a Task List firm its task panels link to the Task List page, and with no task app they say so. It displays a card grid of every active case, each with short dated "Next" bullets and drill-down tabs (Overview, Tasks, Events, Judge, Clients, Co-Counsel, Experts, Defense, Procedures).
 
 Invocation: `/case-dashboard $ARGUMENTS`
 
@@ -16,11 +16,11 @@ Before doing anything, load the `case-dashboard` skill. This command is the entr
 
 ## Team Mode
 
-When `_system/firm-settings.md` sets `team.mode: team`, one person owns the dashboard (the person who first published it); only the owner builds or refreshes it, and shares it with the team (Can edit for managers, Contributor for everyone else). Anyone else who runs this command is told who owns it. Moving case data into the dashboard's database, so each manager updates only their own cases, is planned for a later version.
+When `_system/firm-settings.md` sets `team.mode: team`, one person owns the dashboard page (the person who first published it): only the owner builds it, changes its template, and shares it (Can edit for case managers, Contributor for everyone else). Case data lives in the page's database, and each manager's `/manage-cases` run updates the entries for their own cases (case-dashboard skill, "Shared Data"); the firm-wide manager's run keeps everyone's followed-case lists current. A manager who runs this command refreshes only their own cases' entries; anyone else is told who owns the dashboard.
 
 ## Step 1: Prerequisites Check
 
-Confirm that `` exists and has a `_system/` subfolder. If not, tell the user to run `/setup` first and stop.
+Confirm that the BartleBot folder exists and has a `_system/` subfolder. If not, tell the user to run `/setup` first and stop.
 
 Check whether a dashboard already exists:
 
@@ -32,14 +32,14 @@ Check whether a dashboard already exists:
 
 Follow the skill's **Configuration Discovery** section:
 
-1. Calendars — use Section 11 if populated; otherwise call the Google Calendar `list_calendars` tool (resolve its name from the live tool list) and ask which calendar holds firm deadlines and which holds the user's hearings and meetings.
-2. Todoist — use Section 12 if populated; otherwise call `find-projects` and confirm the case-to-project mapping with the user.
-3. Connectors — load the `artifact-capabilities` skill and confirm the display names of the Google Calendar and Todoist connectors. If either is missing, stop and tell the user which to connect.
+1. Calendars — use Section 11 if populated; otherwise, for Google, call the Google Calendar `list_calendars` tool (resolve its name from the live tool list), or for Outlook ask for the calendar names, and ask which calendar holds firm deadlines and which holds the user's hearings and meetings.
+2. Task app — read `tasks.app` (and `tasks.page_url` for `tasklist`) from `_system/firm-settings.md`. Todoist firms only: use Section 12 if populated; otherwise call `find-projects` and confirm the case-to-project mapping with the user.
+3. Connectors — load the `artifact-capabilities` skill and confirm the display name of the calendar connector (Google Calendar or Microsoft 365), and of the Todoist connector for Todoist firms. If a needed connector is missing, stop and tell the user which to connect.
 4. Record any newly discovered values in `_system/protocols.md`.
 
 ## Step 3: Inventory Active Cases
 
-List every direct subfolder of `` that does NOT start with `_`. For each case, read:
+List every direct subfolder of the BartleBot folder that does NOT start with `_`. For each case, read:
 
 - `00-master-summary.md` — caption, court, judge, phase, posture, status
 - `06-deadlines-and-tasks.md` — upcoming deadlines, for `next_items` (short bullets) and `next_deadline` (full detail)
@@ -55,15 +55,15 @@ Show a compact table of the cases found, with each case's phase and `next_items`
 
 ## Step 5: Assemble the Page
 
-Load `dashboard-template.html` from the skill's folder and replace all nine tokens per the skill: `{{DASHBOARD_TITLE}}`, `{{FIRM_NAME}}`, `{{USER_CAL_LABEL}}`, `{{GCAL_SERVER}}`, `{{TODOIST_SERVER}}`, `{{CALENDARS_CONFIG}}`, `{{CASES_ARRAY}}`, `{{CASE_TAGS}}`, `{{CASE_TODOIST_MAP}}`. Save the result in the outputs directory as `case-dashboard.html` and run the skill's Validation checks.
+Load `dashboard-template.html` from the skill's folder and replace all thirteen tokens per the skill: `{{DASHBOARD_TITLE}}`, `{{FIRM_NAME}}`, `{{VAULT_NAME}}`, `{{USER_CAL_LABEL}}`, `{{CAL_PROVIDER}}`, `{{GCAL_SERVER}}`, `{{TODOIST_SERVER}}`, `{{TASK_APP}}`, `{{TASK_LIST_URL}}`, `{{CALENDARS_CONFIG}}`, `{{CASES_ARRAY}}`, `{{CASE_TAGS}}`, `{{CASE_TODOIST_MAP}}`. Save the result in the outputs directory as `case-dashboard.html` and run the skill's Validation checks.
 
 ## Step 6: Publish
 
-Follow the skill's **Publishing** section: first build with `icon` and the `mcp` `capabilities` declaration; rebuilds to the recorded URL with `capabilities` and `icon` omitted. After a successful publish, save the source copy to `_system/dashboard/` and record the URL in protocols.md Section 11.
+Follow the skill's **Publishing** section: first build with `icon` and the `mcp` `capabilities` declaration (the Todoist server only for Todoist firms); rebuilds to the recorded URL with `capabilities` and `icon` omitted, unless the task app changed to or from Todoist, which needs the full declaration again. After a successful publish, save the source copy to `_system/dashboard/` and record the URL in protocols.md Section 11.
 
 ## Step 7: Offer Weekly Refresh (Opt-In)
 
-Ask: *Do you want the dashboard refreshed weekly from your case files and calendar?* Default yes. If yes, create the `refresh-case-dashboard` scheduled task per the skill, with the dashboard URL and calendar IDs filled into the prompt. If no, tell the user they can ask Claude to "refresh the dashboard" at any time.
+Ask: *Do you want the dashboard refreshed weekly from your case files and calendar?* Default yes. If yes, write the `refresh-case-dashboard` prompt per the skill (dashboard URL and calendar IDs filled in), save it to `_system/scheduled-task-prompts/`, and walk the user through creating the task in the desktop app (setup Step 10); Claude does not create it. If no, tell the user they can ask Claude to "refresh the dashboard" at any time.
 
 ## Step 8: Final Summary
 
@@ -71,14 +71,14 @@ Report:
 
 - Whether the dashboard was created or updated (the card in the app links to it; do not paste the URL unless asked)
 - Number of cases on the dashboard
-- Which calendars are wired in (names, not raw IDs)
+- Which calendars are wired in (names, not raw IDs), and how tasks appear (live Todoist, a Task List link, or none)
 - Whether the weekly refresh is enabled and when it next runs
 - Every `{verify}` flag needing attention
 - That the dashboard is private until the user shares it from the page's Share menu
 
 ## Important Notes
 
-- Trust the protocols file. If `_system/protocols.md` has calendar IDs and Todoist project IDs, use them — do not re-ask.
+- Trust the protocols file. If `_system/protocols.md` has calendar IDs and (for Todoist firms) Todoist project IDs, use them — do not re-ask.
 - Never invent metadata. If a field is not in the case files, use `{verify}`.
 - The template is about 1,300 lines. Read and assemble it in chunks, or delegate assembly to a subagent if the context is getting full.
 - The page is Artifact page content, not a full HTML document. Never add `<!doctype>`, `<html>`, `<head>`, or `<body>` tags, never edit the connector bridge, and never reintroduce `window.cowork`.

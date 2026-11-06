@@ -1,7 +1,7 @@
 ---
 name: hearing-notebook
 description: Prepare a Hearing Notebook — a complete, print-ready binder of all documents and authorities the arguing attorney will need at the hearing. Identifies the hearing details and pending motions, assembles document and authorities indexes, compiles PDFs with tabbed slipsheets, and generates cover page and spine inserts. Use when preparing for any court hearing, oral argument, or similar proceeding.
-argument-hint: '<case name, hearing date or motion(s) being heard — e.g. "Doe v. Acme, oral argument on class certification appeal" or "Smith v. Widget, demurrer hearing 4/15/26">'
+argument-hint: '<case name, hearing date or motion(s) being heard — e.g. "Doe v. Acme, oral argument on class certification appeal" or "Smith v. Widget, motion to dismiss hearing 4/15/26">'
 ---
 
 # Hearing Notebook Command
@@ -22,8 +22,13 @@ $ARGUMENTS
 4. Load `04-legal-issues.md`, `06-deadlines-and-tasks.md`, and `07-procedural-history.md` for hearing context.
 5. Read the model documents — the firm's copy in `_system/templates/` when one exists, otherwise the plugin's generic `references/templates/` version (conventions §15, template lookup):
    - `INDEX - Hearing Notebook.docx` — model index format
-   - `COVER - Hearing Notebook.docx` — model cover page format (traditional California two-column pleading caption)
+   - `COVER - Hearing Notebook.docx` — model cover page format (the shipped model uses a California-style two-column pleading caption; conform the caption to the forum's format, e.g., a federal or Texas-style caption, when the case is elsewhere)
    - `SPINE - Hearing Notebook.docx` — model spine format
+6. **Output folder.** Create `[Case]/work-product/hearing-notebooks/YYYY-MM-DD_[Hearing-Slug]/` (the hearing date; e.g. `2026-11-19_PA-Hearing`). Everything this command produces goes there: indexes, assembled volume PDFs, covers, spines, highlighted opinions (in a `highlighted-opinions/` subfolder), and any working files. The only exception is the QC'd case summaries, which go to `legal-research/case-summaries/` (Step 7). Never create a folder at the case folder's top level.
+
+## Team Mode
+
+When `_system/firm-settings.md` sets `team.mode: team`, the notebook, its inserts, and new case summaries are new files and are written as usual by anyone. Any change to the case files (`00`–`08`) or filing of a document goes through the team-mode skill's "Before Any Write" check and is queued if the user is not the acting manager. Solo mode: no change.
 
 ---
 
@@ -79,7 +84,7 @@ Assemble a single print-ready PDF for each volume of the notebook. Follow these 
 3. **Document order:** Follow the approved index exactly.
 4. **Page size:** Letter (8.5 × 11 inches), portrait orientation.
 
-Save each assembled volume PDF in the case working directory with a descriptive filename:
+Save each assembled volume PDF in the output folder (Before You Begin, item 6):
 - `YYYY-MM-DD_Hearing_Notebook_Vol1.pdf`
 - `YYYY-MM-DD_Hearing_Notebook_Vol2.pdf` (if multiple volumes)
 
@@ -95,14 +100,14 @@ Using the model documents (firm copies in `_system/templates/` first) as templat
    - Party names and designations
    - Judge or panel
    - Trial court information (if appellate)
-   - Notebook title (e.g., "DEMURRER HEARING DOCUMENTS" or "ORAL ARGUMENT DOCUMENTS")
+   - Notebook title (e.g., "MOTION TO DISMISS HEARING DOCUMENTS" or "ORAL ARGUMENT DOCUMENTS")
    - Volume number if multiple volumes (e.g., "VOLUME 1 OF 3")
    - Contents summary (what categories of documents are in this volume)
    - Attorney name and contact information (use firm information from the case file or CLAUDE.md)
 
 2. **Spine insert** (`SPINE - [Case Short Name] [Hearing Type].docx`):
    - Short case name (e.g., "DOE V. ACME HEALTH")
-   - Hearing type (e.g., "DEMURRER HEARING" or "ORAL ARGUMENT")
+   - Hearing type (e.g., "MOTION TO DISMISS HEARING" or "ORAL ARGUMENT")
    - Hearing date
    - Volume number (e.g., "VOL. 1 OF 3")
    - The spine text is duplicated on the page so it can be cut and inserted from either direction.
@@ -188,7 +193,7 @@ If any box is unchecked, pause and resolve it first. Assemble in a single pass o
 
 Assemble once, only after the Step 7e readiness gate passes. Assemble a single print-ready PDF for each volume of the authorities notebook. Follow these rules:
 
-**Case-name italics:** When rendering case names on tab slipsheets and at the top of each summary, italicize only the case name (the *party v. party* portion) — not the reporter, court, or year. Follow Bluebook / California Style Manual convention (e.g., *Smith v. Facebook, Inc.* (N.D. Cal. 2017) 262 F.Supp.3d 943).
+**Case-name italics:** When rendering case names on tab slipsheets and at the top of each summary, italicize only the case name (the *party v. party* portion) — not the reporter, court, or year. Follow the governing citation manual's convention (e.g., Bluebook: *Smith v. Facebook, Inc.*, 262 F. Supp. 3d 943 (N.D. Cal. 2017); California Style Manual: *Smith v. Facebook, Inc.* (N.D. Cal. 2017) 262 F.Supp.3d 943).
 
 1. **Tab slipsheets:** Before each authority, insert a slipsheet page displaying the Tab Number centered on the page in large, bold font (minimum 72pt).
 2. **Case authorities — include both:**
@@ -199,7 +204,7 @@ Assemble once, only after the Step 7e readiness gate passes. Assemble a single p
 5. **Authority order:** Follow the approved authorities index exactly.
 6. **Page size:** Letter (8.5 × 11 inches), portrait orientation.
 
-Save each assembled volume PDF:
+Save each assembled volume PDF in the output folder:
 - `YYYY-MM-DD_Authorities_Notebook_Vol1.pdf`
 
 **Present the PDF(s) to the user for download and printing.**

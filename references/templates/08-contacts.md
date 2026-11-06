@@ -9,7 +9,7 @@ Key contacts for the case: client, our team and co-counsel, opposing counsel, re
 
 | Name | Role | Email | Phone | Address | Source |
 |---|---|---|---|---|---|
-| [Name] | [Named plaintiff / class representative] | {email} | {phone} | {address} | [Engagement letter; Compl. ¶ __] |
+| [Name] | [Client / named party / class representative] | {email} | {phone} | {address} | [Engagement letter; Compl. ¶ __] |
 
 ## Our Counsel — {Firm Name}
 

@@ -1,12 +1,12 @@
 ---
 name: open-case
-description: Set up a new case after engagement. Creates the Todoist project, calendars limitations deadlines, drafts the client preservation letter, sets up news monitoring, and ensures all case analysis files are populated. Use when the firm has been retained on a new matter and needs to convert it from evaluation to active case.
+description: Set up a new case after engagement. Creates the case's task list (Todoist project) and initial tasks, calendars limitations deadlines, drafts the client preservation letter, sets up news monitoring, and ensures all case analysis files are populated. Use when the firm has been retained on a new matter and needs to convert it from evaluation to active case.
 argument-hint: '<case short name and any special instructions>'
 ---
 
 # Open Case
 
-You have been asked to set up a new case after the firm has been formally retained. This command walks through every step required to convert a potential matter into an active case file, create external tracking (Todoist, calendar), and send the required client communications.
+You have been asked to set up a new case after the firm has been formally retained. This command walks through every step required to convert a potential matter into an active case file, create external tracking (tasks, calendar), and send the required client communications.
 
 **Case:** $ARGUMENTS
 
@@ -25,7 +25,7 @@ When `_system/firm-settings.md` sets `team.mode: team`, run the team-mode skill'
 
 ## Step 2: Ensure Folder Structure Is Complete
 
-Verify the case folder has the full directory structure per `_system/protocols.md` Section 1, and create any missing folders or files — the standard case tree (00–08 analysis files; `docket/`, `discovery/requests/`, `discovery/responses/`, `depositions/`, `correspondence/`, `key-documents/`, `legal-research/`, `court-procedures/`, `jury-charge/`, `work-product/` (with `work-product/meeting-notes/`), `press/` (created when first needed), `drafts/`, `templates/`, `settlement/`, `_control/`).
+Verify the case folder has the full directory structure per `_system/protocols.md` Section 1, and create any missing folders or files — the standard case tree (00–08 analysis files; `docket/`, `discovery/requests/`, `discovery/responses/`, `depositions/`, `correspondence/`, `key-documents/`, `legal-research/`, `court-procedures/`, `jury-charge/`, `work-product/` (with `work-product/meeting-notes/`), `press/` (created when first needed), `drafts/`, `templates/`, `settlement/`, `engagement/`).
 
 If any template files (00–08) are missing, copy them from `_system/templates/`. Scaffold `08-contacts.md` with the 00–07 files (protocols Section 1; template `08-contacts.md`): Client; Our Counsel (firm address and phone; a table of name, role, email, direct line, source; co-counsel); Opposing Counsel; Defendant Registered Agent; Court; Other (regulators, experts, vendors). Every entry carries a Source column; unknown fields are `{placeholders}`. Fill it from the engagement documents and the complaint as far as they go, and update it whenever new counsel, court staff, or contact details appear.
 
@@ -33,10 +33,10 @@ The `templates/` folder holds the case's Word shell documents (pre-formatted cap
 
 ## Step 3: File the Engagement Documents
 
-0. If `_intake/` holds a folder for the client or any named plaintiff, move it into the case's `_control/` (keep the folder name). The intake record's device list feeds the preservation letter in Step 8.
+0. If `_intake/` holds a folder for the client or any named plaintiff, move it into the case's `engagement/` (keep the folder name). The intake record's device list feeds the preservation letter in Step 8.
 
-1. Move the fee agreement (and any other engagement documents) from `_inbox` to `_control/` with the naming convention `YYYY-MM-DD_description.pdf`.
-   - If no executed fee agreement is in `_inbox` or already in `_control/`, stop here: prepare one with the fee-agreement skill (`skills/fee-agreement/SKILL.md`) and wait for the executed copy before continuing. The rest of this command assumes an executed agreement exists.
+1. Move the fee agreement (and any other engagement documents) from `_inbox` to `engagement/` with the naming convention `YYYY-MM-DD_description.pdf`.
+   - If no executed fee agreement is in `_inbox` or already in `engagement/`, stop here: prepare one with the fee-agreement skill (`skills/fee-agreement/SKILL.md`) and wait for the executed copy before continuing. The rest of this command assumes an executed agreement exists.
 2. Update `00-master-summary.md`:
    - Change **Phase** from "Case Evaluation" to "Pre-Filing — Engaged" (or the appropriate phase).
    - Add the **Engagement Date**.
@@ -76,11 +76,12 @@ Update the case's row in `_system/case-index.md`:
 - Update Next Key Deadline to the most pressing limitations deadline.
 - Update the Last Updated date.
 
-## Step 6: Create Todoist Project
+## Step 6: Set Up the Case's Tasks
 
-1. Create a new Todoist project named after the case short name (e.g., "Smith-v-Acme").
-2. Record the project ID in `_system/protocols.md` Section 12 (Todoist Task Protocol — Project Organization table).
-3. Create initial tasks in the new project:
+Follow `tasks.app` in `_system/firm-settings.md` (protocols Section 12):
+
+1. **The case's list.** Todoist: create a Todoist project named after the case short name (e.g., "Smith-v-Acme") and record its ID in the Section 12 Case Lists table. Task List: nothing to create; the case folder name is the list. `none`: skip this step's writes and list the tasks below in the Step 12 summary.
+2. Create initial tasks (duplicate check first):
 
 | # | Task | Priority | Due |
 |---|------|----------|-----|
@@ -92,12 +93,12 @@ Update the case's row in `_system/case-index.md`:
 
 Priorities follow protocols Section 12: P2 is the default; P1 only where delay causes real prejudice. Adjust tasks based on the case's current posture. If the complaint has already been filed, replace pre-filing tasks with post-filing tasks (e.g., build out court procedures, research judge, calendar responsive deadlines).
 
-**PAUSE.** Present the proposed Todoist project and tasks to the user for confirmation before creating them.
+**PAUSE.** Present the proposed tasks (and, for Todoist, the new project) to the user for confirmation before creating them.
 
 ## Step 7: Calendar Limitations Deadlines
 
 1. Review `06-deadlines-and-tasks.md` for all statute of limitations deadlines applicable to the **retained client** (not potential future plaintiffs who have not yet retained the firm).
-2. Create all-day events on the **Deadlines calendar** as our deadlines, with the statute-of-limitations reminder (30 days), per `_system/protocols.md` Section 11.
+2. Create events on the **Deadlines calendar** as our deadlines, per `_system/protocols.md` Section 11: Google — all-day, with the statute-of-limitations reminder (30 days); Outlook — the deadline event plus the 30-day SOL warning event (§11, "Calendar Tools by Provider").
 3. Only calendar deadlines for the retained client. Other potential plaintiffs' deadlines should be tracked in `06-deadlines-and-tasks.md` but not calendared until they are formally retained.
 
 **PAUSE.** Present the Section 11 confirmation table and wait before creating anything.
@@ -109,7 +110,7 @@ Draft a letter to the client covering these topics:
 1. **Welcome and confirmation of engagement.**
 2. **Document preservation obligations** — Reference the specific section of the fee agreement that addresses client duties (e.g., Section 3.1). Instruct the client to preserve all documents, emails, text messages, photos, screenshots, and other electronic information related to their claims. If in doubt, keep it. Offer to store originals.
 3. **Email preservation** — Instruct the client to keep relevant emails in a separate folder and forward them as attachments (not inline forwards) to preserve metadata.
-4. **Public statements** — Instruct the client not to make any public statements (including social media) about the case and not to contact any Defendants about matters related to their claims. Remind them that even private communications with friends and family could be discoverable. Attorney-client privilege protects only communications with counsel.
+4. **Public statements** — Instruct the client not to make any public statements (including social media) about the case and not to contact any opposing party about matters related to their claims. Remind them that even private communications with friends and family could be discoverable. Attorney-client privilege protects only communications with counsel.
 5. **Next steps** — Brief description of what happens next (venue selection, complaint drafting, etc.).
 
 Use the template in `_system/templates/client-preservation-letter.md` if one exists. Otherwise, use the standard template below as a starting point and customize it for the specific case:
@@ -119,13 +120,13 @@ Dear [Client Name],
 
 Thank you for retaining [Firm Name] to represent you in this matter. We look forward to working with you.
 
-As we prepare to file the Complaint, I want to remind you of a few important obligations under our fee agreement and as a class representative.
+[As we prepare to file the Complaint, / Now that this lawsuit has begun,] I want to remind you of a few important obligations under our fee agreement[ and as a class representative — class matters only].
 
 [Document preservation section — reference specific fee agreement section]
 
 [Email preservation section]
 
-[Public statements and communications section — name specific Defendants]
+[Public statements and communications section — name the specific opposing parties]
 
 [Next steps]
 
@@ -156,7 +157,7 @@ Suggest the following settings:
 
 ## Step 10: Update Deadlines
 
-Update `06-deadlines-and-tasks.md` with any deadlines established in this process (statute of limitations dates for the retained client, engagement-driven dates), each with its source and the calendar event ID from Step 7. Do not copy the Todoist tasks into the file — Todoist is the system of record for tasks (protocols Section 12).
+Update `06-deadlines-and-tasks.md` with any deadlines established in this process (statute of limitations dates for the retained client, engagement-driven dates), each with its source and the calendar event ID from Step 7. Do not copy the tasks into the file — the task app is the system of record for tasks (protocols Section 12).
 
 Add a dated entry to the Update Log.
 
@@ -171,8 +172,8 @@ Present a summary to the user:
 1. **Case status**: Confirmed as active — phase, engagement date, fee structure
 2. **Files created/updated**: List all case files that were modified
 3. **Billing system + lookup sheet** (if the firm uses one): Confirm the project was added to the lookup spreadsheet and is visible to the firm's timesheet users
-4. **Todoist project**: Name and number of tasks created
+4. **Tasks**: Number of tasks created and where (Todoist project name, or the Task List); with no task app, the proposed tasks
 5. **Calendar entries**: List of deadlines calendared
 6. **Client letter**: Filed location and status (draft for review / ready to send)
 7. **News alerts**: Search terms to set up
-8. **Manual follow-ups**: Any items that require manual action (e.g., connecting Todoist, setting calendar reminder preferences, sending the letter)
+8. **Manual follow-ups**: Any items that require manual action (e.g., connecting the Todoist connector, setting calendar reminder preferences, sending the letter)

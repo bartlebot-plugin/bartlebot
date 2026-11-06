@@ -43,7 +43,7 @@ For each identified document:
    - **Docket filings**: `YYYY-MM-DD_[DocumentType]_[Description].[ext]`
    - **Case law (judicial opinions)**: `[Case Name].[ext]` — Use the short case name as it appears on the opinion (e.g., `Smith v Facebook Inc.pdf`). If two opinions share the same case name, add a court parenthetical to distinguish them (e.g., `Smith v Facebook Inc (ND Cal).pdf` and `Smith v Facebook Inc (9th Cir).pdf`). Do not use Westlaw download numbers or other numeric prefixes.
 4. **Meeting notes**, in any format (Markdown or text, Word, scanned or native PDF, email, transcript, or a photo of handwritten notes): file the original unchanged in `work-product/meeting-notes/` as `YYYY-MM-DD_[Topic]_Meeting-Notes.<ext>` (meeting date) and write `YYYY-MM-DD_[Topic]_Meeting-Notes-Summary.md` beside it — a **File:** link to the original, date, attendees, a short summary, decisions, action items (owner and date where stated), and facts for the case files with their sources. OCR scans and photos; mark anything unreadable `{illegible}`. Protocols §4, "Meeting notes."
-5. **Case law filing location**: File judicial opinions in the `legal-research/` subfolder(s) for each legal issue the opinion addresses. A single opinion may be filed in multiple issue subfolders if it is relevant to multiple issues (e.g., an opinion addressing both CMIA and constitutional privacy claims should be filed in both `cmia-medical-privacy/` and `constitutional-privacy/`). Also create or update a case summary in `legal-research/case-summaries/`.
+5. **Case law filing location**: File judicial opinions in the `legal-research/` subfolder(s) for each legal issue the opinion addresses. A single opinion may be filed in multiple issue subfolders if it is relevant to multiple issues (e.g., an opinion addressing both a state medical-privacy statute and constitutional privacy claims should be filed in both `cmia-medical-privacy/` and `constitutional-privacy/`). Also create or update a case summary in `legal-research/case-summaries/`.
 
 ## Step 3: Update Case Files
 
@@ -69,7 +69,7 @@ Based on the document analysis:
    - Discovery obligations (production deadlines, deposition scheduling)
    - Hearing dates
    - Filing requirements
-2. **Create or update Todoist tasks** for each action item, in the case's Todoist project, following the **Todoist Task Protocol** in `_system/protocols.md` Section 12 (P2 by default; present the task table for confirmation first). Do not add task bullets to `06-deadlines-and-tasks.md` — that file carries deadlines and open questions only.
+2. **Create or update tasks** for each action item, in the case's task list, following the **Task Protocol** in `_system/protocols.md` Section 12 (P2 by default; present the task table for confirmation first). Do not add task bullets to `06-deadlines-and-tasks.md` — that file carries deadlines and open questions only.
 3. **Create or update calendar entries** following the **Calendaring Protocol** in `_system/protocols.md` Section 11. Before creating anything, search the calendar for existing entries the document reschedules, vacates, or postdates, and reconcile them per "Reschedules and Vacated Deadlines" — a later document that touches a calendared date is the trigger to confirm the entry still matches.
    - Calendar selection, titles, colors, and reminders are as Section 11 specifies. **Present the Section 11 confirmation table and wait before creating anything.**
 4. **Flag urgent items** — If any deadline is within 7 days, highlight it prominently.
@@ -88,6 +88,6 @@ Present a processing report to the user:
 - **Documents processed**: List each document with its type, case, and where it was filed (for meeting notes, the original and its summary).
 - **Case files updated**: List which case analysis files were modified and what changed.
 - **Links**: The link check's totals for each case, and any unresolved item it reported.
-- **Action items created**: List new Todoist tasks and calendar entries with their deadlines.
+- **Action items created**: List new tasks and calendar entries with their deadlines (with `tasks.app: none`, list the proposed tasks).
 - **Urgent items**: Highlight anything requiring immediate attention.
 - **Issues**: Note any documents that could not be identified or processed and need manual review.

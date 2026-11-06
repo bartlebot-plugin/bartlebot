@@ -24,12 +24,13 @@ When `_system/firm-settings.md` sets `team.mode: team`, run the team-mode skill'
    - **Phase 1** — Trial is more than two weeks away, or the user asks for early trial prep or a task list.
    - **Phase 2** — Trial is within two weeks, or the user asks for trial notebooks or assembly.
    - If the user does not specify, ask which phase they need.
+4. **Output folder (Phase 2).** Create `[Case]/work-product/trial-notebooks/YYYY-MM-DD_Trial/` (the trial date). Every Phase 2 output goes there: indexes, assembled PDFs, covers, and spines. Never create a folder at the case folder's top level.
 
 ---
 
 ## PHASE 1: EARLY TRIAL PREPARATION
 
-Generate a comprehensive trial preparation task list. After confirmation, the tasks are created in the case's Todoist project (protocols Section 12) with due dates working backward from the trial date; only the trial-date-derived **deadlines** (pretrial filing deadlines, the trial date itself) go in `06-deadlines-and-tasks.md`.
+Generate a comprehensive trial preparation task list. After confirmation, the tasks are created in the case's task list (protocols Section 12) with due dates working backward from the trial date; only the trial-date-derived **deadlines** (pretrial filing deadlines, the trial date itself) go in `06-deadlines-and-tasks.md`.
 
 ### Step 1: Identify Trial Parameters
 
@@ -115,7 +116,7 @@ Create tasks in the following categories. For each task, include a target date b
 3. Are the target dates realistic?
 4. Who is responsible for each task?
 
-After the user approves, create the tasks in the case's Todoist project under a parent task "Trial Preparation" (one subtask per item, grouped by the categories above, P2 by default), following the confirmation workflow in protocols Section 12. Add the pretrial filing deadlines and trial date to `06-deadlines-and-tasks.md` with their sources, and log the update.
+After the user approves, create the tasks in the case's task list under a parent task "Trial Preparation" (one subtask per item, grouped by the categories above, P2 by default), following the confirmation workflow in protocols Section 12. Add the pretrial filing deadlines and trial date to `06-deadlines-and-tasks.md` with their sources, and log the update.
 
 ---
 
@@ -189,7 +190,7 @@ Follow the same assembly rules as the hearing-notebook command:
 4. **Exhibit list format:** The exhibit list should include tracking columns (Offered, Admitted, Objection, Ruling) with enough space for handwritten notes during trial.
 5. **Document order:** Follow the approved index.
 
-Save assembled PDFs:
+Save assembled PDFs in the output folder (Before You Begin, item 4):
 - `YYYY-MM-DD_Trial_Notebook_Vol1.pdf`
 - `YYYY-MM-DD_Trial_Notebook_Vol2.pdf` (if needed)
 
@@ -254,7 +255,7 @@ Follow the standard assembly rules:
 3. **Odd-page starts** for each new tab.
 4. **Designations and objections** — include all designation and objection documents from both sides after the transcripts.
 
-Save assembled PDFs:
+Save assembled PDFs in the output folder (Before You Begin, item 4):
 - `YYYY-MM-DD_Deposition_Notebook_Vol1.pdf`
 - `YYYY-MM-DD_Deposition_Notebook_Vol2.pdf` (if needed)
 
@@ -276,7 +277,7 @@ Using the model documents, create:
 After completing all applicable steps, present a final checklist:
 
 **Phase 1 (if completed):**
-- [ ] Trial preparation tasks created in the case's Todoist project; pretrial deadlines added to `06-deadlines-and-tasks.md`
+- [ ] Trial preparation tasks created in the case's task list (or, with no task app, listed for the user); pretrial deadlines added to `06-deadlines-and-tasks.md`
 - [ ] [X] total tasks across [Y] categories
 - [ ] Next upcoming deadline: [date — task]
 

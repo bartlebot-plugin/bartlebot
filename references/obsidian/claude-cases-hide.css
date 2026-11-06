@@ -7,7 +7,6 @@
 .nav-folder:has(> .nav-folder-title[data-path="_intake"]),
 .nav-folder:has(> .nav-folder-title[data-path="_references"]),
 .nav-folder:has(> .nav-folder-title[data-path="_to_delete"]),
-.nav-folder:has(> .nav-folder-title[data-path$="/_control"]),
 .nav-folder:has(> .nav-folder-title[data-path$="/templates"]),
 .nav-folder:has(> .nav-folder-title[data-path$="/drafts"]),
 .nav-folder:has(> .nav-folder-title[data-path*="/_archive"]),

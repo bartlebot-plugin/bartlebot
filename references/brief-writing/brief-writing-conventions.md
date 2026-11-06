@@ -77,8 +77,8 @@ The introduction is written last (draft-brief Step 7) but read first. Its job is
 
 ## Citation Form
 
-- **Always follow Bluebook or California Style Manual official citation form** — whichever governs the filing. Never substitute invented conventions for official form.
-- **Explanatory parentheticals follow the governing citation manual** — in California state-court briefs drafted in California Style Manual form, enclose case explanations in square brackets, as the Style Manual requires (see the comparison chart in `basic_citation_formats.pdf`). In Bluebook briefs, use parentheses.
+- **Always follow the citation manual the court requires** — Bluebook by default; the California Style Manual in California state courts; another state's manual where its courts require one (check `practice.citation_manual` in `_system/firm-settings.md`, the court's rules, and the case's `court-procedures/` folder; a court's own rule governs). Never substitute invented conventions for official form.
+- **Explanatory parentheticals follow the governing citation manual** — in California state-court briefs drafted in California Style Manual form, enclose case explanations in square brackets, as the Style Manual requires (see the comparison chart in `basic_citation_formats.pdf`). In Bluebook briefs, use parentheses. Under another state's manual, follow that manual's form.
 - **Begin each explanatory parenthetical with a present-participle verb** stating what the court did: "(holding that . . .)", "(finding that . . .)", "(affirming . . .)", "(rejecting . . .)" — in brackets, "[holding that . . .]", in California Style Manual briefs.
 - **Record cites use the court's abbreviation followed by a period, no colon, no space**: "(R.4752.)", "(AA.112 (Tr. 15:7–9).)", "(AA.93–106.)". Never "R:4752".
 - **In-sentence citations are set off with commas before and after**: "…for other purposes, (Pet. 17–18), the doctrine rests…" — not a comma after only.
@@ -139,7 +139,7 @@ These standards formerly appeared, in near-identical form, in each brief skill's
 
 ### Precision
 - Use precise legal terminology and repeat it for words with precise legal significance; define each term on first use with a ("Term") parenthetical and use the Term consistently.
-- Cite exact rules and sections ("California Rule of Court 3.1324(b)"; "Fed. R. Civ. P. 56(c)(1)(A)").
+- Cite exact rules and sections in the forum's form ("Fed. R. Civ. P. 56(c)(1)(A)"; in California state court, "California Rule of Court 3.1324(b)").
 - Capitalize "Court" for the court hearing this dispute and party designations used as proper names ("Plaintiffs," "Defendants"); repeat party names rather than pronouns where a pronoun could be ambiguous.
 
 ### Economy and cross-referencing

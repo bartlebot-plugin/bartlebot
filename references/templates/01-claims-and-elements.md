@@ -36,7 +36,9 @@
 
 ## Class Certification Analysis
 
-### Rule 23(a) Requirements
+*(Class actions only; delete this section otherwise. Fed. R. Civ. P. 23 in federal court; in state court use the forum's counterpart and its elements, e.g., Cal. Code Civ. Proc. § 382 or Tex. R. Civ. P. 42.)*
+
+### Rule 23(a) Requirements (or State Equivalent)
 
 #### Numerosity
 - **Standard**: [Citation]
@@ -55,7 +57,7 @@
 - **Named plaintiff adequacy**: [Assessment]
 - **Counsel adequacy**: [Assessment]
 
-### Rule 23(b) Requirements
+### Rule 23(b) Requirements (or State Equivalent)
 
 #### Predominance
 - **Common issues**: [List with analysis]

@@ -10,7 +10,7 @@
     "_intake/",
     "_references/",
     "_to_delete/",
-    "/(^|\\/)(_archive|_superseded[^\\/]*|_control|templates|drafts)\\//",
+    "/(^|\\/)(_archive|_superseded[^\\/]*|templates|drafts)\\//",
     "/\\/(plaintiff|defendant|third-party)-production\\//"
   ]
 }
