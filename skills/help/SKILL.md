@@ -1,6 +1,6 @@
 ---
 name: help
-description: Answer questions about how to use BartleBot and its case file system, and show new users what it can do. MANDATORY TRIGGERS — help, how do I, how does, what can you do, what can the plugin do, which command, is there a command for, can you, where do I find, where does this go, getting started, new user, show me how, explain the filing checklist, explain the drafting protocol, word templates, team mode, why did, what is the. Use whenever someone asks how the plugin, a command, a skill, the case file system, the firm templates, or the firm settings work, or asks whether something can be done, before guessing.
+description: Answer questions about how to use BartleBot and its case file system, and show new users what it can do. MANDATORY TRIGGERS — help, how do I, how does, what can you do, what can the plugin do, which command, is there a command for, can you, where do I find, where does this go, getting started, new user, show me how, explain the filing checklist, explain the drafting protocol, word templates, team mode, task list, do I need Todoist, why did, what is the. Use whenever someone asks how the plugin, a command, a skill, the case file system, the firm templates, or the firm settings work, or asks whether something can be done, before guessing.
 ---
 
 # Help
@@ -14,11 +14,11 @@ Read these before answering. Never answer from memory of what the plugin "probab
 1. **`references/how-it-works.md`** (this skill): the firm's systems in plain language, a capability tour, and common questions. Read it for every help request.
 2. **`GETTING-STARTED.md`** at the plugin root: setup, the file system, and the full command and skill catalogs.
 3. **The specific skill or command file** the question is about (`skills/<name>/SKILL.md`, `commands/<name>.md`), whenever the answer depends on how that tool actually works. Read it, then answer.
-4. **The user's own system:** `_system/protocols.md` (the firm's working rules), `_system/firm-settings.md` (firm, people, billing, templates), `_system/case-index.md` (cases), and in team mode `_system/case-roster.md` and the user's own profile in `_system/users/`. A question about "our" process is answered from these.
+4. **The user's own system:** `_system/protocols.md` (the firm's working rules), `_system/firm-settings.md` (firm, practice areas and jurisdictions, people, billing, templates), `_system/case-index.md` (cases), and in team mode `_system/case-roster.md` and the user's own profile in `_system/users/`. A question about "our" process is answered from these.
 
 ## How to Answer
 
-- **Lead with the answer and the command.** "Run `/bartlebot:hearing-notebook Doe v. Acme, demurrer hearing 4/15/26`. It builds the document and authorities binders, with cover and spine inserts." Then one or two sentences on what happens and what the user will be asked.
+- **Lead with the answer and the command.** "Run `/bartlebot:hearing-notebook Doe v. Acme, motion to dismiss hearing 4/15/26`. It builds the document and authorities binders, with cover and spine inserts." Then one or two sentences on what happens and what the user will be asked.
 - **Keep it short.** Most answers are three to six sentences. Offer the longer explanation instead of giving it unasked.
 - **Offer to do it.** End with an offer to run the command now, with the user's details filled in.
 - **"What can you do?"** Give the capability tour in `references/how-it-works.md`, grouped by stage of a case, a line each. Then ask what they're working on.

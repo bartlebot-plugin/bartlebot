@@ -1,5 +1,7 @@
 # Module: Video Privacy Protection Act (Video and Subscription Websites)
 
+A case-type module for a privacy class action under the federal Video Privacy Protection Act (18 U.S.C. § 2710); run the class-representative module after it.
+
 For prospects whose claim is that a website or app disclosed their video-viewing activity (with an identifier such as the Facebook ID) to a third party. Class membership turns on: the person subscribed to, purchased from, or registered with the defendant; watched video on the defendant's site or app; and did so while logged into the third-party platform (or with its persistent cookie) within the limitations period. Items marked **Verify** call for a document.
 
 ## 1. Relationship with the defendant

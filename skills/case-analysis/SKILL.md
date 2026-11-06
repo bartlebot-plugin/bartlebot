@@ -11,7 +11,7 @@ When `_system/firm-settings.md` sets `team.mode: team`, run the team-mode skill'
 
 ## Overview
 
-This skill enables Claude to generate and maintain a comprehensive, file-based case analysis system for litigation matters. Rather than a single monolithic document, the case analysis is distributed across a set of specialized Markdown files stored in a persistent folder structure under ``. This system supports efficient context-loading for different task types and grows with the case as new documents and developments arrive.
+This skill enables Claude to generate and maintain a comprehensive, file-based case analysis system for litigation matters. Rather than a single monolithic document, the case analysis is distributed across a set of specialized Markdown files stored in a persistent folder structure under the BartleBot folder. This system supports efficient context-loading for different task types and grows with the case as new documents and developments arrive.
 
 ## File System Integration
 
@@ -59,13 +59,13 @@ The master summary (00) is kept to ~150 lines — just enough to orient any task
 Take the firm's posture from the master summary: plaintiff or defendant, individual or class action. If it does not say, ask. For a plaintiff, prove each element and frame discovery around building the case. For a defendant, attack elements rather than proving them, frame defenses affirmatively, and focus discovery on undermining the plaintiff's case.
 
 ### 5. Class Action Awareness
-Most cases will be class actions. The master summary includes class definition, certification status, and notice status. The claims-and-elements file includes Rule 23 analysis (numerosity, commonality, typicality, adequacy, predominance, superiority).
+Some cases are class actions; check the complaint and `practice.class_actions` in `_system/firm-settings.md`. For a class action, the master summary includes class definition, certification status, and notice status, and the claims-and-elements file includes the forum's class-certification analysis — Fed. R. Civ. P. 23 in federal court, the state's counterpart in state court (e.g., Cal. Code Civ. Proc. § 382; Tex. R. Civ. P. 42) — covering numerosity, commonality, typicality, adequacy, predominance, and superiority, or the state's equivalent elements.
 
 ## Creating a New Case
 
 ### Step 1: Create Folder Structure
 ```bash
-mkdir -p "<BartleBot folder>/[Case-Short-Name]"/{docket,discovery/requests,discovery/responses,depositions,correspondence,key-documents,legal-research,court-procedures,jury-charge,work-product,drafts,templates,settlement,_control}
+mkdir -p "<BartleBot folder>/[Case-Short-Name]"/{docket,discovery/requests,discovery/responses,depositions,correspondence,key-documents,legal-research,court-procedures,jury-charge,work-product,drafts,templates,settlement,engagement}
 ```
 A `press/` folder (news and media coverage, named `YYYY-MM-DD_[Outlet]_[Short-Title]` by publication date) is created only when the first item arrives.
 
@@ -75,7 +75,7 @@ Copy all template files from `_system/templates/` into the new case folder.
 ### Step 3: Extract Case Information from Initial Documents
 - Pull caption, court, parties, filing date, judge
 - Identify class action status and class definition
-- Note any existing deadlines (from scheduling order or rules)
+- Note any existing deadlines (from the scheduling order or the forum's rules; save the court's local rules and the judge's procedures to `court-procedures/`)
 
 ### Step 4: Populate the Master Summary (00)
 Fill in all fields. Keep it compact. This file will be loaded for every future task.
@@ -85,7 +85,7 @@ For each cause of action:
 - Identify elements from statute or controlling authority
 - Map complaint allegations to elements
 - Flag gaps with `{needs evidence}` or `{find authority}` placeholders
-- Include Rule 23 analysis if class action
+- Include the class-certification analysis (Rule 23 or the forum's counterpart) if class action
 - Anticipate defenses and develop counter-arguments
 
 ### Step 6: Populate Other Files as Information Permits
@@ -93,7 +93,7 @@ For each cause of action:
 - **03-witness-summaries.md**: Extract all named individuals with what they know
 - **04-legal-issues.md**: Identify contested legal questions
 - **05-discovery-status.md**: Set up based on any existing discovery
-- **06-deadlines-and-tasks.md**: Enter known deadlines with their sources. Initial action items go to the case's Todoist project (protocols Section 12), not into this file
+- **06-deadlines-and-tasks.md**: Enter known deadlines with their sources. Initial action items go to the case's task list (protocols Section 12), not into this file
 - **07-procedural-history.md**: Document docket history to date. Each Docket Entry is a one-line title; detail goes in Significance; tag every row with a `Category` from the fixed vocabulary — protocols Section 17
 - **08-contacts.md**: Key contacts with a Source for every entry — client; our counsel and co-counsel; opposing counsel; defendant registered agent; court; other (regulators, experts, vendors). Unknown fields stay `{placeholders}` — protocols Sections 1 and 5.1
 
@@ -108,7 +108,7 @@ Summarize what was created, flag key gaps and upcoming deadlines, and ask for an
 When the user provides a new document for an existing case:
 
 ### Step 1: Read and Classify
-Determine the document type: docket filing, discovery request/response, deposition transcript, correspondence, key document, case law, court procedure, or jury charge material. Anything filed on the court docket — complaints, motions, briefs, orders, stipulations, notices — goes in `docket/`. `key-documents/` is reserved for evidentiary documents produced in discovery; never mirror a pleading there. Reference the operative pleading via a file pointer in `00-master-summary.md` rather than duplicating it.
+Determine the document type: docket filing, discovery request/response, deposition transcript, hearing transcript, correspondence, key document, case law, court procedure, or jury charge material. Anything filed on the court docket — complaints, motions, briefs, orders, stipulations, notices — goes in `docket/`; hearing transcripts go in `docket/transcripts/` (protocols §4). `key-documents/` is reserved for evidentiary documents produced in discovery; never mirror a pleading there. Reference the operative pleading via a file pointer in `00-master-summary.md` rather than duplicating it.
 
 ### Step 2: Store in Correct Subfolder
 Save to the appropriate subfolder with naming convention: `YYYY-MM-DD_short-description.pdf`
@@ -123,7 +123,7 @@ If the document creates or modifies deadlines, update 06-deadlines-and-tasks.md 
 Add a date-stamped entry to the Update Log at the bottom of each modified file.
 
 ### Step 6: Report to User
-Summarize what was updated and flag any new deadlines, action items, or strategic implications. Action items are proposed as Todoist tasks (protocols Section 12), never written into `06`.
+Summarize what was updated and flag any new deadlines, action items, or strategic implications. Action items are proposed as tasks (protocols Section 12), never written into `06`.
 
 ## Context-Loading Quick Reference
 
@@ -147,7 +147,7 @@ Summarize what was updated and flag any new deadlines, action items, or strategi
 - **After motion rulings**: Update 00 (if posture changes), 04, 07
 - **After strategy discussions**: Revise themes in 00, update 01 and 04
 - **Before major deadlines**: Review relevant files for completeness
-- **Periodically**: Review 06 for stale deadlines and unresolved open questions; review the case's Todoist project for stale tasks
+- **Periodically**: Review 06 for stale deadlines and unresolved open questions; review the case's task list for stale tasks
 
 ### Update Discipline
 - Add date-stamped entries to every file's Update Log
@@ -155,6 +155,7 @@ Summarize what was updated and flag any new deadlines, action items, or strategi
 - Meeting notes live in `work-product/meeting-notes/` with a `-Summary.md` beside each original (protocols §4); carry their facts into the case files citing the summary
 - Cross-reference new evidence to the elements it supports in 01
 - Flag changes that affect the master summary's strategic posture section
+- After any edit to `02-chronology.md` or `07-procedural-history.md`, rebuild the case's Docket and Chronology page (`_system/scripts/case-view/build_case_views.py "<BartleBot folder>" --case <Case-Folder>`; case-view skill)
 
 ### Links to Documents (protocols §20)
 
@@ -168,12 +169,12 @@ Report any unresolved items it lists (missing file, ambiguous name) instead of g
 
 ### Calendar Reconciliation
 
-The user works directly in Google Calendar, including outside Cowork. The calendar
+The user works directly in the calendar (Google or Outlook), including outside Cowork. The calendar
 is the system of record for dates, times, and settings, and is routinely ahead of
 the case-analysis files.
 
 Before updating `06-deadlines-and-tasks.md` or `00-master-summary.md`, search both
-calendars for the case nickname (`list_events` with `fullText`). Compare every
+calendars for the case nickname (protocols §11, "Calendar Tools by Provider": Search). Compare every
 upcoming hearing and deadline against the file.
 
 - Where they disagree on a **date, time, or setting**, the calendar controls.
@@ -213,8 +214,8 @@ Dates."
 ### Usability
 - Master summary stays under ~150 lines
 - Specialized files use scannable headings
-- Deadlines carry their derivation where computed, and their Todoist/calendar IDs where they exist
-- Tasks live in Todoist; `06` never carries a parallel task list
+- Deadlines carry their derivation where computed, and their task and calendar IDs where they exist
+- Tasks live in the task app (protocols §12); `06` never carries a parallel task list
 - File cross-references point to the right locations, as working relative links (protocols §20)
 
 ### Strategic Value

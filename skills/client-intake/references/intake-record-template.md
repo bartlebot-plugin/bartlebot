@@ -1,11 +1,13 @@
-# Intake Record — {Last, First}
+# Intake Record — {Last, First} (or {Organization})
 
 **ATTORNEY WORK PRODUCT — PRIVILEGED.** Prepared in anticipation of litigation.
 
 | | |
 |---|---|
-| Matter / defendant | {matter} |
-| Case type / module | {pixel-healthcare · vppa · general-claim · core only} |
+| Matter / other side | {matter; the defendant or plaintiff} |
+| Posture | {Plaintiff side · Defense side} |
+| Class track | {No — individual matter · Yes — class / collective / representative; person considered as named plaintiff} |
+| Matter module | {general-claim · defense-matter · pixel-healthcare · vppa · core only}{ + class-representative} |
 | Referral source | {source} |
 | Interviewer | {name} |
 | Interview date and method | {YYYY-MM-DD, call / video / in person / written form} |
@@ -13,56 +15,79 @@
 
 ## 1. Identification and contact
 
-{Core questionnaire A, items 1–8, one line each.}
+{Core questionnaire A, items 1–7, one line each.}
 
-## 2. The claim in the person's words
+## 2. Parties and conflicts
 
-{Core B, items 9–11. Quote where possible.}
+{Core B, items 8–11. Note the date the names went to the attorney for the conflicts check.}
 
-## 3. Agreements with the defendant
+## 3. The matter in the person's words
 
-{Core C, items 12–13.}
+{Core C, items 12–14. Quote where possible.}
 
-## 4. Litigation and financial history
+## 4. Agreements with the other side
 
-{Core D, items 14–19.}
+{Core D, items 15–16.}
 
-## 5. Relationships and conflicts
+## 5. Litigation and financial history
 
-{Core E, items 20–21.}
+{Core E, items 17–22.}
 
-## 6. Duties, availability, and preservation
+## 6. Relationships
 
-{Core F–G, items 22–25. Include the preservation acknowledgment and its date, and the device list.}
+{Core F, items 23–24.}
 
-## 7. Module answers — {module name}
+## 7. Damages or exposure
+
+{Core G, item 25.}
+
+## 8. Communication, availability, and preservation
+
+{Core H–I, items 26–30. Include the preservation acknowledgment and its date (or the litigation-hold plan), and the device list.}
+
+## 9. Witnesses and documents (general)
+
+{Core J, items 31–32.}
+
+## 10. Module answers — {module name}
 
 {Every module question, numbered as in the module, with the answer. `{not asked}` / `{does not recall}` where applicable.}
 
-## 8. Screen results
+## 11. Class-representative module answers (class track only)
+
+{Every question in `modules/class-representative.md`, numbered as there. Omit this section on an individual matter and say "Not applicable — individual matter."}
+
+## 12. Screen results
 
 | # | Item | Result | Supporting fact (quoted) |
 |---|---|---|---|
-| S1 | Class membership | {Yes / No / Unknown} | |
-| S2 | No arbitration / class waiver / release | | |
-| S3 | No bankruptcy problem | | |
-| S4 | No conviction or impeachment history | | |
-| S5 | No conflict | | |
-| S6 | No unique defense | | |
-| S7 | Willing and able to serve | | |
-| S8 | Preservation acknowledged | | |
-| S9 | Membership documents in hand or promised | | |
+| G1 | Conflicts information complete; no relationship to review | {Yes / No / Unknown} | |
+| G2 | No arbitration / release / settlement barrier (or flagged for review) | | |
+| G3 | Timing: no apparent limitations problem / response deadline identified | | |
+| G4 | No bankruptcy problem | | |
+| G5 | Credibility facts recorded | | |
+| G6 | Preservation acknowledged (or litigation hold planned) | | |
+| G7 | Verify documents in hand or promised | | |
 
-## 9. Red flags
+**Class track only:**
+
+| # | Item | Result | Supporting fact (quoted) |
+|---|---|---|---|
+| C1 | Class membership | {Yes / No / Unknown} | |
+| C2 | No class waiver; no unique defense | | |
+| C3 | No conflict with the firm, another named plaintiff, or the class | | |
+| C4 | Willing and able to serve | | |
+
+## 13. Red flags
 
 {Each flag: the screen item, the fact, and whether the interview was stopped for attorney review. "None" if none.}
 
-## 10. Documents
+## 14. Documents
 
 | Document | Status | Location |
 |---|---|---|
 | {name} | {in hand / promised by {date} / unavailable} | {documents/…} |
 
-## 11. Next steps
+## 15. Next steps
 
-{What remains: documents to collect, questions to revisit, attorney decisions needed. No recommendation here — that goes in the memo, if one is requested.}
+{What remains: documents to collect, questions to revisit, the conflicts check, attorney decisions needed. Defense side: the response deadline and whether it is calendared. No recommendation here — that goes in the memo, if one is requested.}

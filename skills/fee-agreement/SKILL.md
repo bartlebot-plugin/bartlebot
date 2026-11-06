@@ -1,6 +1,6 @@
 ---
 name: fee-agreement
-description: Prepare a client fee agreement for signature from the firm templates — the class-action power of attorney and contingent fee agreement, the individual contingent fee agreement, or the hourly fee agreement. MANDATORY TRIGGERS - fee agreement, contingent fee agreement, hourly fee agreement, hourly engagement, retainer agreement, engagement agreement, POA, power of attorney, class representative agreement, prepare a fee agreement, send for signature, engagement letter for a new client. Use whenever the firm is engaging a client or class representative and needs the signature-ready agreement.
+description: Prepare a client fee agreement for signature from the firm templates — the class-action power of attorney and contingent fee agreement (class matters), the individual contingent fee agreement, or the hourly fee agreement (defense and other hourly matters). The plugin's generic templates carry Texas (and, in the hourly agreement, California) provisions; a firm practicing elsewhere replaces them with its own in _system/templates/. MANDATORY TRIGGERS - fee agreement, contingent fee agreement, hourly fee agreement, hourly engagement, retainer agreement, engagement agreement, POA, power of attorney, class representative agreement, prepare a fee agreement, send for signature, engagement letter for a new client. Use whenever the firm is engaging a client or class representative and needs the signature-ready agreement.
 ---
 
 # Client Fee Agreements
@@ -13,24 +13,50 @@ When `_system/firm-settings.md` sets `team.mode: team`, run the team-mode skill'
 
 ## Which Agreement
 
+The matter decides the template. Read the case's `00-master-summary.md` (Posture and Class Action Status), the evaluation memo, or the intake record (its Posture and Class track rows); if the case folder does not exist yet, ask.
+
 | Matter | Template | Notes |
 |---|---|---|
-| Class action — the client is, or may become, a class representative | `POA and Contingent Fee Agreement.dotx` | Power of attorney and contingent fee; class provisions (class counsel duties, service awards, court-approved fees and settlement) |
-| Individual contingent-fee case | `Individual Contingent Fee Agreement.dotx` | The class agreement without its class provisions; adds a settlement-consent clause |
-| Hourly matter (defense, business disputes, advice) | `Hourly Fee Agreement.dotx` | Deposit, rate schedule, expenses, lien, state bar notices |
+| Class matter — pleaded or proposed as a class action, and the client is, or may become, a class representative | `POA and Contingent Fee Agreement.dotx` | Power of attorney and contingent fee; class provisions (class counsel duties, service awards, court-approved fees and settlement) |
+| Any other contingent-fee matter — the client is bringing claims individually | `Individual Contingent Fee Agreement.dotx` | The class agreement without its class provisions; adds a settlement-consent clause |
+| Hourly matter — defense, business disputes, advice, or a plaintiff-side matter billed by the hour | `Hourly Fee Agreement.dotx` | Deposit, rate schedule, expenses, lien, state bar notices |
+
+- A defense-side client gets the hourly agreement. The contingent agreements assume the client is asserting claims.
+- A collective action (for example, under 29 U.S.C. § 216(b)) or a state representative action is not a Rule 23 class action, and the class agreement's terms (class counsel duties, class settlement approval) may not fit it. Ask the attorney which template to use.
+- A fee arrangement none of the three covers (flat fee, hybrid, insurer-paid defense under billing guidelines) has no template here. Stop and ask.
 
 If the matter type is unclear, ask. Never adapt one agreement into another by editing a copy.
 
 ## Source Templates
 
-Use the firm's copy in `_system/templates/` (a fill guide may sit beside the class agreement as `POA-and-Fee-Agreement-README.md`). Only when the firm has none, use the plugin's generic version in `skills/fee-agreement/references/templates/` and fill its firm placeholders (`{Firm Name}`, `{Firm Short Name}`, `{Firm County and City}`, `{Firm State}`, `{Firm County}`, `{Contingency Percentage}`, `{Appeal Percentage}`, `{Signing Attorney}`, and the hourly rate schedule) from `_system/firm-settings.md` — or better, run `/bartlebot:setup` Step 5A, which writes filled copies. The generic agreements keep state-specific provisions (the State Bar of Texas grievance notice; in the hourly agreement also the California State Bar notice and the Texas Lawyers' Creed); a firm in another state must review them. Copy the template; never edit it in place.
+Use the firm's copy in `_system/templates/` (a fill guide may sit beside the class agreement as `POA-and-Fee-Agreement-README.md`). A firm template there takes precedence over the plugin's (template lookup, word-document-conventions §15). Only when the firm has none, use the plugin's generic version in `skills/fee-agreement/references/templates/` and fill its firm placeholders (`{Firm Name}`, `{Firm Short Name}`, `{Firm County and City}`, `{Firm State}`, `{Firm County}`, `{Contingency Percentage}`, `{Appeal Percentage}`, `{Signing Attorney}`, and the hourly rate schedule) from `_system/firm-settings.md` — or better, run `/bartlebot:setup` Step 5A, which writes filled copies. Copy the template; never edit it in place.
+
+**The plugin's templates are written for Texas, with one California notice.** They were drafted for a firm practicing in Texas and California and carry these provisions:
+
+| Template | State-specific provisions |
+|---|---|
+| `POA and Contingent Fee Agreement.dotx` | "STATE OF / COUNTY OF" heading; State Bar of Texas grievance notice |
+| `Individual Contingent Fee Agreement.dotx` | "STATE OF / COUNTY OF" heading; State Bar of Texas grievance notice |
+| `Hourly Fee Agreement.dotx` | State Bar of California notice; State Bar of Texas notice; Texas Lawyers' Creed notice |
+
+Filling `{Firm State}` changes the governing-law clause only; it does not change these notices. A firm practicing in another state must replace the plugin's templates with its own, carrying that state's required notices and terms (fee-agreement writing and signature requirements, contingent-fee disclosures, bar notices, arbitration-of-fee-dispute notices, and the like), and save them in `_system/templates/` under the same file names before use. This skill does not know other states' requirements and does not add or remove notices itself.
+
+## Jurisdiction Check
+
+Run before every draft.
+
+1. Identify the template's state: read the text of the template you are about to use and list the states named in its bar notices, creed, and heading. For the plugin's generic templates, that is the table above.
+2. Identify the case's state: the court's state from `00-master-summary.md` (or the evaluation memo or intake record before filing) and the client's state of residence.
+3. If the case's state or the client's state is not one the template addresses, warn the attorney before drafting, in these terms: "This agreement's template carries [Texas / California] provisions. This matter is in [state] [and the client lives in state]. Confirm the template meets [state]'s requirements, or put the firm's [state] template in `_system/templates/`." Proceed only on the attorney's instruction, and repeat the warning in the delivery report.
+
+Do not edit, delete, or add state notices to satisfy the check. The attorney decides; the firm's own template is the fix.
 
 ## Before Drafting
 
 1. Confirm the client's full legal name as it will appear on the signature line, and the state and county of the client's residence. Do not derive the county from a property address in the file - the client may have moved. Ask.
 2. Confirm the defendant or defendants to be named in section 1.1. Match the operative or draft complaint; where the complaint names one defendant, name that one and let the template's "and any related or involved entities" carry the rest.
-3. Check the case's `_control/` folder for an existing executed agreement. If one is there, stop and ask before preparing another.
-4. Class agreement only: read the case evaluation memo or `00-master-summary.md` for the proposed class definition.
+3. Check the case's `engagement/` folder for an existing executed agreement. If one is there, stop and ask before preparing another.
+4. Class agreement only: read the case evaluation memo or `00-master-summary.md` for the proposed class definition, and confirm the matter is pleaded or proposed as a class action.
 5. Hourly agreement only: confirm the matter description, the initial deposit and its due date, the maximum later deposit, and the state whose law governs. Ask; never assume an amount.
 
 ## What to Fill — Class Agreement
@@ -90,8 +116,8 @@ If a client asks to negotiate any of these, stop and bring it to the partner. Do
 
 ## Delivery and Filing
 
-- Save as `<YYYY-MM-DD>_<lastname>-fee-agreement.docx` in the case's `_control/` folder.
-- Report every filled field back to the attorney with its source, and flag anything taken from an inference rather than a document.
+- Save as `<YYYY-MM-DD>_<lastname>-fee-agreement.docx` in the case's `engagement/` folder.
+- Report every filled field back to the attorney with its source, and flag anything taken from an inference rather than a document. Repeat any jurisdiction-check warning.
 - The executed copy (DocuSign PDF or scan) replaces nothing - file it alongside, same naming pattern with the execution date.
 - After execution, update `00-master-summary.md` (Engagement Status) and the `_system/case-index.md` phase column.
 

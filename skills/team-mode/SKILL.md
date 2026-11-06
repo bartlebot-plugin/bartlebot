@@ -24,6 +24,7 @@ Several lawyers, each on their own Claude account, share one BartleBot folder. *
 | `queue-list`, `queue-move`, `stale` | Used by `/manage-cases`. |
 | `intake-mark --sha D --name N --initials I [--case C]`, `intake-done --sha D --dest P` | Intake duplicate markers. |
 | `roster [--write]`, `problems` | Generated roster; double claims, unmanaged cases, sync conflicts, failed runs. |
+| `dashboard-follows` | Each user's followed cases, keyed by the SHA-256 of their email, for the shared dashboard's `follows/` documents. |
 
 ## Roles
 
@@ -33,7 +34,7 @@ Each lawyer's profile, `_system/users/<Initials>.md` (`references/profile-templa
 |---|---|---|
 | Case files `00`–`08` | Writes directly | Queues a suggestion |
 | Filing a document into `docket/`, `discovery/`, `correspondence/`, etc. | Files it | Queues it (`file-document`); never files it |
-| Shared calendar deadlines and events; Todoist tasks in the case project | Writes after the duplicate check | Writes after the duplicate check, then queues a `NOTICE` |
+| Shared calendar deadlines and events; tasks in the case's list (protocols §12) | Writes after the duplicate check | Writes after the duplicate check, then queues a `NOTICE` |
 | New drafts in `drafts/`, `correspondence/`, `legal-research/`, `work-product/` | Creates | Creates (a new file never conflicts) |
 | An existing Word draft someone else is working on | Ask first; take the Dropbox (or SharePoint) lock | Same |
 | Firm-wide files: `_system/case-index.md`, `protocols.md`, the firm `CLAUDE.md`, `_system/templates/`, `_system/intake-checklists/`, `firm-settings.md` | Firm-wide manager writes; others queue to `_system/_queue/` | Queue to `_system/_queue/` |
@@ -75,12 +76,12 @@ source: docket/2026-10-20_Defs-Rog-Responses.pdf, p. 4
 ```
 
 - **`file-document`:** copy the document into the queue folder beside the suggestion, named as it should be filed; `target_file` is the proposed destination (`docket/2026-10-20_Order_Granting-Leave.pdf`), and the body lists every case-file update the filing would make, each written out as for any other suggestion.
-- **`NOTICE`:** after a direct calendar or Todoist write. Record what was added, the calendar or project, the date, and the event or task ID. A notice needs no action unless the manager disagrees.
+- **`NOTICE`:** after a direct calendar or task write. Record what was added, the calendar or task list (Todoist project, or the Task List), the date, and the event or task ID (Todoist task ID or Task List document id). A notice needs no action unless the manager disagrees.
 - **Source:** cite a document in the case folder (or the queued document) for every fact. An unsourced item will be flagged, not applied.
 
 ## Calendar and Task Duplicate Check (everyone)
 
-Before creating a deadline or event, search the target calendar for events on the same date carrying the case's nickname. If one describes the same deadline, do not create a second; report the existing event. Do the same for Todoist tasks in the case's project. When unsure whether two entries describe the same deadline, ask the user. Then follow protocols §11–§12 as usual.
+Before creating a deadline or event, search the target calendar for events on the same date carrying the case's nickname. If one describes the same deadline, do not create a second; report the existing event. Do the same for open tasks in the case's list: Todoist, the case's project; Task List, the task-list skill's duplicate check (`case` and `status` open); `none`, nothing to check. When unsure whether two entries describe the same deadline, ask the user. Then follow protocols §11–§12 as usual.
 
 ## Intake (team mode)
 

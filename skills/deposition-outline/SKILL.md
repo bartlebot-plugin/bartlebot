@@ -52,7 +52,7 @@ Before drafting, gather essential information through focused questions:
 - What are the key facts to establish?
 - What are the elements of causes of action that we need to develop factual support for?
 - What are the elements of defenses we need to develop facts to defeat?
-- What are the class certification requirements we need to develop facts to support?
+- If the case is a class action, what class certification requirements do we need to develop facts to support?
 
 ### Strategic Considerations
 - Are there related cases where company-wide (vs. client-specific) information would be valuable?

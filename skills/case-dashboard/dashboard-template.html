@@ -294,6 +294,18 @@ header.top .meta .date { font-weight: 600; color: #1f2937; font-size: 13px; }
 }
 .toast.show { opacity: 1; }
 .ob-link { font-size: 11px; color: #6d28d9; white-space: nowrap; margin-left: 2px; }
+/* Personal view: pin / hide / show all */
+.card-actions { display: inline-flex; gap: 2px; margin-left: 6px; vertical-align: middle; }
+.card-actions button {
+  background: none; border: 1px solid transparent; color: #94a3b8;
+  font-size: 11px; line-height: 1; padding: 2px 4px; border-radius: 4px;
+}
+.card-actions button:hover { border-color: #cbd5e1; color: #1e40af; background: #f8fafc; }
+.card.pinned { border-color: #93c5fd; }
+.card.dimmed { opacity: 0.6; }
+.show-all { font-size: 12px; color: #475569; display: inline-flex; align-items: center; gap: 5px; margin-left: 10px; white-space: nowrap; }
+.show-all input { margin: 0; }
+.cases-header .right { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
 </style>
 
 <div class="wrap">
@@ -305,7 +317,7 @@ header.top .meta .date { font-weight: 600; color: #1f2937; font-size: 13px; }
   </div>
   <div class="meta">
     <div class="date" id="today">—</div>
-    <div>Updated live from case files &amp; Google Calendar</div>
+    <div>Updated live from case files &amp; <span class="cal-name">Google Calendar</span></div>
   </div>
 </header>
 
@@ -328,6 +340,7 @@ header.top .meta .date { font-weight: 600; color: #1f2937; font-size: 13px; }
 
 <div class="cases-header">
   <h2>Cases</h2>
+  <div class="right">
   <div class="filter" id="filter">
     <button class="active" data-filter="all">All</button>
     <button data-filter="active">Active Litigation</button>
@@ -335,12 +348,14 @@ header.top .meta .date { font-weight: 600; color: #1f2937; font-size: 13px; }
     <button data-filter="appeal">Appeal</button>
     <button data-filter="prefiling">Pre-Filing</button>
   </div>
+  <label class="show-all" id="show-all-wrap" hidden><input type="checkbox" id="show-all"> Show all cases <span id="hidden-count"></span></label>
+  </div>
 </div>
 
 <div class="cards" id="cards"></div>
 
 <p class="footnote">
-  Case data from <code>{{VAULT_NAME}}</code> folder · Calendar from Google Calendar (Deadlines + {{USER_CAL_LABEL}}) · Click any card for details.
+  Case data from <code>{{VAULT_NAME}}</code> folder · Calendar from <span class="cal-name">Google Calendar</span> (Deadlines + {{USER_CAL_LABEL}}) · Click any card for details.
 </p>
 </div>
 
@@ -364,12 +379,15 @@ header.top .meta .date { font-weight: 600; color: #1f2937; font-size: 13px; }
 <script>
 // =================================================================
 // CONNECTOR BRIDGE (claude.ai): routes live-data calls through the
-// page's `mcp` capability to the viewer's Google Calendar and Todoist
-// connectors. Returns results in the shape parseMcpResult() expects.
+// page's `mcp` capability to the viewer's calendar connector (Google
+// Calendar, or Microsoft 365 for Outlook — CAL_PROVIDER) and Todoist
+// connector. Returns results in the shape parseMcpResult() expects.
 // =================================================================
 // Connector display names as they appear in the page's `mcp` capability
 // declaration (set at build time from the artifact-capabilities roster).
-const GCAL_SERVER = "{{GCAL_SERVER}}";
+const GCAL_SERVER = "{{GCAL_SERVER}}";   // the calendar connector: "Google Calendar" or "Microsoft 365"
+const CAL_PROVIDER = (function (v) { return v === "outlook" ? "outlook" : "google"; })("{{CAL_PROVIDER}}");
+const CAL_NAME = CAL_PROVIDER === "outlook" ? "Outlook Calendar" : "Google Calendar";
 const TODOIST_SERVER = "{{TODOIST_SERVER}}";
 let _mcpPromise = null;
 function getMcp() {
@@ -384,7 +402,7 @@ function getMcp() {
   return _mcpPromise;
 }
 function _mcpRoute(toolConst) {
-  if (toolConst === GCAL_TOOL) return [GCAL_SERVER, "list_events"];
+  if (toolConst === GCAL_TOOL) return [GCAL_SERVER, CAL_PROVIDER === "outlook" ? "outlook_calendar_search" : "list_events"];
   if (toolConst === TODOIST_FIND_TASKS) return [TODOIST_SERVER, "find-tasks"];
   if (toolConst === TODOIST_FIND_BY_DATE) return [TODOIST_SERVER, "find-tasks-by-date"];
   throw new Error("Unknown connector tool: " + toolConst);
@@ -401,7 +419,7 @@ function _normalizeMcp(r) {
 async function callMcp(toolConst, args) {
   const [server, tool] = _mcpRoute(toolConst);
   const mcp = await getMcp();
-  if (!mcp) throw new Error("Live calendar and Todoist data needs connector access. Open this dashboard on claude.ai while signed in, and allow Google Calendar and Todoist for this page.");
+  if (!mcp) throw new Error("Live calendar and Todoist data needs connector access. Open this dashboard on claude.ai while signed in, and allow " + CAL_NAME + " and Todoist for this page.");
   try {
     return _normalizeMcp(await mcp.callTool(server, tool, args));
   } catch (err) {
@@ -422,6 +440,62 @@ async function callMcp(toolConst, args) {
 // =================================================================
 // NEXT ITEMS: short dated bullets; past-dated items hide automatically
 // =================================================================
+// =================================================================
+// TASK APP (tasks.app in firm settings). "todoist" shows live Todoist tasks.
+// "tasklist" and "none" show a note instead: a page cannot read another
+// artifact's database, so Task List tasks stay on the Task List page.
+// Anything else (including an unfilled token) means "todoist", so a
+// dashboard built before this setting behaves exactly as before.
+// =================================================================
+const TASK_APP = (function (v) { return (v === "tasklist" || v === "none") ? v : "todoist"; })("{{TASK_APP}}");
+const TASK_LIST_URL = (function (u) { return /^https:\/\/claude\.ai\/[^\s"'<>]*$/.test(u) ? u : ""; })("{{TASK_LIST_URL}}");
+const TASKS_LIVE = TASK_APP === "todoist";
+document.querySelectorAll(".cal-name").forEach(el => { el.textContent = CAL_NAME; });
+function taskNoteHtml() {
+  if (TASK_APP === "tasklist") {
+    return TASK_LIST_URL
+      ? `<div class="empty-section">Tasks are kept on the firm's <a href="${esc(TASK_LIST_URL)}" target="_blank" rel="noopener">Task List</a>.</div>`
+      : `<div class="empty-section">Tasks are kept on the firm's Task List page.</div>`;
+  }
+  return `<div class="empty-section">No task app. Tasks are not tracked on this dashboard.</div>`;
+}
+// Calendar errors come through the shared bridge, whose message names Todoist.
+function connErrText(m) {
+  if (TASKS_LIVE || typeof m !== "string") return m;
+  return m.replace("calendar and Todoist data", "calendar data").replace(CAL_NAME + " and Todoist", CAL_NAME);
+}
+
+// =================================================================
+// PERSONAL VIEW STATE (see SHARED DATA AND PERSONAL VIEW below)
+// =================================================================
+let ALL_CASES = CASES.slice();
+const VIEW = { hidden: [], pinned: [], showAll: false, followed: null };
+let _weekEvCache = null;
+let _weekTodoRaw = null;
+function isCaseShown(sn) {
+  if (!sn) return true;
+  if (VIEW.showAll || VIEW.pinned.includes(sn)) return true;
+  if (VIEW.hidden.includes(sn)) return false;
+  return VIEW.followed === null || VIEW.followed.includes(sn);
+}
+function sortedForView(list) {
+  const pin = list.filter(c => VIEW.pinned.includes(c.short_name));
+  return pin.concat(list.filter(c => !VIEW.pinned.includes(c.short_name)));
+}
+function cardActionsHtml(c) {
+  const pinned = VIEW.pinned.includes(c.short_name), hidden = VIEW.hidden.includes(c.short_name);
+  return `<span class="card-actions"><button data-act="pin" title="${pinned ? "Unpin" : "Pin: always show, listed first"}">${pinned ? "\u2605" : "\u2606"}</button><button data-act="hide" title="${hidden ? "Show this case again" : "Hide this case from my view"}">${hidden ? "Unhide" : "Hide"}</button></span>`;
+}
+function updateCaseCount() {
+  const shown = ALL_CASES.filter(c => isCaseShown(c.short_name)).length;
+  document.getElementById("case-count").textContent = shown === ALL_CASES.length ? String(shown) : `${shown} of ${ALL_CASES.length}`;
+  const notShown = ALL_CASES.length - ALL_CASES.filter(c => VIEW.pinned.includes(c.short_name) || (!VIEW.hidden.includes(c.short_name) && (VIEW.followed === null || VIEW.followed.includes(c.short_name)))).length;
+  const wrap = document.getElementById("show-all-wrap");
+  wrap.hidden = !(VIEW.followed !== null || VIEW.hidden.length);
+  document.getElementById("show-all").checked = VIEW.showAll;
+  document.getElementById("hidden-count").textContent = notShown ? `(${notShown} hidden)` : "";
+}
+
 function nextItemsHtml(c) {
   const its = c.next_items || [];
   const t0 = new Date(); t0.setHours(0,0,0,0);
@@ -472,23 +546,25 @@ function phaseBadgeClass(c) { return "badge phase-" + (c || "default"); }
 
 const today = new Date();
 document.getElementById("today").textContent = today.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric", year: "numeric" });
-document.getElementById("case-count").textContent = CASES.length;
+updateCaseCount();
 
 // =================================================================
 // RENDER CASE CARDS
 // =================================================================
 const cardsEl = document.getElementById("cards");
+let currentFilter = "all";
 function renderCards(filter) {
-  const visible = CASES.filter(c => {
+  currentFilter = filter;
+  const visible = sortedForView(ALL_CASES).filter(c => isCaseShown(c.short_name)).filter(c => {
     if (filter === "all") return true;
     if (filter === "active") return !["settlement","appeal","prefiling"].includes(c.phase_class);
     return c.phase_class === filter;
   });
   cardsEl.innerHTML = visible.map(c => `
-    <div class="card" data-short="${c.short_name}">
+    <div class="card${VIEW.pinned.includes(c.short_name) ? " pinned" : ""}${VIEW.hidden.includes(c.short_name) || (VIEW.followed !== null && !VIEW.followed.includes(c.short_name) && !VIEW.pinned.includes(c.short_name)) ? " dimmed" : ""}" data-short="${c.short_name}">
       <div class="card-top">
         <div class="caption">${c.caption}</div>
-        <div class="billing">${c.billing_ref}</div>
+        <div class="billing">${c.billing_ref}${cardActionsHtml(c)}</div>
       </div>
       <div class="court">${c.court}</div>
       <div class="row">
@@ -509,7 +585,11 @@ function renderCards(filter) {
   `).join("");
 
   cardsEl.querySelectorAll(".card").forEach(el => {
-    el.addEventListener("click", () => openModal(el.dataset.short));
+    el.addEventListener("click", ev => {
+      const a = ev.target.closest("[data-act]");
+      if (a) { ev.stopPropagation(); togglePref(a.dataset.act, el.dataset.short); return; }
+      openModal(el.dataset.short);
+    });
   });
 }
 renderCards("all");
@@ -551,7 +631,7 @@ let currentCaseName = null;
 let currentTab = "overview";
 
 function openModal(shortName) {
-  const c = CASES.find(x => x.short_name === shortName);
+  const c = ALL_CASES.find(x => x.short_name === shortName);
   if (!c) return;
   currentCaseName = shortName;
   currentTab = "overview";
@@ -714,12 +794,28 @@ function showToast(msg) {
 }
 
 // =================================================================
+// LOCAL CHRONOLOGY AND DOCKET PAGE: the dashboard only points to it
+// (Copy path). Its contents are work product and stay on the firm's computers.
+// =================================================================
+function localViewHtml(c) {
+  const name = "_Docket and Chronology.html";
+  const path = `${OBSIDIAN_VAULT}\\${c.short_name}\\${name}`;
+  return `<div class="modal-section"><h3>Chronology and docket (on your computer)</h3>
+    <div class="doc-list"><div class="doc"><div class="icon md">HTML</div><div class="name">${esc(c.short_name)} \u2014 ${esc(name)}<div style="color:#64748b;font-size:11px">Filterable docket and chronology with source links. Kept in the case folder, not on claude.ai.</div></div><button class="copy" data-path="${esc(path)}">Copy path</button></div></div>
+  </div>`;
+}
+
+// =================================================================
 // Per-case Tasks + Events renderers (called from modal)
 // =================================================================
 async function renderCaseTasks(c) {
+  if (!TASKS_LIVE) {
+    mBody.innerHTML = `<div class="modal-section"><h3>Tasks — ${esc(c.short_name)}</h3>${taskNoteHtml()}</div>`;
+    return;
+  }
   mBody.innerHTML = `<div class="modal-section"><h3>Open Todoist Tasks — ${esc(c.short_name)}</h3>
     <div class="loading">Loading tasks…</div></div>`;
-  const pid = CASE_TODOIST_MAP[c.short_name];
+  const pid = todoistMap[c.short_name];
   if (!pid) {
     mBody.innerHTML = `<div class="modal-section"><h3>Open Todoist Tasks</h3>
       <div class="empty-section">No Todoist project mapped for ${esc(c.short_name)}.</div></div>`;
@@ -841,6 +937,7 @@ async function renderCaseOverview(c) {
         <div class="k">Deadline notes</div><div class="v">${detailBulletsHtml(c.next_deadline)}</div>
       </div>
     </div>
+    ${localViewHtml(c)}
     <div class="modal-section" id="overview-upcoming">
       <h3>Upcoming</h3>
       <div class="overview-split">
@@ -850,7 +947,7 @@ async function renderCaseOverview(c) {
     </div>`;
 
   // Fetch events (cached, shared with top-line) and this case's Todoist tasks in parallel.
-  const pid = CASE_TODOIST_MAP[c.short_name];
+  const pid = TASKS_LIVE ? todoistMap[c.short_name] : null;
   const eventsP = loadAllUpcoming();
   const tasksP = pid ? (async () => {
     const out = [];
@@ -897,7 +994,9 @@ async function renderCaseOverview(c) {
 
   // Top 5 upcoming tasks (soonest due date first, then undated).
   let tasksHtml;
-  if (tasks && tasks.error) {
+  if (!TASKS_LIVE) {
+    tasksHtml = taskNoteHtml();
+  } else if (tasks && tasks.error) {
     tasksHtml = `<div class="empty-section">Couldn't load tasks: ${esc(tasks.error)}</div>`;
   } else if (!pid) {
     tasksHtml = `<div class="empty-section">No Todoist project mapped for this case.</div>`;
@@ -929,9 +1028,10 @@ async function renderCaseOverview(c) {
 // Map short calendar prefixes → case short_name for tagging events.
 // Heuristic: check against case short_name, caption, and a few known tags.
 {{CASE_TAGS}}
+let caseTags = CASE_TAGS;
 function caseFromText(txt) {
   if (!txt) return null;
-  for (const t of CASE_TAGS) {
+  for (const t of caseTags) {
     if (t.patterns.some(p => p.test(txt))) return t.short;
   }
   return null;
@@ -943,7 +1043,7 @@ function shortLabel(sn) {
 }
 
 // =================================================================
-// CALENDAR FETCH (live via Google Calendar — Deadlines + {{USER_CAL_LABEL}})
+// CALENDAR FETCH (live via Google Calendar or Outlook — Deadlines + {{USER_CAL_LABEL}})
 // =================================================================
 // Internal route keys for callMcp(); _mcpRoute() maps them to connector tools.
 const GCAL_TOOL = "gcal.list_events";
@@ -1002,6 +1102,7 @@ function formatDateCell(d, allDay) {
 }
 
 function renderEvents(targetUl, events, maxDaysAhead) {
+  events = (events || []).filter(e => { const t = caseFromText(e.summary + " " + e.description); return !t || isCaseShown(t); });
   if (!events || !events.length) {
     targetUl.innerHTML = '<li class="empty">No events in this window.</li>';
     return 0;
@@ -1020,6 +1121,7 @@ function renderEvents(targetUl, events, maxDaysAhead) {
 }
 
 async function fetchOneCalendarWindow(calendarId, source, daysAhead) {
+  if (CAL_PROVIDER === "outlook") return fetchOutlookWindow(calendarId, source, daysAhead);
   const now = new Date();
   const end = new Date(now.getTime() + daysAhead * 86400000);
   const args = {
@@ -1040,7 +1142,88 @@ async function fetchOneCalendarWindow(calendarId, source, daysAhead) {
     });
     return evs;
   } catch (err) {
-    return { error: err.message || String(err), source };
+    return { error: connErrText(err.message || String(err)), source };
+  }
+}
+
+// ---- Outlook (Microsoft 365 connector, outlook_calendar_search) ----
+// Calendars are named, not IDed: DEADLINES_CAL / USER_CAL hold calendar NAMES;
+// an empty name means the user's default calendar. Results come 25 per page as
+// one JSON object per event, then a final {nextOffset} object when more remain.
+// start/end are {dateTime, timeZone}: a wall-clock time in that zone.
+function _jsonObjects(text) {
+  const out = [];
+  try { const v = JSON.parse(text); return Array.isArray(v) ? v : [v]; } catch (e) {}
+  let depth = 0, inStr = false, esc = false, from = -1;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inStr) { if (esc) esc = false; else if (ch === "\\") esc = true; else if (ch === '"') inStr = false; continue; }
+    if (ch === '"') inStr = true;
+    else if (ch === "{") { if (depth++ === 0) from = i; }
+    else if (ch === "}" && depth > 0 && --depth === 0 && from >= 0) {
+      try { out.push(JSON.parse(text.slice(from, i + 1))); } catch (e) {}
+      from = -1;
+    }
+  }
+  return out;
+}
+function _outlookItems(res) {
+  if (res.isError) throw new Error(res.content?.[0]?.text || "MCP error");
+  const sc = res.structuredContent;
+  if (sc && typeof sc === "object") {
+    for (const k of ["events", "results", "items", "value"]) if (Array.isArray(sc[k])) return sc[k].concat(sc.nextOffset != null ? [{ nextOffset: sc.nextOffset }] : []);
+    if (Array.isArray(sc)) return sc;
+    if (sc.subject || sc.nextOffset != null) return [sc];
+  }
+  const items = [];
+  for (const c of (res.content || [])) if (c && typeof c.text === "string") items.push(..._jsonObjects(c.text));
+  return items;
+}
+function _outlookDate(v, allDay, tz) {
+  if (!v) return null;
+  const m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2}))?)?/);
+  if (!m) return null;
+  if (allDay || !m[4]) return m[1] + "-" + m[2] + "-" + m[3];
+  const base = m[1] + "-" + m[2] + "-" + m[3] + "T" + m[4] + ":" + m[5] + ":" + (m[6] || "00");
+  return /^(UTC|GMT|Etc\/UTC|Coordinated Universal Time)$/i.test(tz || "") ? base + "Z" : base;
+}
+function normalizeOutlookEvent(e) {
+  const allDay = !!e.isAllDay;
+  const start = _outlookDate(e.start?.dateTime, allDay, e.start?.timeZone);
+  const end = _outlookDate(e.end?.dateTime, allDay, e.end?.timeZone);
+  return {
+    id: e.id,
+    summary: e.subject || "(no title)",
+    description: e.summary || e.bodyPreview || "",
+    start, end, allDay,
+    link: e.webLink,
+    startDate: parseGCalDate(start, allDay)
+  };
+}
+async function fetchOutlookWindow(calendarName, source, daysAhead) {
+  const now = new Date();
+  const end = new Date(now.getTime() + daysAhead * 86400000);
+  const evs = [];
+  try {
+    let offset = 0;
+    for (let page = 0; page < 12; page++) {
+      const args = { query: "*", afterDateTime: now.toISOString(), beforeDateTime: end.toISOString(), order: "oldest", limit: 25, offset };
+      if (calendarName) args.calendarName = calendarName;
+      const items = _outlookItems(await callMcp(GCAL_TOOL, args));
+      let next = null;
+      for (const it of items) {
+        if (it && it.nextOffset != null && !it.subject) { next = Number(it.nextOffset); continue; }
+        if (!it || !it.subject || it.isCancelled) continue;
+        const n = normalizeOutlookEvent(it);
+        n.source = source;
+        evs.push(n);
+      }
+      if (next == null || !(next > offset)) break;
+      offset = next;
+    }
+    return evs;
+  } catch (err) {
+    return { error: connErrText(err.message || String(err)), source };
   }
 }
 
@@ -1074,7 +1257,8 @@ async function fetchDeadlinesWindow(daysAhead) {
 async function loadWeekEvents() {
   const ul = document.getElementById("cal-week");
   const countEl = document.getElementById("cal-count");
-  const res = await fetchDeadlinesWindow(7);
+  const res = _weekEvCache || await fetchDeadlinesWindow(7);
+  if (!res.error) _weekEvCache = res;
   if (res.error) {
     ul.innerHTML = `<li class="empty">Couldn't load calendar (${res.error}). Try reloading.</li>`;
     countEl.textContent = "—";
@@ -1082,8 +1266,7 @@ async function loadWeekEvents() {
   }
   // sort by start
   res.sort((a,b) => (a.startDate?.getTime() || 0) - (b.startDate?.getTime() || 0));
-  renderEvents(ul, res, 7);
-  countEl.textContent = res.length;
+  countEl.textContent = renderEvents(ul, res, 7);
 }
 
 // Cache for "all upcoming"
@@ -1105,10 +1288,14 @@ const TODOIST_FIND_TASKS = "todoist.find-tasks";
 
 // Map dashboard case short_name → Todoist project ID
 {{CASE_TODOIST_MAP}}
-const CASE_PROJECT_IDS = Object.values(CASE_TODOIST_MAP);
-const PROJECT_TO_CASE = Object.fromEntries(
-  Object.entries(CASE_TODOIST_MAP).map(([k, v]) => [v, k])
-);
+let todoistMap = CASE_TODOIST_MAP;
+let CASE_PROJECT_IDS = Object.values(todoistMap);
+let PROJECT_TO_CASE = Object.fromEntries(Object.entries(todoistMap).map(([k, v]) => [v, k]));
+function setTodoistMap(m) {
+  todoistMap = m;
+  CASE_PROJECT_IDS = Object.values(m);
+  PROJECT_TO_CASE = Object.fromEntries(Object.entries(m).map(([k, v]) => [v, k]));
+}
 
 function parseMcpResult(res) {
   if (res.isError) throw new Error(res.content?.[0]?.text || "MCP error");
@@ -1157,6 +1344,7 @@ function priorityLabel(p) {
 
 async function fetchTodoistWeek() {
   try {
+    if (_weekTodoRaw) return _weekTodoRaw.filter(t => CASE_PROJECT_IDS.includes(t.projectId) && isCaseShown(PROJECT_TO_CASE[t.projectId]));
     // Fetch overdue + next 7 days. We'll paginate if needed.
     const all = [];
     let cursor = null;
@@ -1174,8 +1362,9 @@ async function fetchTodoistWeek() {
       cursor = raw.nextCursor || null;
       if (all.length > 500) break; // safety cap
     } while (cursor);
-    // Filter to case projects only
-    return all.filter(t => CASE_PROJECT_IDS.includes(t.projectId));
+    _weekTodoRaw = all;
+    // Filter to case projects the viewer sees
+    return all.filter(t => CASE_PROJECT_IDS.includes(t.projectId) && isCaseShown(PROJECT_TO_CASE[t.projectId]));
   } catch (err) {
     return { error: err.message || String(err) };
   }
@@ -1183,7 +1372,7 @@ async function fetchTodoistWeek() {
 
 async function fetchTodoistAllCaseTasks() {
   const results = [];
-  for (const [shortName, pid] of Object.entries(CASE_TODOIST_MAP)) {
+  for (const [shortName, pid] of Object.entries(todoistMap)) {
     try {
       let cursor = null;
       let safety = 0;
@@ -1208,6 +1397,11 @@ async function fetchTodoistAllCaseTasks() {
 async function loadWeekTodos() {
   const body = document.getElementById("todo-body");
   const countEl = document.getElementById("todo-count");
+  if (!TASKS_LIVE) {
+    body.innerHTML = taskNoteHtml();
+    countEl.textContent = "—";
+    return;
+  }
   body.innerHTML = `<div class="loading">Loading Todoist…</div>`;
   const tasks = await fetchTodoistWeek();
   if (tasks.error) {
@@ -1262,7 +1456,7 @@ document.getElementById("see-all-events").addEventListener("click", async () => 
     const tag = caseFromText(e.summary + " " + e.description) || "Uncategorized";
     (groups[tag] = groups[tag] || []).push(e);
   });
-  const order = CASES.map(c => c.short_name).concat(["Uncategorized"]);
+  const order = ALL_CASES.map(c => c.short_name).concat(["Uncategorized"]);
   const html = order.filter(k => groups[k]).map(k => {
     const label = k === "Uncategorized" ? "Uncategorized / Non-case" : k;
     const list = groups[k].map(e => `<li>
@@ -1277,6 +1471,13 @@ document.getElementById("see-all-events").addEventListener("click", async () => 
 
 document.getElementById("see-all-todos").addEventListener("click", async () => {
   mTitle.textContent = "All Case Tasks";
+  if (!TASKS_LIVE) {
+    mSub.innerHTML = "";
+    mTabs.innerHTML = "";
+    mBody.innerHTML = `<div class="modal-section">${taskNoteHtml()}</div>`;
+    modal.classList.add("open");
+    return;
+  }
   mSub.innerHTML = `<span class="badge phase-settlement">Todoist — grouped by case</span>`;
   mTabs.innerHTML = "";
   mBody.innerHTML = `<div class="modal-section"><h3>Loading Todoist…</h3></div>`;
@@ -1292,7 +1493,7 @@ document.getElementById("see-all-todos").addEventListener("click", async () => {
     const k = t._short || "Uncategorized";
     (groups[k] = groups[k] || []).push(t);
   });
-  const order = CASES.map(c => c.short_name);
+  const order = ALL_CASES.map(c => c.short_name);
   const html = order.filter(k => groups[k]).map(k => {
     groups[k].sort((a, b) => {
       const da = a.dueDate ? parseTaskDate(a.dueDate).getTime() : Infinity;
@@ -1315,8 +1516,106 @@ document.getElementById("see-all-todos").addEventListener("click", async () => {
 });
 
 // =================================================================
+// SHARED DATA AND PERSONAL VIEW
+// Case entries live in this page's database (cases/<short_name>), written by
+// each case manager's Claude. Each viewer's followed cases come from
+// follows/<sha256 of their email, lowercased>, and their hide/pin choices are
+// private to them (data/users/<id>/dashboard; browser storage as a fallback).
+// Without the database the page shows the CASES snapshot above, every case.
+// =================================================================
+let _prefsRef = null, _prefsTimer = null;
+function applyPrefs(p) {
+  VIEW.hidden = Array.isArray(p && p.hidden) ? p.hidden.slice() : [];
+  VIEW.pinned = Array.isArray(p && p.pinned) ? p.pinned.slice() : [];
+  VIEW.showAll = !!(p && p.showAll);
+}
+function loadLocalPrefs() {
+  try { const s = JSON.parse(localStorage.getItem("case-dashboard-prefs") || "null"); if (s) applyPrefs(s); } catch (e) {}
+}
+function savePrefs() {
+  const p = { hidden: VIEW.hidden, pinned: VIEW.pinned, showAll: VIEW.showAll };
+  try { localStorage.setItem("case-dashboard-prefs", JSON.stringify(p)); } catch (e) {}
+  if (_prefsRef) {
+    clearTimeout(_prefsTimer);
+    _prefsTimer = setTimeout(() => { _prefsRef.set(p).catch(() => { _prefsRef = null; }); }, 400);
+  }
+}
+function refreshView(panels) {
+  updateCaseCount();
+  renderCards(currentFilter);
+  if (panels) { loadWeekEvents(); loadWeekTodos(); }
+}
+function togglePref(act, sn) {
+  const list = act === "pin" ? VIEW.pinned : VIEW.hidden;
+  const other = act === "pin" ? VIEW.hidden : VIEW.pinned;
+  const i = list.indexOf(sn);
+  if (i >= 0) list.splice(i, 1);
+  else { list.push(sn); const j = other.indexOf(sn); if (j >= 0) other.splice(j, 1); }
+  savePrefs();
+  refreshView(true);
+}
+document.getElementById("show-all").addEventListener("change", e => {
+  VIEW.showAll = e.target.checked;
+  savePrefs();
+  refreshView(true);
+});
+function normalizeCase(c) {
+  const arr = v => Array.isArray(v) ? v : [];
+  return Object.assign({}, c, {
+    clients: arr(c.clients), co_counsel: arr(c.co_counsel), experts: arr(c.experts),
+    defense_counsel: arr(c.defense_counsel), court_procedures_files: arr(c.court_procedures_files),
+    next_items: arr(c.next_items), judge: c.judge || {}
+  });
+}
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+async function startSharedView() {
+  loadLocalPrefs();
+  refreshView(true);
+  for (let i = 0; i < 50 && !(window.claude && typeof window.claude.use === "function"); i++) {
+    await new Promise(r => setTimeout(r, 100));
+  }
+  if (!(window.claude && typeof window.claude.use === "function")) return;
+  let db = null, user = null;
+  try { [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]); } catch (e) {}
+  if (!db) return;
+  if (user) {
+    const me = await user.me();
+    if (me.id) {
+      _prefsRef = db.collection("data/users/" + me.id).doc("dashboard");
+      try { const snap = await _prefsRef.get(); if (snap.exists) applyPrefs(snap.data()); } catch (e) {}
+    }
+    if (me.email) {
+      try {
+        const f = await db.doc("follows/" + await sha256Hex(me.email.trim().toLowerCase())).get();
+        const cases = f.exists ? (f.data() || {}).cases : null;
+        if (Array.isArray(cases)) VIEW.followed = cases;
+      } catch (e) {}
+    }
+  }
+  refreshView(true);
+  db.collection("cases").onSnapshot(snap => {
+    const docs = snap.docs.filter(d => d.exists).map(d => d.data()).filter(c => c && c.short_name);
+    if (!docs.length) return; // database not filled yet: keep the snapshot
+    docs.sort((a, b) => String(a.short_name).localeCompare(String(b.short_name)));
+    ALL_CASES = docs.map(normalizeCase);
+    const tags = docs.filter(c => Array.isArray(c.tag_patterns) && c.tag_patterns.length).map(c => ({
+      short: c.short_name,
+      patterns: c.tag_patterns.map(p => { try { return new RegExp(p, "i"); } catch (e) { return null; } }).filter(Boolean)
+    }));
+    if (tags.length) caseTags = tags;
+    const map = {};
+    docs.forEach(c => { if (c.todoist_project_id) map[c.short_name] = c.todoist_project_id; });
+    if (Object.keys(map).length) setTodoistMap(map);
+    _allEventsCache = null;
+    refreshView(true);
+  }, () => {});
+}
+
+// =================================================================
 // Kick off live data
 // =================================================================
-loadWeekEvents();
-loadWeekTodos();
+startSharedView();
 </script>

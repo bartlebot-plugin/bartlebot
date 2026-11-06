@@ -1,11 +1,13 @@
-# Module: Healthcare Website Tracking (Pixel / CIPA / CMIA)
+# Module: Healthcare Website Tracking (Pixel Privacy Class Actions)
+
+A case-type module for a privacy class action; run the class-representative module after it. The claims vary by state and statute (for example, California's Invasion of Privacy Act and Confidentiality of Medical Information Act, or federal wiretap claims); the attorney supplies the class definition and the limitations period.
 
 For prospects whose claim is that a hospital or provider's website or patient portal sent their activity to Meta, Google, or another third party. Class membership turns on three facts: the person was a patient, used the defendant's web properties while logged into (or with a persistent cookie from) the third party's platform, and did so within the limitations period. Items marked **Verify** call for a document.
 
 ## 1. Relationship with the provider
 
 1. Which of the defendant's hospitals, clinics, or facilities has the person been seen at? First year as a patient.
-2. In the last three years: any specialist visit, diagnostic test, imaging, surgery, or procedure beyond a routine or annual exam? (Record what the person volunteers; the point is that the visit type would appear in web activity. Do not press for detail beyond that.)
+2. In the last three years (or the limitations period the attorney gives): any specialist visit, diagnostic test, imaging, surgery, or procedure beyond a routine or annual exam? (Record what the person volunteers; the point is that the visit type would appear in web activity. Do not press for detail beyond that.)
 3. In-person, telehealth, or both?
 
 ## 2. Use of the public website (not the portal)

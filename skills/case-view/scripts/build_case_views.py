@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
-"""Build the standing Chronology and Docket page in each case folder.
+"""Build the standing Docket and Chronology page in each case folder.
 
 For every case folder in the BartleBot folder (a folder holding 00-master-summary.md,
 including zz_closed/ cases only when named with --case), renders the case's
 tagged 02-chronology.md and 07-procedural-history.md into one self-contained
 HTML page:
 
-    <Case>/views/<Case> - Chronology and Docket.html
+    <Case>/_Docket and Chronology.html   (top level; the underscore sorts it above the numbered files)
 
 The page is the same filterable view the case-view skill builds (both tabs,
 no preset filters), stored locally so privileged material never leaves the
 firm's storage: no claude.ai publish, and no web fonts or other network loads
 (the Google Fonts link in the template is stripped; the page uses system
-fonts). The Markdown files stay the source of truth; the page says the date
-it was built. A page is rewritten only when its data changed.
+fonts). Each entry's source links open the cited file (notes open in Obsidian).
+The Markdown files stay the source of truth; the page says the date it was
+built. A page is rewritten only when its data changed. A page left at an old
+location is reported so it can be removed.
 
 Usage:
   python3 build_case_views.py "<BartleBot folder>"                 # all active cases
@@ -59,7 +61,19 @@ def cases(root, only):
     return out
 
 
-def build(case_dir, name, tpl):
+def vault_name(root):
+    """vault.name from _system/firm-settings.md, else the folder's own name."""
+    try:
+        text = open(os.path.join(root, '_system', 'firm-settings.md'), encoding='utf-8').read()
+        m = re.search(r'^vault:\s*\n\s+name:\s*"?([^"#\n]+?)"?\s*(?:#.*)?$', text, re.M)
+        if m:
+            return m.group(1).strip()
+    except OSError:
+        pass
+    return os.path.basename(os.path.abspath(root))
+
+
+def build(case_dir, name, tpl, vault=''):
     chron, chron_tagged, legend = [], False, {'issues': {}, 'witnesses': {}}
     docket, docket_tagged, files = [], False, []
     cp = os.path.join(case_dir, '02-chronology.md')
@@ -87,18 +101,19 @@ def build(case_dir, name, tpl):
         warnings.append('07-procedural-history.md has no Category column (untagged)')
     view = {
         'case': bv.case_meta(case_dir),
-        'title': 'Chronology and Docket',
+        'title': 'Docket and Chronology',
         'subtitle': 'Standing view of 02-chronology.md and 07-procedural-history.md. '
                     'The Markdown files are the source of truth.',
         'generated': datetime.date.today().isoformat(),
         'sourceFiles': files,
-        'preset': {'dataset': 'chron' if chron else 'docket', 'categories': [], 'issues': [],
+        'preset': {'dataset': 'docket' if docket else 'chron', 'categories': [], 'issues': [],
                    'witnesses': [], 'filedBy': [], 'from': '', 'to': '', 'hot': False,
                    'q': '', 'sort': None},
         'legend': legend, 'chron': chron, 'docket': docket, 'warnings': warnings,
+        'link': {'base': '', 'vault': vault},
     }
     short = view['case'].get('shortName') or name
-    html = tpl.replace('{{PAGE_TITLE}}', f'{short} — Chronology and Docket') \
+    html = tpl.replace('{{PAGE_TITLE}}', f'{short} — Docket and Chronology') \
               .replace('{{VIEW_JSON}}', json.dumps(view, ensure_ascii=False).replace('</', '<\\/'))
     if '{{' in html:
         return None, 'unreplaced template token'
@@ -124,7 +139,7 @@ def same_data(path, view):
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Build each case\'s local Chronology and Docket page.')
+    ap = argparse.ArgumentParser(description='Build each case\'s local Docket and Chronology page.')
     ap.add_argument('root')
     ap.add_argument('--case', action='append')
     a = ap.parse_args()
@@ -137,22 +152,28 @@ def main():
     found = cases(root, set(a.case) if a.case else None)
     if a.case and not found:
         sys.exit(f'Error: no case folder named {a.case}.')
-    summary = {'written': [], 'unchanged': [], 'skipped': {}, 'warnings': {}}
+    vault = vault_name(root)
+    summary = {'written': [], 'unchanged': [], 'skipped': {}, 'warnings': {}, 'old_location': []}
     for name, cdir in found:
-        res, err = build(cdir, name, tpl)
+        res, err = build(cdir, name, tpl, vault)
         if err:
             summary['skipped'][name] = err
             print(f'{name}: skipped ({err})')
             continue
         html, view, nc, nd, warns = res
-        out = os.path.join(cdir, 'views', f'{name} - Chronology and Docket.html')
+        out = os.path.join(cdir, '_Docket and Chronology.html')
+        for old in (os.path.join(cdir, 'views', f'{name} - Chronology and Docket.html'),
+                    os.path.join(cdir, f'{name} - Chronology and Docket.html'),
+                    os.path.join(cdir, '00 Chronology and Docket.html'),
+                    os.path.join(cdir, '_Chronology and Docket.html')):
+            if os.path.exists(old):
+                summary['old_location'].append(os.path.relpath(old, root))
         if warns:
             summary['warnings'][name] = warns
         if same_data(out, view):
             summary['unchanged'].append(name)
             print(f'{name}: unchanged ({nc} chronology, {nd} docket)')
             continue
-        os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, 'w', encoding='utf-8') as fh:
             fh.write(html)
         summary['written'].append(name)

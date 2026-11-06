@@ -79,7 +79,7 @@ python {SKILL_DIR}/scripts/md2docx.py input.md output.docx --keep-numbering
 
 ### Case shells and court templates: `--case-no` and `--title`
 
-When `--reference` is a case shell or one of the court templates — firm copy in `_system/templates/` first, plugin second (conventions §15, template lookup) — (`CA Pleading.dotx`, `CA Declaration.dotx`, `CA Proposed Order.dotx`, `Pleading.dotx`, `Declaration.dotx`, `Proposed Order.dotx`), the case number and document title are content controls data-bound to the core `Subject` and `Title` properties (see `references/word-document-conventions.md` §14). Set them on the command line — the script writes the properties after the transplant and **refuses to produce the file** if any bound control would be left pointing at an empty or bracketed property:
+When `--reference` is a case shell or one of the court templates — firm copy in `_system/templates/` first, plugin second (conventions §15, template lookup) — (`CA Pleading.dotx`, `CA Declaration.dotx`, `CA Proposed Order.dotx`, `Pleading.dotx`, `Declaration.dotx`, `Proposed Order.dotx` — the `CA` set is California's line-numbered pleading paper; the unlined set serves every other court, per the word-templates selection rule), the case number and document title are content controls data-bound to the core `Subject` and `Title` properties (see `references/word-document-conventions.md` §14). Set them on the command line — the script writes the properties after the transplant and **refuses to produce the file** if any bound control would be left pointing at an empty or bracketed property:
 
 ```bash
 python {SKILL_DIR}/scripts/md2docx.py declaration.md "Declaration of Jane Doe.docx" \
@@ -169,7 +169,7 @@ GitHub-style markdown tables are rendered as Word tables with full grid borders,
 | Motion | Filed | Notes |
 |---|---|---|
 | Motion to Remand | 04/07/2023 | Granted 05/08/2023 |
-| Demurrer to SAC | 11/20/2023 | 7 of 10 claims survived |
+| Motion to Dismiss SAC | 11/20/2023 | 7 of 10 claims survived |
 ```
 
 Notes:

@@ -1,15 +1,15 @@
 ---
 name: close-case
-description: Close a case that is over — confirm the dismissal or judgment is final, handle protective-order document returns, draft the termination-of-engagement letter from the firm template, delete future calendar events and Todoist tasks, turn off monitoring, update the case index and dashboard, write the closing entries, and move the folder to zz_closed/. MANDATORY TRIGGERS — close the case, close out, closing checklist, termination of engagement, disengagement letter, archive the case, case is over, dismissal is final, wrap up the case. Every deletion, the letter, and the folder move wait for the attorney's approval.
+description: Close a case that is over — confirm the dismissal or judgment is final, handle protective-order document returns, draft the termination-of-engagement letter from the firm template, delete future calendar events and open tasks (Todoist or the task list), turn off monitoring, update the case index and dashboard, write the closing entries, and move the folder to zz_closed/. MANDATORY TRIGGERS — close the case, close out, closing checklist, termination of engagement, disengagement letter, archive the case, case is over, dismissal is final, wrap up the case. Every deletion, the letter, and the folder move wait for the attorney's approval.
 ---
 
 # Closing a Case
 
-Walks `_system/protocols.md` Section 19 ("Closing a Case") Steps 1–7 in order for one case. Read Section 19 first; it is the governing text and this skill does not restate every rule. Sections 11 and 12 govern the calendar and Todoist confirmation workflows.
+Walks `_system/protocols.md` Section 19 ("Closing a Case") Steps 1–7 in order for one case. Read Section 19 first; it is the governing text and this skill does not restate every rule. Sections 11 and 12 govern the calendar and task confirmation workflows.
 
-**Nothing is deleted, sent, published, or moved on the skill's own initiative.** The skill pauses for the attorney's approval before each deletion (calendar events, Todoist tasks and project, news alerts and scheduled tasks), before the termination letter goes out, and before the folder moves to `zz_closed/`. Present the proposed action as a table, wait for explicit approval, then act, then log.
+**Nothing is deleted, sent, published, or moved on the skill's own initiative.** The skill pauses for the attorney's approval before each deletion (calendar events, tasks and any Todoist project, news alerts and scheduled tasks), before the termination letter goes out, and before the folder moves to `zz_closed/`. Present the proposed action as a table, wait for explicit approval, then act, then log.
 
-Closing begins only when the case is over: the court has signed the dismissal order or final judgment (or, in Texas, the plaintiff has filed a notice of nonsuit, effective on filing), and no appeal, post-judgment motion, or settlement obligation remains open. If Step 1 does not clear, stop and report what is still open.
+Closing begins only when the case is over: a signed dismissal order or final judgment, or the forum's equivalent (e.g., in Texas state court, a notice of nonsuit, effective on filing), has ended the case, and no appeal, post-judgment motion, or settlement obligation remains open. If Step 1 does not clear, stop and report what is still open.
 
 ## Team Mode
 
@@ -17,19 +17,19 @@ When `_system/firm-settings.md` sets `team.mode: team`, run the team-mode skill'
 
 ## Inputs
 
-- The case short name (the folder name under ``).
-- Read `00-master-summary.md`, `06-deadlines-and-tasks.md`, `07-procedural-history.md`, `05-discovery-status.md`, `08-contacts.md`, and the `settlement/` and `_control/` folders. Read `docket/` for the dismissal order, judgment, or notice of nonsuit.
+- The case short name (the folder name under the BartleBot folder).
+- Read `00-master-summary.md`, `06-deadlines-and-tasks.md`, `07-procedural-history.md`, `05-discovery-status.md`, `08-contacts.md`, and the `settlement/` and `engagement/` folders. Read `docket/` for the dismissal order, judgment, or the forum's equivalent (e.g., a notice of nonsuit).
 - The closing log. Keep a running "Closing — [date]" entry in `06-deadlines-and-tasks.md` and add to it after every step, so an interrupted close can be resumed from the log.
 
 ## Step 1: Confirm the case is over
 
-Check each item in Section 19 Step 1 and show the result as a table (item, evidence, file path, status). The signed dismissal order, judgment, or file-stamped notice of nonsuit must be in `docket/`; name the file. State the date each post-judgment deadline ran or was waived, with the rule or settlement clause. List every settlement obligation and where its performance is recorded. Trust disbursement and the billing-system project are handled by accounting outside this system: record the date accounting confirmed disbursement, or `{disbursement not yet confirmed}`; do not perform either step.
+Check each item in Section 19 Step 1 and show the result as a table (item, evidence, file path, status). The signed dismissal order, judgment, or forum equivalent (e.g., a file-stamped notice of nonsuit) must be in `docket/`; name the file. State the date each post-judgment deadline ran or was waived, with the rule or settlement clause. List every settlement obligation and where its performance is recorded. Trust disbursement and the billing-system project are handled by accounting outside this system: record the date accounting confirmed disbursement, or `{disbursement not yet confirmed}`; do not perform either step.
 
 Anything unverified is a `{placeholder}` in the table, not a guess. **PAUSE** if any item is open; closing continues only on the attorney's instruction.
 
 ## Step 2: Protective orders, confidentiality agreements, and produced documents
 
-1. Search `docket/`, `discovery/`, `settlement/`, and `_control/` for every protective order, confidentiality stipulation, clawback or ESI order, and settlement clause that addresses the handling of documents at the end of the case. Read each one; do not rely on the chronology's description.
+1. Search `docket/`, `discovery/`, `settlement/`, and `engagement/` for every protective order, confidentiality stipulation, clawback or ESI order, and settlement clause that addresses the handling of documents at the end of the case. Read each one; do not rely on the chronology's description.
 2. For each, record in `05-discovery-status.md` what it requires: return or destruction, the deadline, whether certification is required, and whether counsel may keep an archival copy of pleadings and work product. Cite the paragraph.
 3. **Material we received.** List every designated document and every holder — the firm, experts, vendors, co-counsel — from `05-discovery-status.md`, `03-witness-summaries.md`, and `08-contacts.md`. Propose the return-or-destroy actions and the certification letter; draft the certification when the order requires one.
 4. **Material we produced.** If the order allows it, draft the letter to opposing counsel requesting return or destruction of the client's produced documents (letterhead, convert-to-word skill, conventions Part B).
@@ -50,10 +50,15 @@ Draft from `Termination of Engagement Letter.dotx` — the firm's copy in `_syst
 
 Deliver the draft to `correspondence/` and give its full path. **PAUSE.** The attorney reviews and sends the letter. Once sent, log it in the case's Mailing Log and the closing log.
 
-## Step 4: Calendar, Todoist, and monitoring
+## Step 4: Calendar, tasks, and monitoring
 
 1. **Calendar.** List every future event for the case on every calendar named in Section 11, using the case's calendar nickname and tags: date, title, calendar, event ID. Present the table with Action = `DELETE` for each. **PAUSE** for approval, then delete the approved events. Past events stay (Section 11). Log each deletion with its event ID in the closing log.
-2. **Todoist.** List every open task in the case project (title, due date, priority, task ID). **PAUSE** for approval, then delete the approved tasks and archive the project. Remove the project's row from the Section 12 table in `_system/protocols.md` and record the closing date beside the case in the case-index Closed row (Step 5).
+2. **Tasks** (per `tasks.app` in `_system/firm-settings.md`). List every open task for the case (title, due date, priority, task ID), then **PAUSE** for approval.
+   - **Todoist:** the open tasks in the case project. Delete the approved tasks and archive the project. Remove the project's row from the Section 12 table in `_system/protocols.md`.
+   - **Task List:** the task-list skill's Find (`case` = the case folder, `status` open). Delete the approved documents in one batch, per that skill.
+   - **`none`:** nothing to list or delete; say so in the closing log.
+
+   Record the closing date beside the case in the case-index Closed row (Step 5).
 3. **Monitoring.** Identify every alert, scheduled task, and saved search set up for the case — the Google News alerts `/bartlebot:open-case` suggested, any scheduled task (a weekly docket check, for example), and any other monitor named in `00-master-summary.md` or the closing log. Present the list. **PAUSE** for approval, then turn off or delete the ones the attorney approves; where the skill has no tool for an alert (Google Alerts, for example), give the attorney the exact steps instead.
 4. In `06-deadlines-and-tasks.md`, strike completed or vacated entries with `~~strikethrough~~`; do not delete rows (Section 11).
 
@@ -76,11 +81,11 @@ Flag for the attorney whether to add the result to the firm website. Before anyt
 
 ## Report
 
-End with: the Step 1 table; what was returned, destroyed, or certified under Step 2; the letter's path and send status; the calendar events, Todoist tasks, and monitors deleted (IDs); the case-index and dashboard status; the website flag; the new folder path; and every `{placeholder}` still open. Full Windows path of the letter in a code block.
+End with: the Step 1 table; what was returned, destroyed, or certified under Step 2; the letter's path and send status; the calendar events, tasks, and monitors deleted (IDs); the case-index and dashboard status; the website flag; the new folder path; and every `{placeholder}` still open. Full Windows path of the letter in a code block.
 
 ## Integration
 
-- `/bartlebot:open-case` sets up what this skill takes down: the Todoist project, calendar deadlines, and news alerts. Its summary in `00-master-summary.md` and the Section 12 table are the inventory to work from.
+- `/bartlebot:open-case` sets up what this skill takes down: the case's tasks (and Todoist project), calendar deadlines, and news alerts. Its summary in `00-master-summary.md` and the Section 12 table are the inventory to work from.
 - `bartlebot:convert-to-word` and its `word-document-conventions.md` (§24 date control, Part B letterheads, Part C XML editing) govern the letters in Steps 2 and 3.
 - `bartlebot:case-dashboard` / `/bartlebot:case-dashboard` rebuilds the dashboard in Step 5.
 - `_system/protocols.md` Sections 11, 12, and 19 control; where this skill and the protocols differ, the protocols win.

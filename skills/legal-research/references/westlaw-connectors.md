@@ -90,6 +90,8 @@ sy,di("class certif!") & "no-poach" & antitrust
 sy,di("summary judgment") & "no-hire" & "sherman act"
 ```
 
+Procedural terms vary by forum; include the forum's term alongside the federal one (e.g., `demurrer` in California state court, `"special exception"` or `"rule 91a"` in Texas state court). Run the search in the forum's jurisdiction (the state's courts plus the federal courts sitting there) before going national.
+
 ### Citation Format for Requesting Cases
 
 When asking the user to pull specific cases from Westlaw, format citations for direct input:

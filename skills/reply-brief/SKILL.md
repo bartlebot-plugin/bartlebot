@@ -117,7 +117,7 @@ Shared brief-writing references live at the plugin root in `references/brief-wri
 - **`brief-writing-conventions.md`** — firm-wide voice, structure, and citation conventions; apply to every brief. Where this file and the conventions differ, the conventions control.
 - **`gold-standard-exemplars.md`** — counsel-edited paragraphs that exemplify the conventions
 - **`brief-review-checklist.md`** — the section-by-section review questions the critics and the QC pass apply
-- **`basic_citation_formats.pdf`** — California Style Manual and Bluebook comparison chart
+- **`basic_citation_formats.pdf`** — Bluebook and California Style Manual comparison chart (for California state-court filings; other states' manuals are not covered)
 
 This skill's own `references/` directory holds the **model brief** (`reply_example.pdf`) demonstrating "fight on your own ground" technique.
 

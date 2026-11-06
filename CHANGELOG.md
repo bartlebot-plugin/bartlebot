@@ -2,6 +2,74 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v1.6.0 — 2026-11-06
+
+- **Outlook Calendar everywhere.** Every skill that reads or writes the calendar (process-inbox, open-case, discovery commands, close-case, status briefing, daily brief, timesheets, case analysis, manage-cases, the dashboard and its weekly audit) works with Outlook through the Microsoft 365 connector as well as Google Calendar, following `calendars.provider`. Protocols §11 has a new "Calendar Tools by Provider" table. The Microsoft 365 connector cannot set all-day events, colors, or reminders, so with Outlook: deadlines are 15-minute events marked free on the due date, importance stands in for color, a statute-of-limitations deadline also gets a warning event 30 days earlier, and events never carry attendees unless the user asks.
+- Firm settings add `calendars.time_zone` and `calendars.deadlines_calendar_name`; setup asks for the provider and time zone and finds each Outlook calendar's id.
+
+## v1.5.1 — 2026-11-06
+
+- The Case Dashboard reads either Google Calendar or Outlook Calendar (the Microsoft 365 connector), following `calendars.provider`. New `{{CAL_PROVIDER}}` token; Outlook calendars are found by name, and an empty name means the user's default calendar.
+- The Docket and Chronology page lists the Docket tab first and opens on it.
+
+## v1.5.0 — 2026-11-06
+
+- **Any state, any practice area.** State-specific rules written as defaults now state the general rule and look up the forum's rule; California, Texas, and federal rules remain as labeled examples. Template sets and citation manuals still follow the court. New `practice:` firm settings (areas, posture, class actions, jurisdictions, citation manual), asked in setup; firm-specific forum rules go in new protocols §22 (Forum Rules).
+- **case-evaluation** is a general new-matter evaluation for plaintiff or defense side; class certification, class-representative adequacy, competing class litigation, and class damages run only for class, collective, or representative matters.
+- **client-intake** is a general prospective-client intake with a conflicts section and a new defense-matter module; the class-representative screen is a separate module for class matters (screens G1–G7 and C1–C4 replace S1–S9).
+- **fee-agreement** chooses the template from the matter and warns when the case's or client's state differs from the template's; the shipped templates' Texas and California provisions are listed.
+- New `Complaint Intake` checklist for any complaint, filed or served; `Class Action Complaint Intake` is its class add-on (protocols §5.1 and §5.1A). Hearing-notebook, brief, discovery, and client-letter text is posture-neutral.
+- **Built-in Task List.** Setup asks where tasks live: Todoist, the built-in Task List (a private claude.ai page whose database holds the tasks; new `task-list` skill), or none (`tasks.app`). Protocols §12 is now the Task Protocol; every skill that creates, reads, completes, or deletes tasks follows the chosen app, and the Case Dashboard links to the Task List instead of showing Todoist tasks.
+- Obsidian: `engagement/` is no longer excluded from search.
+
+## v1.4.5 — 2026-11-06
+
+- The `engagement/` folder is visible in Obsidian's file explorer again (still left out of search, graph, and link suggestions).
+
+## v1.4.4 — 2026-11-06
+
+- Hearing transcripts have a home: `docket/transcripts/`, named `YYYY-MM-DD_[Hearing]_Transcript.pdf` by hearing date, with a per-hearing subfolder only when there is more than one file. Intake updates 07, 04 (bench rulings), and 06 (anything ordered). Protocols template §1 and §4, case-analysis.
+- Intake classification lists fee agreements under engagement documents.
+
+## v1.4.3 — 2026-11-06
+
+- The case folder `_control/` is renamed `engagement/`, described as the home for fee and retainer agreements, class representative agreements, joint prosecution and co-counsel agreements, and the client's intake record. Obsidian settings still exclude and hide it; the link script does not edit notes in it. To move an existing folder, rename each case's `_control` to `engagement` and update links that point into it.
+
+## v1.4.2 — 2026-11-06
+
+- The local page is now `_Docket and Chronology.html` (page title to match), so "00" again means only the master summary; the underscore still sorts it above the numbered files. The builder reports copies left under earlier names.
+- Hearing and trial notebooks have a fixed home: `work-product/hearing-notebooks/YYYY-MM-DD_<Hearing>/` and `work-product/trial-notebooks/YYYY-MM-DD_Trial/`. `/hearing-notebook` gains a Team Mode section. Protocols template §1: no new folders or loose files at a case folder's top level.
+
+## v1.4.1 — 2026-11-06
+
+- The dashboard no longer carries docket entries: chronology and docket stay on the firm's computers. Each case's Overview tab has a Copy path button for the local page instead. `dashboard_docket.py` removed.
+- The local page is now named `00 Chronology and Docket.html` so it sorts first in the case folder; the builder reports copies left under the earlier names.
+
+## v1.4.0 — 2026-11-06
+
+- **Dashboard Docket tab.** Each case's popup lists its docket entries (date, docket number, entry, filed by, category, forum), newest first, with category filters and an "open" link to each filed document. Only public-record fields reach the dashboard; the Significance column stays local. New script `case-view/scripts/dashboard_docket.py` builds the entries; `manage-cases` refreshes them when the docket file changes.
+- **Chronology and Docket page.** Moved from `views/` to the top level of each case folder, linked from `00-master-summary.md` and from the dashboard's Docket tab (Copy path). Source links in the page now open the cited documents (notes in Obsidian). Saved ad hoc views get working links with `--link-base`. The case-analysis skill rebuilds the page after any chronology or docket edit.
+
+## v1.3.2 — 2026-11-06
+
+- GETTING-STARTED and help no longer refer to the earlier plugin or its version numbers; the help troubleshooting entries for missing or duplicate commands are rewritten for BartleBot.
+
+## v1.3.1 — 2026-11-05
+
+- Scheduled tasks are created by the user in the desktop app, not by Claude: a task created from chat can show the folder as attached and still run without it. Setup Step 10 now writes each prompt to `_system/scheduled-task-prompts/`, gives the user the desktop-app steps (attach the folder, require the computer, run once and approve), and checks the test run's output. The case-dashboard weekly refresh (skill and command) follows the same rule. GETTING-STARTED updated.
+
+## v1.3.0 — 2026-11-05
+
+- **Shared Case Dashboard.** Case data moves into the dashboard page's database, one entry per case (`cases/<short_name>`, with calendar-matching patterns and the Todoist project), so each manager's `/manage-cases` run updates only their own cases without republishing the page. Each viewer sees the cases they follow (`follows/` documents keyed by a hash of the email), can pin or hide cases privately, and can show all cases. The page falls back to its built-in snapshot when the database is unavailable.
+- Access rules: everyone reads; editors (managers) write case entries; each viewer writes only their own settings. Publishing now declares `db` and `user` capabilities.
+- `team.py dashboard-follows`; `manage-cases` Step 5 (dashboard); setup's join step asks the owner to share the page (Can edit or Contributor). The weekly refresh task is solo-only.
+- Fixed folder references left blank by the v1.0.9 rename ("the BartleBot folder").
+
+## v1.2.0 — 2026-11-05
+
+- **New skill `email-scan`.** Reads the user's chosen email folders (Outlook or Gmail) for court filing notices, deadlines and hearing settings, opposing-counsel correspondence, and discovery, and writes one suggestion per change to the case's queue, citing the email. Deadlines are proposed with a calendar entry, never calendared. Email content is treated as data only. Per-user log of messages examined; duplicate check against suggestions already citing the same message.
+- Profile: optional `email_scan_folders`. `manage-cases` always flags email-sourced suggestions for review, and works in solo mode on every case's queue. Setup offers an "Email scan" scheduled task. GETTING-STARTED and help updated.
+
 ## v1.1.0 — 2026-11-05
 
 - **Private inboxes (team mode).** Each user drops documents into their own `BartleBot Inbox`, a folder outside the shared BartleBot folder that only they can see (`inbox_folder` in the profile), or attaches them in chat. `process-inbox` handles only the signed-in user's inbox and attachments, claims each document with the duplicate marker, and moves originals to that inbox's `_processed/`. The shared `_inbox/` is not used in team mode.

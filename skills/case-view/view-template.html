@@ -233,6 +233,8 @@
   @media (prefers-reduced-motion: no-preference) {
     .chip, .tab, .btn { transition: background-color .12s ease, color .12s ease; }
   }
+.srclink { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+.srclink:hover { text-decoration-color: currentColor; }
 </style>
 
 <div class="page">
@@ -272,9 +274,32 @@ const CATS = ["pleading","dispositive","class-cert","discovery","discovery-motio
 const CAT_LABEL = {"pleading":"Pleadings","dispositive":"Dispositive motions","class-cert":"Class certification","discovery":"Discovery","discovery-motion":"Discovery motions","settlement":"Settlement","scheduling":"Scheduling","venue":"Venue / forum","trial":"Trial","appeal":"Appeal","admin":"Administrative"};
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-// Minimal inline markdown: **bold**, *italic*, `code`. Everything else is escaped text.
+// Source links. VIEW.link is set for pages saved in the case folder: {base, vault}.
+// base is the path from the page to the case folder ("" at the case root,
+// "../" for work-product/). Notes (.md) open in Obsidian; other files open
+// directly. Without VIEW.link (a page published to claude.ai), a link shows
+// as its text only.
+function _caseRelative(path) {
+  const parts = [];
+  for (const seg of (VIEW.case.shortName + "/" + path).split("/")) {
+    if (seg === "..") parts.pop(); else if (seg && seg !== ".") parts.push(seg);
+  }
+  return parts.join("/");
+}
+function linkHtml(text, rawPath) {
+  let path = rawPath.replace(/&amp;/g, "&").replace(/^&lt;|&gt;$/g, "").trim();
+  try { path = decodeURI(path); } catch (e) {}
+  if (!VIEW.link) return text;
+  let href;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(path)) href = path;
+  else if (/\.md$/i.test(path) && VIEW.link.vault) href = "obsidian://open?vault=" + encodeURIComponent(VIEW.link.vault) + "&file=" + encodeURIComponent(_caseRelative(path));
+  else href = (VIEW.link.base || "") + encodeURI(path);
+  return `<a class="srclink" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(path)}">${text}</a>`;
+}
+// Minimal inline markdown: **bold**, *italic*, `code`, [links](path). Everything else is escaped text.
 function md(s) {
   let t = esc(s);
+  t = t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, txt, p) => linkHtml(txt, p));
   t = t.replace(/`([^`]+)`/g, "<code>$1</code>");
   t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   t = t.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>");
@@ -299,7 +324,7 @@ const sortKey = d => { const m = /(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/.exec(d); re
 
 // ---------- state ----------
 const state = {
-  ds: VIEW.chron?.length && !(VIEW.preset?.dataset === "docket") ? "chron" : "docket",
+  ds: VIEW.docket?.length && !(VIEW.preset?.dataset === "chron") ? "docket" : "chron",
   q: "", cats: new Set(), issues: new Set(), witnesses: new Set(), filedBy: new Set(), forum: new Set(),
   from: "", to: "", hot: false, sort: {chron: "asc", docket: "desc"}, open: false,
 };
@@ -356,7 +381,7 @@ function renderTabs() {
   const t = document.getElementById("tabs");
   const both = (VIEW.chron||[]).length && (VIEW.docket||[]).length;
   if (!both) { t.hidden = true; return; }
-  t.innerHTML = [["chron","Chronology",VIEW.chron.length],["docket","Docket",VIEW.docket.length]].map(([k,l,n]) =>
+  t.innerHTML = [["docket","Docket",VIEW.docket.length],["chron","Chronology",VIEW.chron.length]].map(([k,l,n]) =>
     `<button class="tab" role="tab" data-ds="${k}" aria-selected="${state.ds===k}">${l}<span class="n">${n}</span></button>`).join("");
   t.querySelectorAll(".tab").forEach(b => b.onclick = () => { state.ds = b.dataset.ds; render(); });
 }

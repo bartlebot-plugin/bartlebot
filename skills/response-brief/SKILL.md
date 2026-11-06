@@ -89,7 +89,7 @@ The "Standard of Review" section (see Document Structure below) is where the dec
 
 #### 2. Statement of Facts (Level 1 "#" Heading) --- *include when appropriate*
 - **Include** when the facts are complex, disputed, or need to be established as a coherent narrative before the argument (e.g., summary judgment oppositions, responses involving extensive record evidence, cases with a complicated procedural history).
-- **Omit** when page limits are tight and the relevant facts can be more efficiently woven into each argument section (e.g., demurrer oppositions where the "facts" are complaint allegations that naturally pair with specific claims). When omitting, ensure each argument section establishes the necessary factual foundation before applying the law.
+- **Omit** when page limits are tight and the relevant facts can be more efficiently woven into each argument section (e.g., oppositions to a motion to dismiss or demurrer, where the "facts" are complaint allegations that naturally pair with specific claims). When omitting, ensure each argument section establishes the necessary factual foundation before applying the law.
 - When included: present facts most favorable to our position. If opposing summary judgment, emphasize disputes and inconsistencies. Keep the tone focused and straightforward.
 
 #### 3. Standard of Review (Level 1 "#" Heading: "Standard of Review")
@@ -107,7 +107,7 @@ The "Standard of Review" section (see Document Structure below) is where the dec
 - Level 2 "##" headings for each major argument point
 - **Lead with affirmative framing**: Begin each major argument section by explaining why the Court should rule for us --- not by summarizing or restating the opponent's argument
   - **WRONG**: "Defendants argue that Plaintiffs have not pled that specific medical information was shared. This argument fails."
-  - **RIGHT**: "The Court should overrule Defendants' demurrer to Plaintiffs' CMIA claim because Plaintiffs have pled that their medical information was disclosed without authorization."
+  - **RIGHT**: "The Court should deny Defendants' motion to dismiss Plaintiffs' medical-privacy claim because Plaintiffs have pled that their medical information was disclosed without authorization."
 - **Flow**: State why the Court should rule for us → cite and apply authority → address opponent's specific errors → conclude
 - **Be Comprehensive**: Address each opponent argument --- cross-check against pre-draft inventory
 
@@ -171,7 +171,7 @@ The per-section drafting patterns for this brief type live in this skill's `refe
 ### Citation Completeness
 - [ ] Every reference to a docket entry includes a citation (or {cite} placeholder)
 - [ ] Every reference to a published opinion includes a citation (or {cite} placeholder)
-- [ ] Case parentheticals follow the governing manual: square brackets in California Style Manual briefs, parentheses in Bluebook briefs
+- [ ] Case parentheticals follow the governing manual: parentheses in Bluebook briefs; square brackets in California Style Manual briefs; another state's manual's form where it governs
 
 ### Pre-Submission Editing Pass
 Before presenting any draft section, perform the following editing pass:
@@ -187,7 +187,7 @@ Shared brief-writing references live at the plugin root in `references/brief-wri
 - **`brief-writing-conventions.md`** — firm-wide voice, structure, and citation conventions; apply to every brief. Where this file and the conventions differ, the conventions control.
 - **`gold-standard-exemplars.md`** — counsel-edited paragraphs that exemplify the conventions
 - **`brief-review-checklist.md`** — the section-by-section review questions the critics and the QC pass apply
-- **`basic_citation_formats.pdf`** — California Style Manual and Bluebook comparison chart
+- **`basic_citation_formats.pdf`** — Bluebook and California Style Manual comparison chart (for California state-court filings; other states' manuals are not covered)
 
 This skill's own `references/` directory holds the **model brief** (`response_example.pdf`) demonstrating proper defensive-with-offensive positioning.
 

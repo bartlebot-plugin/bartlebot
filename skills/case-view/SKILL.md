@@ -40,7 +40,7 @@ If the requested file has no tag columns (a case created before §17), stop and 
 
 ## Standing case views (stored locally)
 
-Each case folder also keeps a standing, unfiltered page: `views/<Case> - Chronology and Docket.html` (both tabs, all filters live). It is built by `scripts/build_case_views.py` (runtime copy `_system/scripts/case-view/`), never published to claude.ai, and loads nothing from the network (the template's web-font link is stripped; system fonts are used), so privileged material stays in the firm's storage (11/4/2026). The page shows the date it was built and is rewritten only when its data changed.
+Each case folder also keeps a standing, unfiltered page at its top level: `_Docket and Chronology.html` (the underscore sorts it above the numbered files) (both tabs, opening on the Docket tab; all filters live; source links clickable: documents open directly, notes open in Obsidian). `00-master-summary.md` links to it just below its first heading, and the Case Dashboard's Overview tab copies its path. Nothing from it is copied to the dashboard. It is built by `scripts/build_case_views.py` (runtime copy `_system/scripts/case-view/`), never published to claude.ai, and loads nothing from the network (the template's web-font link is stripped; system fonts are used), so privileged material stays in the firm's storage (11/4/2026). The page shows the date it was built and is rewritten only when its data changed.
 
 Rebuild a case's page after any edit to its `02-chronology.md` or `07-procedural-history.md`:
 
@@ -48,7 +48,9 @@ Rebuild a case's page after any edit to its `02-chronology.md` or `07-procedural
 python3 "<BartleBot folder>/_system/scripts/case-view/build_case_views.py" "<BartleBot folder>" --case <Case-Folder>
 ```
 
-Without `--case` it rebuilds every active case; the weekly link-check run does that. Never hand-edit the page. Ad hoc filtered views (the procedure above) are unchanged; when the request concerns privileged material and the user has not asked for a claude.ai page, save the filtered view locally under `work-product/` (below) instead of publishing it.
+Without `--case` it rebuilds every active case; the weekly link-check run does that. Never hand-edit the page. Ad hoc filtered views (the procedure above) are unchanged; when the request concerns privileged material and the user has not asked for a claude.ai page, save the filtered view locally under `work-product/` (below) instead of publishing it, built with `--link-base ../ --vault "<vault.name>"` so its source links work. A view published to claude.ai omits `--link-base`; its links show as text.
+
+The builder reports any page still at an old location (`views/<Case> - Chronology and Docket.html`, or `<Case> - Chronology and Docket.html`, `00 Chronology and Docket.html`, or `_Chronology and Docket.html` at the case's top level); move it to `_to_delete/` in the BartleBot folder.
 
 ## Saving a copy
 
@@ -69,7 +71,7 @@ Only when asked. Save to `[Case]/work-product/YYYY-MM-DD_view_<slug>.html`. Neve
 - Both datasets ship in the page when both files exist; the tab bar switches between them. The preset only sets the starting state; `--start chron|docket` picks the opening tab when the preset filters one dataset but the reader should land on the other.
 - Filed By is normalized to `Plaintiffs` / `Defendants` / `Court` / `Joint` / `Third Party` by `party_group()`; a two-party case that names the parties (Acme, Roe) keeps the names.
 - Filters are additive within a group (any of the selected categories) and intersecting across groups.
-- Cell text supports the inline Markdown the case files actually use (`**bold**`, `*italic*`, `` `code` ``); a relative link `[text](path)` renders as its text alone (the page cannot open vault files); everything else is escaped. Placeholders like `{verify}` render as plain text so they stay visible.
+- Cell text supports the inline Markdown the case files actually use (`**bold**`, `*italic*`, `` `code` ``, `[text](path)`); everything else is escaped. A link becomes clickable when the view data carries `link: {base, vault}` (paths in the case files are relative to the case folder; `base` is the page's path back to it; `.md` targets open through `obsidian://`); without `link` it renders as its text alone. Placeholders like `{verify}` render as plain text so they stay visible.
 - `**[HOT]**` in the Event cell becomes a HOT badge and a left rule; it is stripped from the text.
 - Print stylesheet hides the rail; the page prints as a clean chronology.
 - Category colors are one muted family — semantic, not decorative; add a `--c-<slug>` token in both theme blocks if the vocabulary ever grows.
@@ -79,4 +81,4 @@ Only when asked. Save to `[Case]/work-product/YYYY-MM-DD_view_<slug>.html`. Neve
 - Generating a view from an untagged file and calling it filtered.
 - Fuzzy-matching a witness name to a slug ("Smith" → `smithson`). Ask.
 - Hand-editing the HTML to "fix" an entry. Fix the Markdown row, regenerate.
-- Publishing a standing view to claude.ai, or keeping one anywhere but `views/` in the case folder. The standing page is local and rebuilt by script; it never drifts because it is regenerated from the Markdown.
+- Publishing a standing view to claude.ai, or keeping one anywhere but the top level of the case folder. The standing page is local and rebuilt by script; it never drifts because it is regenerated from the Markdown.

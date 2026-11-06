@@ -168,10 +168,10 @@ Apply highlights in five categories, using distinct colors for each:
 | Category | Color | What to Highlight |
 |----------|-------|-------------------|
 | **Passages cited by both sides** | **Yellow** | The specific language from the opinion that either party quotes or closely paraphrases in their briefing. Search the briefs to identify exactly which sentences or phrases are cited. |
-| **Procedural posture** | **Green** | The key language establishing how the case reached the deciding court — e.g., appeal from summary judgment, review of demurrer, interlocutory appeal of class certification order. Include the standard of review if stated. |
+| **Procedural posture** | **Green** | The key language establishing how the case reached the deciding court — e.g., appeal from summary judgment, review of an order granting a motion to dismiss (or sustaining a demurrer), interlocutory appeal of a class certification order. Include the standard of review if stated. |
 | **Key comparable/distinguishable facts** | **Blue** | Facts that make this case factually similar to or different from the current case. Focus on the facts the parties will argue about by analogy or distinction. |
 | **Holdings** | **Orange** | The court's statements of its legal holdings — the rules of law the case establishes or applies. Focus on the operative holding language, not dicta. |
-| **Rulings on relevant issues** | **Pink** | The court's actual ruling and disposition on the issues relevant to the current litigation — e.g., "affirmed the order granting class certification," "reversed the dismissal of the CMIA claim." |
+| **Rulings on relevant issues** | **Pink** | The court's actual ruling and disposition on the issues relevant to the current litigation — e.g., "affirmed the order granting class certification," "reversed the dismissal of the medical-privacy claim." |
 
 ### Highlighting Process
 

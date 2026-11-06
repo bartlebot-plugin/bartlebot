@@ -1,6 +1,6 @@
-# Module: General Claim (Property Loss, Consumer, Employment, Other Individual Claims)
+# Module: General Claim (Property Loss, Consumer, Contract, Employment, Other Claims)
 
-For prospects whose claim does not fit a tracking or privacy module — a fire or property loss, a consumer transaction, an employment matter, or any other individual or putative-class claim. Membership and proof turn on the transaction or event itself. Items marked **Verify** call for a document.
+For plaintiff-side prospects whose claim does not fit a more specific module — a fire or property loss, a consumer transaction, a contract dispute, an employment matter, or any other claim, individual or putative class. Proof (and, in a class matter, membership) turns on the transaction or event itself. On the class track, run the class-representative module after this one. A prospect who is being sued uses the defense-matter module instead. Items marked **Verify** call for a document.
 
 ## 1. The event or transaction
 
@@ -17,7 +17,7 @@ For prospects whose claim does not fit a tracking or privacy module — a fire o
 
 ## 3. Damages
 
-8. What was lost or harmed, in categories: real property, contents or personal property, business or income loss, medical or other expense, time. Approximate amounts if known; note what documentation exists.
+8. What was lost or harmed, in categories: real property, contents or personal property, business or income loss, medical or other expense, time. Approximate amounts if known; note what documentation exists. (Expands core item 25.)
 9. Anything of unusual value (art, collections, landscaping, equipment) that a standard valuation would miss.
 
 ## 4. Witnesses
@@ -37,4 +37,4 @@ For prospects whose claim does not fit a tracking or privacy module — a fire o
 
 - The person's own timeline puts the claim outside the limitations period as the attorney has described it → report before continuing.
 - A release, settlement, or full insurance recovery with subrogation that may bar the claim → obtain the document.
-- Arbitration clause or class waiver in a contract with the defendant → obtain the contract.
+- Arbitration clause (or, on the class track, a class-action waiver) in a contract with the defendant → obtain the contract.

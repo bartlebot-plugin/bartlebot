@@ -21,6 +21,8 @@ argument. Runtime copy: <BartleBot folder>/_system/scripts/team.py.
   intake-done  ROOT --sha SHA --dest DEST        -> record where the document was filed
   sha256       PATH
   problems     ROOT                              -> sync conflicts, FAILED runs, roster issues
+  dashboard-follows ROOT                         -> {"<sha256 of email>": {"cases": [...]}} for the
+                                                    shared dashboard's follows/ documents (JSON)
 
 Exit codes: 0 ok, 2 no profile for that email, 3 already seen, 4 bad input.
 """
@@ -524,6 +526,16 @@ def cmd_problems(a):
     print("\n".join("- " + o for o in out) if out else "- None.")
 
 
+def cmd_dashboard_follows(a):
+    """Followed cases per user, keyed by the SHA-256 of the lowercased email (no emails stored)."""
+    out = {}
+    for p in profiles(a.root):
+        e = str(p.get("email", "")).strip().lower()
+        if e and not e.startswith("{"):
+            out[hashlib.sha256(e.encode("utf-8")).hexdigest()] = {"cases": sorted(p["cases"])}
+    print(json.dumps(out, indent=2))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -558,6 +570,7 @@ def main():
     add("intake-done", cmd_intake_done, lambda p: p.add_argument("--sha", required=True),
         lambda p: p.add_argument("--dest", required=True))
     add("problems", cmd_problems)
+    add("dashboard-follows", cmd_dashboard_follows)
     s = sp.add_parser("sha256")
     s.add_argument("path")
     s.set_defaults(fn=cmd_sha)

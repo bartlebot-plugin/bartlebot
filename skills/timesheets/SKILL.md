@@ -30,7 +30,7 @@ For any timekeeper (attorney or paralegal) drafting their own time entries from 
 **Trigger phrases:** "Generate my time entries," "Draft my timesheet," "What did I bill today," or runs on a scheduled trigger (e.g., 5:15 PM Central M-F).
 
 **Data sources (in priority order):**
-1. File writes in the share and Todoist completions for the period (research performed, documents drafted, tasks completed)
+1. File writes in the share and task completions for the period (research performed, documents drafted, tasks completed)
 2. The user's calendar entries for the period (meetings, hearings, calls)
 3. The user's sent and received emails for the period
 
@@ -93,11 +93,11 @@ Run this before gathering any data.
 
 **For Timekeeper Writeup:**
 - Use the Microsoft 365 connector to search the user's Outlook sent and received emails for the date range
-- Use the Google Calendar connector to pull calendar events for the date range
+- Pull the user's calendar events for the date range with the calendar connector for `calendar_provider` in the user's profile (or `calendars.provider` in firm settings): Google Calendar, or Microsoft 365 for Outlook (protocols §11, "Calendar Tools by Provider")
 - Sweep the share for the period's work product. This is the highest-priority data source — it is what shows drafting and research that never generated an email. Run, against the connected BartleBot folder:
   `find "$R" -newermt "<start date> 00:00" -not -newermt "<end date +1> 00:00" -type f \( -name "*.md" -o -name "*.docx" -o -name "*.pdf" -o -name "*.xlsx" \) -printf '%TY-%Tm-%Td %TH:%TM  %p\n' | sort`
   Read any work-product or draft file the sweep returns that bears on the period, and log the case/matter, the write time and the nature of the work before turning to email. Exclude `_system/` maintenance writes, `_references/timesheets/` (this skill's own output) and plugin-build artifacts per the standing not-billed convention.
-- Check Todoist completions for the period as a second artifact proxy: `find-activity` with `objectType: "task"`, `eventType: "completed"`, the timekeeper's `initiatorId` from `user-info`, and `dateFrom`/`dateTo` set to the period. A completed per-case task with no file write and no email is work the sweep would otherwise miss.
+- Check task completions for the period as a second artifact proxy, per `tasks.app` in `_system/firm-settings.md`. Todoist: `find-activity` with `objectType: "task"`, `eventType: "completed"`, the timekeeper's `initiatorId` from `user-info`, and `dateFrom`/`dateTo` set to the period. Task List: query `tasks` (task-list skill) for `status` done with `completed_at` in the period; the page does not record who checked a task off, so attribute it only where `assignee` is the timekeeper or other sources confirm the work. `none`: skip. A completed per-case task with no file write and no email is work the sweep would otherwise miss.
 - There is no tool in this environment that reads prior Cowork session transcripts. Do not attempt one, and do not emit a per-run flag about their absence — see the standing caveat in Step 6.
 
 **For Assistant Summary:**
@@ -164,7 +164,7 @@ When in doubt, ask: "Would this description help an opposing party or a fee obje
 - "Teleconference with Jane Roe, John Smith and co-counsel re: case status update."
 - "Teleconference with counsel re: preliminary approval; draft supplemental brief re: preliminary approval; correspond with opposing counsel and Jane Roe re: settlement administration."
 - "Review minute order re: status conference; correspond with Jane Roe and Pat Lee re: status report."
-- "Correspond with Pat Lee re: demurrer hearing; review stipulation and order re: continued hearing date."
+- "Correspond with Pat Lee re: motion to dismiss hearing; review stipulation and order re: continued hearing date."
 - "Correspond with potential class member re: case status and participation."
 
 ### Step 5: Read lookup data, build the template, fill in the entries
@@ -246,7 +246,7 @@ In Timekeeper Writeup mode, `submitted_by` and `timekeeper` are the same person.
    - Adjust hours as needed
    - **Edit only the Draft Time Entries sheet.** The FreshBooks Upload, Metadata, and Lookup Reference sheets are locked because they are formula-driven; the Draft sheet is the only one you edit. **Save the file in Excel before posting** so the formulas recalculate into the values that get posted.
    - **The Draft sheet is protected against inserting or deleting rows** (no password — Review > Unprotect Sheet if you ever truly need to), so a stray row-delete can't misalign the Upload formulas. Therefore: **to add an entry, type into the next empty row; to remove one, clear its cells** (select them and press Delete). Use the Project and Service **dropdowns** so values always resolve to FreshBooks IDs. Prefer clearing entries from the bottom up to avoid leaving a blank row in the middle.
-4. State once, in the run summary, the standing coverage caveat: entries are derived from file writes, Todoist completions, calendar and email, so work that produced none of those four is not on the sheet and must be added by hand. Do not restate it as a defect or a tooling flag, and do not record it in the tracking log as a recurring finding.
+4. State once, in the run summary, the standing coverage caveat: entries are derived from file writes, task completions, calendar and email, so work that produced none of those four is not on the sheet and must be added by hand. Do not restate it as a defect or a tooling flag, and do not record it in the tracking log as a recurring finding.
 5. **Do not upload the file anywhere.** The skill never posts the file or triggers the posting workflow. The reviewer opens the workbook, makes any changes, saves, then posts it by the firm's submit path (`billing.submit_path`). The audit-trail copy at `_references/timesheets/[filename].xlsx` (written in Step 5) stays put.
 
    Do NOT state in the run summary that the file was not posted, and do not remind the reviewer to submit it. This is the standing process and needs no restatement.

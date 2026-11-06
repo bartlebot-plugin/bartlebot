@@ -46,7 +46,7 @@ LINK_EXT = ('pdf', 'docx', 'doc', 'xlsx', 'xls', 'csv', 'msg', 'eml', 'txt',
             'md', 'pptx', 'png', 'jpg', 'jpeg', 'gif', 'mp3', 'mp4', 'm4a',
             'wav', 'mov', 'html', 'htm', 'zip', 'json', 'rtf', 'wpd')
 EXT_RE = '|'.join(LINK_EXT)
-SKIP_DIRS = {'drafts', 'templates'}
+SKIP_DIRS = {'drafts', 'templates', 'engagement'}
 
 # [label](target) or [label](<target>); target may hold balanced parentheses.
 LINK_RE = re.compile(

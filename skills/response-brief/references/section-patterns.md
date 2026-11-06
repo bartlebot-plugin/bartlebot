@@ -61,7 +61,7 @@ Not every case the opponent cites deserves a detailed response. Triage authoriti
 
 2. **Tier 2 --- Brief Grouped Dismissal**: Weaker authorities that share a common deficiency. Handle in a single sentence or short paragraph: "[Party's] remaining citations are equally unavailing." Or: "[Party's] remaining authorities---*Case A*, *Case B*, and *Case C*---each involved [shared deficiency that distinguishes them]."
 
-3. **Tier 3 --- Wholesale Dismissal**: Unpublished orders, out-of-jurisdiction trial court rulings, or clearly inapposite authorities. Dismiss in a sentence: "The [Case A] and [Case B] orders are unpublished and not citable. (Cal. Rules of Court, rule 8.1115(a).)" Or note their threshold deficiency and move on without individual analysis.
+3. **Tier 3 --- Wholesale Dismissal**: Unpublished orders, out-of-jurisdiction trial court rulings, or clearly inapposite authorities. Dismiss in a sentence, citing the forum's citation rule: "The [Case A] and [Case B] orders are unpublished and not citable. ({forum's rule, e.g., Cal. Rules of Court, rule 8.1115(a)})" Or note their threshold deficiency and move on without individual analysis.
 
 **Default error to avoid**: Giving every case equal treatment. This wastes pages and implies that weak authorities are worth engaging with seriously. When the opponent cites eight cases, identify the two that matter and dispatch the rest efficiently.
 

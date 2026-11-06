@@ -1,6 +1,6 @@
 # BartleBot Evaluation License
 
-*Version 1.0 — November 5, 2026*
+*Version 1.0 — November 6, 2026*
 
 Copyright © 2026 Amy E. Tabor ("Licensor"). All rights reserved except as granted below.
 
@@ -45,11 +45,11 @@ THE SOFTWARE IS PROVIDED "AS IS," WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## 8. Limitation of liability
 
-TO THE FULLEST EXTENT PERMITTED BY LAW, LICENSOR WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF DATA, MISSED DEADLINE, SANCTION, OR LOSS OF BUSINESS, ARISING FROM THE SOFTWARE OR THIS LICENSE, EVEN IF ADVISED OF THE POSSIBILITY. LICENSOR'S TOTAL LIABILITY UNDER THIS LICENSE WILL NOT EXCEED {ONE HUNDRED DOLLARS (US $100)}.
+TO THE FULLEST EXTENT PERMITTED BY LAW, LICENSOR WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF DATA, MISSED DEADLINE, SANCTION, OR LOSS OF BUSINESS, ARISING FROM THE SOFTWARE OR THIS LICENSE, EVEN IF ADVISED OF THE POSSIBILITY. LICENSOR'S TOTAL LIABILITY UNDER THIS LICENSE WILL NOT EXCEED ONE HUNDRED DOLLARS (US $100).
 
 ## 9. General
 
 1. **Ownership.** Licensor owns the Software. No rights are granted except those expressly stated.
-2. **Governing law and venue.** {Texas} law governs this license, without regard to conflict-of-laws rules. Any dispute will be brought only in the state or federal courts in {Harris County, Texas}.
+2. **Governing law and venue.** Texas law governs this license, without regard to conflict-of-laws rules. Any dispute will be brought only in the state or federal courts in Harris County, Texas.
 3. **Entire agreement.** This is the entire agreement about the evaluation and supersedes any prior understanding about it. A later commercial license, if any, will be a separate agreement.
 4. **Contact.** amyetabor@gmail.com

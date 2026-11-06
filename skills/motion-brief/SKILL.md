@@ -49,7 +49,7 @@ Distinguish sharply between two different concepts that are often confused:
 - **Begin parentheticals with gerund** - Each parenthetical should begin with (in order of preference) "holding" "finding," or "noting"
 - **Use placeholders** when specific documents not available: "({cite})", "({find authority})", "({cite statute})"
 - **NEVER INVENT AUTHORITY**: Always use a placeholder if you do not have a specific case or piece of evidence. Don't ever cite to something you remember but don't have direct access to.
-- **Cite specific rules** - E.g., "California Rule of Court 3.1324(b)"
+- **Cite specific rules** - Cite the forum's rule by number, e.g., "Fed. R. Civ. P. 15(a)(2)" or, in California state court, "California Rule of Court 3.1324(b)"
 - **Reference procedural requirements** - Show understanding of technical requirements
 
 ## Document Structure
@@ -137,7 +137,7 @@ Shared brief-writing references live at the plugin root in `references/brief-wri
 - **`brief-writing-conventions.md`** — firm-wide voice, structure, and citation conventions; apply to every brief. Where this file and the conventions differ, the conventions control.
 - **`gold-standard-exemplars.md`** — counsel-edited paragraphs that exemplify the conventions
 - **`brief-review-checklist.md`** — the section-by-section review questions the critics and the QC pass apply
-- **`basic_citation_formats.pdf`** — California Style Manual and Bluebook comparison chart
+- **`basic_citation_formats.pdf`** — Bluebook and California Style Manual comparison chart (for California state-court filings; other states' manuals are not covered)
 
 This skill's own `references/` directory holds the **model brief** (`motion_example.pdf`) demonstrating proper structure and argument development.
 

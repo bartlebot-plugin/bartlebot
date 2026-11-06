@@ -34,7 +34,7 @@ The data sources depend on the memo type.
 
 **Case evaluation memo** — invoke or reference bartlebot:case-evaluation:
 
-- Evaluation framework outputs (threshold barriers, liability, class cert prospects, damages, defendant solvency, named plaintiff adequacy, expert costs, evidence gaps, competing litigation)
+- Evaluation framework outputs (threshold barriers, liability and defenses, venue, damages or exposure, collectibility and insurance, client evaluation, expert costs, evidence gaps, related litigation; for class matters, class certification, class-representative adequacy, and competing class litigation)
 - Pre-filing investigation notes
 - Intake materials from `[case]/correspondence/`
 - Any case summaries of supporting/adverse authority produced via bartlebot:opinion-summary
@@ -57,7 +57,7 @@ The data sources depend on the memo type.
 Memo-type-specific:
 
 - **Research memo:** Question presented? Jurisdiction? Audience's familiarity with the area?
-- **Case evaluation:** Threshold barriers known? Are there expert costs to factor in? Is this a go/no-go decision or a fuller analysis?
+- **Case evaluation:** Plaintiff or defense side? Class matter? Threshold barriers known? Are there expert costs to factor in? Is this a go/no-go decision or a fuller analysis?
 - **Work-attribution:** Who is being compared? Are co-counsel's records available? Time period?
 
 ### Step 4 — Draft section by section in Markdown
@@ -74,16 +74,17 @@ Save to `[case]/work-product/[memo-name].md` (or `legal-research/[topic]/` for r
 
 #### Standard structure for case evaluation memos
 
-- Summary and Recommendation (lead with go/no-go)
-- Threshold Issues (SOL, contractual barriers)
+- Summary and Recommendation (lead with go/no-go, or for a defendant the exposure and strategy)
+- Threshold Issues (contractual barriers, SOL; defense: service, response deadline, insurance tender)
 - Liability — Factual
-- Liability — Legal
-- Class Certification Prospects
-- Damages
-- Defendant Solvency
-- Named Plaintiff Adequacy
+- Liability — Legal Standard and Defenses
+- Class Certification (class matters only)
+- Client Evaluation (and class-representative adequacy in class matters)
+- Venue
+- Damages or Exposure
+- Collectibility and Insurance
 - Expert Costs and Evidence Gaps
-- Competing Litigation
+- Related Litigation (competing class actions in class matters)
 - Recommendation (detailed)
 
 #### Standard structure for work-attribution / fee-split memos

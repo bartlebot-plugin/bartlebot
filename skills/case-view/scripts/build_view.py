@@ -245,6 +245,8 @@ def main():
     ap.add_argument("--from", dest="date_from", default=""); ap.add_argument("--to", dest="date_to", default="")
     ap.add_argument("--hot", action="store_true"); ap.add_argument("--q", default="")
     ap.add_argument("--sort", choices=["asc", "desc"])
+    ap.add_argument("--link-base", default=None, help="path from the saved page to the case folder (e.g. '../' under work-product/); omit for a page published to claude.ai, whose links show as text")
+    ap.add_argument("--vault", default="", help="Obsidian vault name (vault.name in firm settings), for links to notes")
     a = ap.parse_args()
 
     chron_path = a.chron or (os.path.join(a.case_dir, "02-chronology.md") if a.case_dir else None)
@@ -287,6 +289,7 @@ def main():
         if miss: problems[f"{k}_not_in_file"] = miss
 
     view = {
+        "link": ({"base": a.link_base, "vault": a.vault} if a.link_base is not None else None),
         "case": case_meta(a.case_dir),
         "title": a.title or ("Docket Summary" if start == "docket" else "Chronology"),
         "subtitle": a.subtitle,

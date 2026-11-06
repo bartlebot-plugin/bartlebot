@@ -1,11 +1,11 @@
 ---
 name: client-intake
-description: Vet a prospective client or class representative through the firm's intake questionnaire; screens adequacy, typicality, and conflicts; produces an intake record and a recommendation memo. MANDATORY TRIGGERS — client intake, intake questionnaire, vet a client, vet a plaintiff, vetting form, potential class representative, class rep screening, named plaintiff screening, intake interview, new client, prospective client, prospective plaintiff. Use whenever someone new is being considered as a client or as a named plaintiff, before engagement and before the case-evaluation memo relies on that person.
+description: Vet a prospective client through the firm's intake questionnaire — conflicts information, facts, agreements, documents, devices and preservation, damages or exposure, prior claims and litigation, credibility, and communication preferences — for plaintiff-side or defense-side matters; screens for threshold problems; produces an intake record and, on request, a recommendation memo. In class, collective, or representative matters, adds the class-representative adequacy and typicality screen. MANDATORY TRIGGERS — client intake, intake questionnaire, vet a client, vet a plaintiff, vetting form, potential class representative, class rep screening, named plaintiff screening, intake interview, new client, prospective client, prospective plaintiff, prospective defendant client. Use whenever someone new is being considered as a client or as a named plaintiff, before engagement and before the case-evaluation memo relies on that person.
 ---
 
-# Client Intake and Class Representative Vetting
+# Client Intake
 
-A structured interview and screen for anyone the firm is considering as a client or as a named plaintiff in a class action. The skill produces one document — the intake record — and, on request, a one-page recommendation memo. It never decides engagement; the attorney does.
+A structured interview and screen for anyone the firm is considering as a client, on either side of a case, and for anyone being considered as a named plaintiff in a class, collective, or representative action. The skill produces one document, the intake record, and on request a one-page recommendation memo. It never decides engagement; the attorney does.
 
 ## Team Mode
 
@@ -13,54 +13,79 @@ When `_system/firm-settings.md` sets `team.mode: team`, run the team-mode skill'
 
 ## What the skill does
 
-1. Runs (or completes from notes) the **core questionnaire** — contact and background facts every intake needs — plus one **case-type module** with the questions that establish class membership and preserve the evidence for that kind of case.
-2. Applies the **adequacy and typicality screen** to the answers and lists every red flag with the fact behind it.
-3. Writes the **intake record** to `_intake/<Last-First>_<YYYY-MM-DD>/` (a prospect has no case folder yet). When the matter is opened, `/bartlebot:open-case` moves the folder into the case's `_control/`.
-4. On request, drafts a **recommendation memo** (draft-memo skill) — one paragraph on the person, the screen results, and what documents remain to be collected.
+1. Runs (or completes from notes) the **core questionnaire**, the facts every intake needs, plus a **matter module** with the questions that establish the claim or defense and preserve the evidence for that kind of matter.
+2. On the class track only, adds the **class-representative module**: the duties questions and the adequacy and typicality screen.
+3. Applies the **intake screen** (G1–G7, every intake) and, on the class track, the **class-representative screen** (C1–C4), listing every red flag with the fact behind it.
+4. Writes the **intake record** to `_intake/<Last-First>_<YYYY-MM-DD>/` (a prospect has no case folder yet; for an organization use its short name, e.g. `_intake/Acme-Corp_2026-11-06/`). When the matter is opened, `/bartlebot:open-case` moves the folder into the case's `engagement/` folder.
+5. On request, drafts a **recommendation memo** (draft-memo skill): one page on the person, the screen results, and the documents still to be collected.
 
 ## Inputs
 
-- The case or matter the person is being vetted for (name or short description), and the defendant or website at issue.
-- The case type, which selects the module: `pixel-healthcare` (hospital or provider website tracking), `vppa` (video or subscription site sharing viewing data), or `general-claim` (property loss, consumer, employment, or any other individual claim). If none fits, run the core questionnaire alone and say which module the case type would need.
-- One of: a live interview (the attorney or staff relays the person's answers), interview notes or a completed form in `_inbox/` or supplied in chat, or an email chain from the prospect.
+- The matter the person is being vetted for (name or short description) and the other side (defendant, plaintiff, or website at issue).
+- **Posture**: is the prospect bringing a claim (plaintiff side) or facing one (defense side)? Take it from the request; if unclear, use `practice.posture` in `_system/firm-settings.md` as the default when it is `plaintiff` or `defense`, and ask when it is `both` or missing.
+- **Class track**: is the matter pleaded or proposed as a class, collective, or representative action, and is the person being considered as a named plaintiff? If the request does not say, ask. If `practice.class_actions` is `false` and nothing suggests a class matter, assume it is not one and say so in the record.
+- The **matter module** (from `references/modules/`):
+
+  | Module | Use for |
+  |---|---|
+  | `general-claim` | Plaintiff-side individual claims: property loss, consumer, contract, employment, or any claim no other module covers. Also the default for a class matter with no case-type module. |
+  | `defense-matter` | A prospect who has been sued, served, or threatened with a claim. |
+  | `pixel-healthcare` | Privacy class actions: a hospital or provider website sharing patient activity with a third party. |
+  | `vppa` | Privacy class actions: a video or subscription site sharing viewing data (Video Privacy Protection Act). |
+  | `class-representative` | Added on the class track, with one of the modules above. Plaintiff side only. |
+
+  If no module fits, run the core questionnaire alone and say which module the matter type would need.
+- The source of answers: a live interview (the attorney or staff relays the person's answers), interview notes or a completed form in `_inbox/` or supplied in chat, or an email chain from the prospect.
 
 Never contact the prospect directly, and never draw answers from anything but the sources above. An unanswered question stays `{not asked}`; a question the person could not answer is `{does not recall}`. Do not fill gaps by inference.
 
 ## Running the interview
 
-Load `references/core-questionnaire.md` and the module file from `references/modules/`. Work through them in order, one topic at a time, in plain language. Record every answer verbatim or in a close paraphrase marked as such. Where the module says **Verify**, ask the person for the document and record whether it is in hand, promised, or unavailable.
+Load `references/core-questionnaire.md`, the matter module, and on the class track `references/modules/class-representative.md`. Work through them in order (core, matter module, class-representative module), one topic at a time, in plain language. Record every answer verbatim or in a close paraphrase marked as such. Where a module says **Verify**, ask for the document and record whether it is in hand, promised, or unavailable.
 
-Stop the interview and report to the attorney when a **threshold red flag** appears (module and core files mark them): the person is outside the proposed class, a bankruptcy is pending or was filed while the claim existed, the person signed an arbitration agreement or class waiver with the defendant, or a conflict with the firm or an existing client surfaces. Continue only if the attorney says so.
+Take the conflicts information (core section B) early, and give it to the attorney for the firm's conflicts check before the interview goes deep into the facts. The skill records names; it does not clear conflicts.
 
-## The adequacy and typicality screen
+Stop the interview and report to the attorney when a **threshold red flag** appears (the core and module files mark them), for example: a conflict with the firm or an existing client surfaces; another firm already represents the person in the matter; a bankruptcy is pending or was filed while the claim existed; the person signed an arbitration agreement, class-action waiver, or release with the other side; the person's own timeline suggests a limitations problem; on the defense side, a response deadline is imminent; on the class track, the person is outside the proposed class. Continue only if the attorney says so.
 
-Run after the questionnaire. Each item is answered Yes / No / Unknown with the supporting fact quoted from the record. The screen tracks Rule 23(a)(3)–(4) and Cal. Code Civ. Proc. § 382 practice; it is a checklist for the attorney, not a legal conclusion.
+## The intake screen (every intake)
+
+Run after the questionnaire. Each item is answered Yes / No / Unknown with the supporting fact quoted from the record. It is a checklist for the attorney, not a legal conclusion.
 
 | # | Screen item | Why it matters |
 |---|---|---|
-| S1 | Member of the proposed class on the module's membership facts | Standing and typicality |
-| S2 | No arbitration agreement, class-action waiver, or release with the defendant (or the person does not know — flag for document review) | Threshold barrier |
-| S3 | No bankruptcy pending or filed since the claim arose (a filed claim belongs to the estate unless the trustee abandons it) | Standing |
-| S4 | No felony conviction; no prior testimony or litigation that a defendant could use for impeachment (prior class-rep service is not itself a flag — record it) | Credibility, adequacy |
-| S5 | No relationship to the firm, its lawyers or staff, or to another named plaintiff that a defendant could call a conflict | Adequacy |
-| S6 | No unique defense that would occupy the case (consent given in writing, individual settlement, statute-of-limitations problem on the person's own timeline) | Typicality |
-| S7 | Willing and able to serve: understands the duties (respond to discovery, sit for deposition, stay informed, put the class first), available, reachable | Adequacy |
-| S8 | Preservation acknowledged: documents and every device used, no deletion or disposal | Evidence |
-| S9 | Documents the module lists as **Verify** are in hand or promised | Proof of membership |
+| G1 | Conflicts information complete (the person, related people or entities, the other side, other involved parties), and no relationship with the firm, its lawyers or staff, or the other side surfaced that the attorney must review | Conflicts check |
+| G2 | No arbitration agreement, release, or settlement with the other side that may bar or redirect the claim, or the document is flagged for review (defense side: record any arbitration clause as a possible defense) | Threshold barrier |
+| G3 | Timing: plaintiff side, the person's timeline raises no apparent limitations problem as the attorney has described the period; defense side, the date of service and the response deadline are identified | Deadlines |
+| G4 | No bankruptcy pending or filed since the claim arose (plaintiff side: a claim may belong to the estate unless the trustee abandons it; defense side: an automatic stay may apply) | Standing, stay |
+| G5 | Credibility facts recorded: convictions, prior testimony, prior litigation, public statements about the matter | Credibility |
+| G6 | Preservation acknowledged: documents and every device used are kept, nothing deleted or disposed of (an organization: a litigation hold to the right custodians) | Evidence |
+| G7 | Documents the module lists as **Verify** are in hand or promised | Proof |
+
+## The class-representative screen (class track only)
+
+Run with `references/modules/class-representative.md`. The screen tracks the adequacy and typicality requirements of Fed. R. Civ. P. 23(a)(3)–(4) and the state's class-action rule (for example, Cal. Code Civ. Proc. § 382); for a collective or representative action, the attorney says which standard governs. It is a checklist, not a legal conclusion.
+
+| # | Screen item | Why it matters |
+|---|---|---|
+| C1 | Member of the proposed class on the module's membership facts | Standing and typicality |
+| C2 | No class-action waiver, and no unique defense that would occupy the case (written consent, individual settlement, a limitations problem on the person's own timeline) | Typicality, threshold barrier |
+| C3 | No relationship to the firm, its lawyers or staff, or another named plaintiff that a defendant could call a conflict, and no interest at odds with the class (prior class-representative service is recorded, not penalized) | Adequacy |
+| C4 | Willing and able to serve: understands the duties (respond to discovery, sit for deposition, stay informed, put the class first in settlement), available, reachable | Adequacy |
 
 ## The intake record
 
-Use `references/intake-record-template.md`. One Markdown file, named `intake-record.md`, in the prospect's `_intake/` folder, with collected documents beside it (`documents/`). Sections: identification, case and module, questionnaire answers (core, then module), screen results, red flags, documents collected and outstanding, interviewer and date, next steps. Mark the file `ATTORNEY WORK PRODUCT — PRIVILEGED` at the top.
+Use `references/intake-record-template.md`. One Markdown file, `intake-record.md`, in the prospect's `_intake/` folder, with collected documents beside it in `documents/`. Mark the file `ATTORNEY WORK PRODUCT — PRIVILEGED` at the top.
 
-The record holds personal and, in healthcare matters, medical information. It stays in `_intake/` (later `_control/`); do not copy its contents into case-analysis files, memory, or any summary beyond what the screen needs.
+The record holds personal information and, in some matters, medical, financial, or other sensitive information. It stays in `_intake/` (later the case's `engagement/` folder). Do not copy its contents into case-analysis files, memory, the case index, or any summary beyond what the screen needs. Record health details only to the extent the matter requires, and only what the person volunteers.
 
 ## Recommendation memo
 
-Only when asked. Use the draft-memo skill (`Memorandum.dotx`), one page: who the person is and how they came to the firm; class-membership facts in two sentences; screen results (list only the items answered No or Unknown, with the fact); documents outstanding; a recommendation limited to "proceed to engagement," "proceed once [document] is reviewed," or "do not proceed because [screen item]." No characterization of the person beyond the facts recorded.
+Only when asked. Use the draft-memo skill (`Memorandum.dotx`), one page: who the person is and how they came to the firm; the claim or defense in two sentences (on the class track, the class-membership facts); screen results (list only the items answered No or Unknown, with the fact); documents outstanding; a recommendation limited to "proceed to engagement," "proceed once [document] is reviewed," or "do not proceed because [screen item]." No characterization of the person beyond the facts recorded.
 
 ## Integration
 
-- **case-evaluation** relies on this record for the named-plaintiff adequacy section; run intake before or alongside evaluation.
-- **open-case** moves `_intake/<prospect>/` into the case's `_control/` and creates the preservation-letter task; the intake record's device list feeds the preservation letter.
+- **case-evaluation** relies on this record for its Client Evaluation section (and, on the class track, the class-representative analysis); run intake before or alongside evaluation.
+- **open-case** moves `_intake/<prospect>/` into the case's `engagement/` folder and creates the preservation-letter task; the record's device list feeds the preservation letter.
+- **fee-agreement** uses the record's name, residence, and class-track answer to choose and fill the agreement.
 - **draft-memo** formats the recommendation memo.
-- Firm-side forms the questionnaire was built from live in `_system/intake-checklists/` (if kept); the plugin's `references/` files are the working versions.
+- Firm-side forms the questionnaire was built from may be kept in `_system/intake-checklists/`; the plugin's `references/` files are the working versions.
