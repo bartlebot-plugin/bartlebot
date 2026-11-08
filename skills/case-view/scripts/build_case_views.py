@@ -87,8 +87,11 @@ def build(case_dir, name, tpl, vault=''):
         t = open(dp, encoding='utf-8').read()
         docket, docket_tagged = bv.parse_docket(t)
         files.append('07-procedural-history.md')
+        dwarn = bv.docket_warning(t, docket)
+    else:
+        dwarn = None
     if not chron and not docket:
-        return None, 'no chronology or docket rows'
+        return None, 'no chronology or docket rows' + (f' ({dwarn})' if dwarn else '')
     for r in chron:
         for s in r['issues']:
             legend['issues'].setdefault(s, {'label': s, 'desc': ''})
@@ -99,6 +102,8 @@ def build(case_dir, name, tpl, vault=''):
         warnings.append('02-chronology.md has no Issues/Witnesses columns (untagged)')
     if docket and not docket_tagged:
         warnings.append('07-procedural-history.md has no Category column (untagged)')
+    if dwarn:
+        warnings.append(dwarn)
     view = {
         'case': bv.case_meta(case_dir),
         'title': 'Docket and Chronology',

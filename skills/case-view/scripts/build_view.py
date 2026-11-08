@@ -146,37 +146,98 @@ def party_group(raw):
     if r.startswith("defendant"): return "Defendants"
     return raw.strip()
 
+def _is_docket_header(header):
+    """A docket table has a date column and a docket-entry column. Other tables
+    under the heading (e.g., a Category vocabulary table) are skipped."""
+    return header is not None and "date" in header and ("docket entry" in header or "entry" in header)
+
+def _table_blocks(lines):
+    """Split lines into markdown tables: yield (header_cells_lower, rows).
+    Blank lines inside a table are tolerated, but a blank line followed by a new
+    header row (a row followed by a separator row) starts a new table, so two
+    adjacent tables are never merged."""
+    sep = lambda cells: bool(cells) and all(re.fullmatch(r":?-{2,}:?", c) for c in cells)
+    blocks, header, rows, gap = [], None, [], False
+    n = len(lines)
+    for k, l in enumerate(lines):
+        s_ = l.strip()
+        if not s_.startswith("|"):
+            if header is not None and s_ == "":
+                gap = True; continue
+            if header is not None:
+                blocks.append((header, rows)); header, rows = None, []
+            gap = False
+            continue
+        cells = split_row(s_)
+        nxt = next((lines[j].strip() for j in range(k+1, n) if lines[j].strip()), "")
+        starts_new = nxt.startswith("|") and sep(split_row(nxt)) and not sep(cells)
+        if header is None or (gap and starts_new):
+            if header is not None:
+                blocks.append((header, rows))
+            header, rows, gap = [c.lower() for c in cells], [], False
+            continue
+        gap = False
+        if sep(cells): continue
+        rows.append(cells)
+    if header is not None:
+        blocks.append((header, rows))
+    return blocks
+
 def _docket_tables(text):
-    """Yield (forum_label, header, rows) for every table that follows a heading
-    containing 'Docket Summary' at any level. forum_label is the nearest
+    """Yield (forum_label, header, rows) for the docket table that follows each
+    heading containing 'Docket Summary' at any level. Tables under the heading
+    without a date and a docket-entry column are skipped and scanning continues
+    to the next table under the same heading. forum_label is the nearest
     preceding H2 heading (used only when the file has more than one table)."""
     lines = text.splitlines()
     idxs = [i for i, l in enumerate(lines) if re.match(r"^#{2,4}\s+.*Docket Summary", l)]
     out = []
     for i in idxs:
+        level = len(re.match(r"^(#+)", lines[i]).group(1))
         h2 = ""
         for j in range(i, -1, -1):
             m = re.match(r"^##\s+(.*)$", lines[j])
             if m and "Docket Summary" not in m.group(1):
                 h2 = m.group(1).strip(); break
-        header, rows = None, []
+        # the section runs to the next heading of the same or higher level
+        sect = []
         for l in lines[i+1:]:
+            m = re.match(r"^(#{1,6})\s", l)
+            if m and len(m.group(1)) <= level: break
+            sect.append(l)
+        # a sub-heading ends a table; split on headings, then find tables
+        chunks, cur = [], []
+        for l in sect:
             if re.match(r"^#{1,6}\s", l):
-                if header is not None: break
-                continue
-            s_ = l.strip()
-            if not s_.startswith("|"):
-                if header is not None and s_ == "": continue
-                if header is not None: break
-                continue
-            cells = split_row(s_)
-            if header is None:
-                header = [c.lower() for c in cells]; continue
-            if all(re.fullmatch(r":?-{2,}:?", c) for c in cells): continue
-            rows.append(cells)
-        if header is not None:
-            out.append((h2, header, rows))
+                chunks.append(cur); cur = []
+            else:
+                cur.append(l)
+        chunks.append(cur)
+        for chunk in chunks:
+            hit = next(((h, r) for h, r in _table_blocks(chunk) if _is_docket_header(h)), None)
+            if hit:
+                out.append((h2, hit[0], hit[1])); break
     return out
+
+def docket_warning(text, docket_rows):
+    """Warn when a Docket Summary heading yields no rows although the file has a
+    table with date and docket-entry columns (likely a parsing problem)."""
+    if docket_rows:
+        return None
+    if not re.search(r"^#{2,4}\s+.*Docket Summary", text, re.M):
+        return None
+    for h, rows in _table_blocks(text.splitlines()):
+        if not _is_docket_header(h):
+            continue
+        idx = {name: i for i, name in enumerate(h)}
+        def real(r):
+            g = lambda k: r[idx[k]].strip() if k in idx and idx[k] < len(r) else ""
+            e, d = g("docket entry") or g("entry"), g("date")
+            return bool(e) and e[0] not in "{[" and d[:1] != "["
+        if any(real(r) for r in rows):
+            return ("07-procedural-history.md: Docket Summary yielded no docket rows, but the file has "
+                    "a table with Date and Docket Entry columns; check the table layout")
+    return None
 
 def parse_docket(text):
     tables = _docket_tables(text)
@@ -254,15 +315,18 @@ def main():
 
     chron, chron_tagged, legend = [], False, {"issues": {}, "witnesses": {}}
     docket, docket_tagged = [], False
-    files = []
+    files, proc_text = [], ""
     if a.dataset in ("chron", "both") and chron_path and os.path.exists(chron_path):
         t = open(chron_path, encoding="utf-8").read()
         chron, chron_tagged = parse_chron(t); legend = parse_legend(t); files.append(os.path.basename(chron_path))
     if a.dataset in ("docket", "both") and docket_path and os.path.exists(docket_path):
         t = open(docket_path, encoding="utf-8").read()
-        docket, docket_tagged = parse_docket(t); files.append(os.path.basename(docket_path))
+        docket, docket_tagged = parse_docket(t); files.append(os.path.basename(docket_path)); proc_text = t
     if not chron and not docket:
-        print(json.dumps({"error": "no rows parsed", "chron": chron_path, "docket": docket_path})); sys.exit(1)
+        err = {"error": "no rows parsed", "chron": chron_path, "docket": docket_path}
+        w = docket_warning(proc_text, docket) if proc_text else None
+        if w: err["warning"] = w
+        print(json.dumps(err)); sys.exit(1)
 
     # Fill legend labels for slugs used but not declared, so chips still render.
     for r in chron:
@@ -300,7 +364,8 @@ def main():
         "chron": chron,
         "docket": docket,
         "warnings": ([] if chron_tagged or not chron else ["02-chronology.md has no Issues/Witnesses columns — untagged"]) +
-                    ([] if docket_tagged or not docket else ["07-procedural-history.md has no Category column — untagged"]),
+                    ([] if docket_tagged or not docket else ["07-procedural-history.md has no Category column — untagged"]) +
+                    ([w] if (w := (docket_warning(proc_text, docket) if proc_text else None)) else []),
     }
     tpl = open(a.template, encoding="utf-8").read()
     page_title = view["title"] if a.title else (f"{view['case']['shortName']} {view['title']}".strip())
