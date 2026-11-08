@@ -2,6 +2,11 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v1.6.1 — 2026-11-08
+
+- **Docket view fix.** The Docket and Chronology page showed no docket entries for cases built from the `07-procedural-history.md` template, because the parser read the Category vocabulary table as the docket and merged the real docket table into it. The parser now skips tables under Docket Summary that lack Date and Docket Entry columns, never merges two adjacent tables, and warns when a file has docket rows it could not read. The template points to protocols §17.1 for the vocabulary instead of repeating the table, and §17.5 no longer tells backfills to copy it.
+- Getting Started lists Typora (or another Markdown editor) as optional software.
+
 ## v1.6.0 — 2026-11-06
 
 - **Outlook Calendar everywhere.** Every skill that reads or writes the calendar (process-inbox, open-case, discovery commands, close-case, status briefing, daily brief, timesheets, case analysis, manage-cases, the dashboard and its weekly audit) works with Outlook through the Microsoft 365 connector as well as Google Calendar, following `calendars.provider`. Protocols §11 has a new "Calendar Tools by Provider" table. The Microsoft 365 connector cannot set all-day events, colors, or reminders, so with Outlook: deadlines are 15-minute events marked free on the due date, importance stands in for color, a statute-of-limitations deadline also gets a warning event 30 days earlier, and events never carry attendees unless the user asks.

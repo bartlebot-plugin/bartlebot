@@ -47,6 +47,7 @@ skill files, and points to the exact command.
 |---|---|
 | **Todoist** | Tasks, if the firm chooses it in setup: one project per case (protocols §12), phone reminders, the dashboard's task panels, the daily brief. Without it, use BartleBot's built-in **Task List** (a private claude.ai page; no new account, no reminders; the daily brief lists what is due) or no task app. |
 | **Obsidian** | Browsing the case files as linked notes. Setup can install the folder settings (Section 4, Step 6). |
+| **Typora** (or another Markdown editor) | Reading and editing the case files, drafts, and other Markdown files in a formatted view outside Claude. |
 | **FreshBooks**, with an **n8n** (or similar) automation | Posting approved timesheets and keeping the matter and timekeeper lookup current (Section 10). Without it, timesheets drafts entries only. |
 
 Nothing else needs installing. Python, LibreOffice, and the document libraries the
