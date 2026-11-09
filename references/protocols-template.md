@@ -1,6 +1,26 @@
 # Case Management System — Protocols
 
-*Version 1.15 — {setup-date}*
+*Version 1.16 — {setup-date}*
+
+## Contents — read the sections your task needs, in full
+
+This file is long. Do not read it end to end for every task, and do not skim a section you rely on. Find the task below and read each listed section completely.
+
+| Task | Sections |
+|---|---|
+| Any work on a case | §2 Master Summary · §3 Context-Loading Protocols |
+| Filing a new document or processing the inbox | §1 Directory Structure · §4 Document Intake · §5 Intake Checklists · §17.3 Tagging at intake · §20 Links in Case Files |
+| Deadlines, hearings, and calendar entries | §6 Deadline and Task Management · §11 Calendaring Protocol |
+| Tasks | §12 Task Protocol |
+| Drafting or assembling a court filing | §14 Complex Filings and Document Shells · §15 Pre-Filing Final Checks · §22 Forum Rules |
+| Appellate record cites | §16 Record on Appeal Cite Crosswalk |
+| Chronology and docket views | §17 Tagging Chronology and Docket Entries |
+| Prospective clients, new cases, closing a case | §18 Prospective Client Intake · §9 Creating a New Case · §19 Closing a Case |
+| Class, collective, and representative actions | §7 Class Action Protocols |
+| Plaintiff-side or defense-side posture | §8 Posture Flexibility |
+| More than one case | §10 Cross-Case Considerations |
+| Several people sharing the folder | §21 Team Mode |
+| Building or installing the plugin | §13 Plugin Build and Install Audit Protocol |
 
 ## 1. Directory Structure
 

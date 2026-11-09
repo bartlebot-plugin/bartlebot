@@ -517,5 +517,5 @@ corrections and improvements into the skills, commands, or protocols. Over time 
 system gets more accurate to how your practice actually runs.
 
 For questions about a specific command or skill, open its file inside the installed
-plugin (`commands/<name>.md` or `skills/<name>/SKILL.md`) — each documents its own
+plugin (`skills/<name>/SKILL.md`) — each documents its own
 steps in detail.

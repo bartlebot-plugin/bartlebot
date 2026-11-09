@@ -52,8 +52,7 @@ Commands are typed `/bartlebot:<command>`, or just `/<command>` when no other pl
 
 | Path | Contents |
 |---|---|
-| `commands/` | Slash commands (`setup`, `open-case`, `process-inbox`, `draft-brief`, `manage-cases`, …) |
-| `skills/` | Skills, each with its `SKILL.md`, references, and scripts |
+| `skills/` | Every command and skill, one folder each, with its `SKILL.md`, references, and scripts. Commands (`setup`, `open-case`, `process-inbox`, `draft-brief`, `manage-cases`, …) are skills typed with a slash |
 | `references/` | Case file templates, generic Word templates, the protocols and firm-settings templates, brief-writing references |
 | `GETTING-STARTED.md` | Setup and user guide, with the full command and skill catalogs |
 | `CHANGELOG.md` | Version history |
