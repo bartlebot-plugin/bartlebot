@@ -71,10 +71,11 @@ First load the brief-type skill chosen in Step 1 with the Skill tool: `bartlebot
 Then read these shared brief-writing references in full. They are at `../../references/brief-writing/` from this skill's base directory (the plugin root is two levels up):
 - **`brief-writing-conventions.md`** — firm conventions; controlling for voice and citation form
 - **`gold-standard-exemplars.md`** — counsel-edited paragraphs the drafts must read like
+- **`_system/brief-style-exemplars.md`** in the BartleBot folder, if the firm keeps one — before-and-after pairs from the firm's own briefs; the "after" column is the target. Read the conventions' "Register and Reasoning" section twice; it controls.
 - **`brief-review-checklist.md`** — the review questions the critics apply to every section
 - **`basic_citation_formats.pdf`** — Bluebook / California Style Manual comparison (for California state-court filings)
 
-Then the **model brief** in the applicable skill's own `references/` directory (`motion_example.pdf`, `response_example.pdf`, or `reply_example.pdf`) — for structure, tone, and technique reference.
+The **model brief** in the applicable skill's own `references/` directory (`motion_example.pdf`, `response_example.pdf`, or `reply_example.pdf`) is a fallback. Read it only when the firm has no `_system/brief-style-exemplars.md`, or when counsel asks for it. It is long, and the firm's own exemplars are the better guide to the firm's style.
 
 The per-section drafting patterns are in the skill file itself ("Section Patterns"); there is no separate patterns file.
 
@@ -134,6 +135,7 @@ This framing supplies the theme for the Introduction and the Statement of Facts.
 7. **Conclusion form**: one sentence (default) or a wrap-up (conventions, "Conclusion") — counsel's call
 8. **Citation format** to be used — the manual the court requires (Bluebook by default; California Style Manual in California state courts; another state's manual where its courts require one; see `practice.citation_manual` in `_system/firm-settings.md`)
 9. **Any gaps**: Note {cite} or {find authority} placeholders that will be needed
+10. **Defined terms**: the key terms and short forms the brief will use, each chosen to frame the thing our way. For a response or reply, also list each coinage, label, or characterization the opponent uses that the brief will not adopt, with our term beside it
 
 Keep the outline to the headings and the approach; its length varies with the brief. Do not link a longer outline file unless counsel asks for one.
 
@@ -167,13 +169,13 @@ After outline approval, draft the brief **one major section at a time**. Each se
 
 ### Step 7A: Critic Protocol (Improve, Don't Audit)
 
-**After drafting each section and before presenting it to the user**, launch TWO critic sub-agents in parallel (using the Task tool, `subagent_type: "general-purpose"`). Critics do not pass/fail the section against a checklist; each must actively improve it or prove there is nothing to improve. The user sees only the final polished version.
+**After drafting each section and before presenting it to the user**, launch TWO critic sub-agents in parallel (using the Task tool, `subagent_type: "general-purpose"`). The first critic improves the section where it falls short of the conventions; the second reads it cold. A critic that finds nothing to change says so and returns the text unchanged. The user sees only the final polished version.
 
-Provide each sub-agent with the full text of the drafted section, the brief type, and the name of the applicable skill.
+Provide each sub-agent with the full text of the drafted section, the brief type, and the name of the applicable skill. Give the Cold-Reader Critic, in addition, everything that precedes the section in the brief's reading order: the sections already drafted, and the approved outline's headings and facts plan for those not yet drafted. Give the Conventions Critic the full path to `gold-standard-exemplars.md` and, if it exists, to `_system/brief-style-exemplars.md`.
 
 **What the drafter pastes into the Conventions Critic prompt (never whole files):**
 - The checklist groups routed for this section type (table at the top of `brief-review-checklist.md`).
-- The conventions passages that govern this section type: Introduction → "Introductions" + "Voice"; Statement of Facts → "Statement of Facts" + "Writing for the Reader"; Standard of Review → the standard-of-review bullets of the skill's Document Structure; Argument → "Structure and Argument" + "Using Authorities" + "Referring to Arguments" + "Sentence-Level Style" + "Section Endings"; Conclusion → "Conclusion".
+- The conventions passages that govern this section type: Every section → "Register and Reasoning" (always paste it in full). Introduction → "Introductions" + "Voice"; Statement of Facts → "Statement of Facts" + "Writing for the Reader"; Standard of Review → the standard-of-review bullets of the skill's Document Structure; Argument → "Structure and Argument" + "Using Authorities" + "Referring to Arguments" + "Sentence-Level Style" + "Section Endings"; Conclusion → "Conclusion".
 - The skill pattern for this section type from the skill's "Section Patterns" (Step 7).
 
 This keeps each critic launch to the section text plus roughly 15–20 K characters of instructions instead of the full reference set.
@@ -182,7 +184,7 @@ This keeps each critic launch to the section text plus roughly 15–20 K charact
 
 **Prompt template:**
 
-> You are a Conventions Critic improving a section of a legal brief before it is presented to lead counsel. Your job is to make the section better, not to certify it. A review that proposes no improvements is presumptively incomplete.
+> You are a Conventions Critic improving a section of a legal brief before it is presented to lead counsel. Your job is to bring the section up to the pasted conventions. Change only what a convention, checklist item, or skill rule calls for; do not rewrite for the sake of rewriting, and never trade a complete, formal sentence for a shorter or punchier one.
 >
 > **Brief type**: [motion / response / reply]
 > **Applicable skill**: [skill name]
@@ -199,16 +201,16 @@ This keeps each critic launch to the section text plus roughly 15–20 K charact
 >    - **Neutral chronology where the equities should show** — for the Introduction and Statement of Facts, flag any passage that recounts events without showing the wrong alleged (as framed in the approved Step 5A equities) and why the result is unfair to our client. Fix it by leading with what the other side did or owed, while keeping every fact cited and never characterizing in place of showing.
 >    - **Responsive paragraphs that break the orient → affirm → refute pattern**: grade EVERY paragraph that answers an opposing argument against the three moves — (a) orient with a short identifying phrase plus a cite to the opposing brief, (b) affirmative statement of our position, (c) refutation. Flag any paragraph that restates the opposing argument at length, refutes before affirming, or fails to cite the opposing brief.
 >    - **Repeated orienting formulas** (any formula used more than twice), missing citations (every sentence that can take a cite gets one), missing explanatory parentheticals (required unless a direct quote in the text already makes the case's relevance absolutely clear), citation-fit mismatches (parenthetical does not support the specific sentence it follows), banned phrases, overused or mannered rhetorical devices (see the Voice section of the conventions — flag a device that is repeated or self-conscious, not a single well-placed use), petty gotcha points, and missing section-ending asks.
-> 3. Rewrite the section applying every improvement. Then make a tightening pass sentence by sentence: (1) Is it necessary? (2) Is it clear? (3) Could it be shorter? (4) Could it use simpler language? Cut, shorten, or simplify; never add content or change a citation or quotation in this pass. Compare your rewrite against the gold-standard exemplars: it should read like them.
+> 3. Rewrite the section applying every improvement. Then make a tightening pass sentence by sentence: (1) Is it necessary? (2) Is it clear? (3) Could it be shorter? (4) Could it use simpler language? Cut words that carry nothing. Never remove a step of reasoning, a fact the reader needs, a defined term, a record cite, or a connective that states a logical relationship, and never change a citation or quotation in this pass. Compare your rewrite against the gold-standard exemplars: it should read like them.
 > 4. Re-review your rewrite the same way. Repeat up to 2 rounds.
-> 5. **If, after diligent review, you find nothing to improve**, you may not simply approve. You must attest item by item — for each applicable checklist question and each bullet in step 2, quote text from the section demonstrating compliance.
+> 5. If, after working through every pasted checklist question, you find nothing to improve, say so in one line and return the section unchanged.
 > 6. Return: (a) the final section text; (b) a change summary listing each improvement made (or the compliance attestation). Never invent citations; preserve or insert {cite}/{find authority}/{verify} placeholders wherever support is missing or unverified.
 
 #### Critic 2: Cold-Reader Critic
 
 **Prompt template:**
 
-> You are a Cold Reader: an intelligent judge reading this brief section with NO knowledge of the case. You have not read the record, the contract, the opposing brief, or any earlier section beyond what is quoted to you. Do not read any case files.
+> You are a Cold Reader: an intelligent judge reading this brief section with NO knowledge of the case. You have not read the record, the contract, or the opposing brief. You have read only the parts of this brief that come before this section in reading order, which the drafter gives you below (the sections already drafted, and for sections not yet drafted, the approved outline's headings and facts plan). Do not read any case files. Do not report something as missing if those earlier parts supply it.
 >
 > Read the section once, top to bottom, and report every point where the writing failed you:
 > 1. Each place you needed a fact you had not been given (who is this person? what document is this? what did the court rule below?).
@@ -237,7 +239,7 @@ When the user provides feedback on any section:
 - Present the revised version
 - Wait for approval before moving to the next section
 
-**Learning loop:** when the user edits a drafted section herself (in chat or in a returned file), diff her version against the drafted version. If the diff shows a recurring pattern rather than a case-specific fix, note it and, at the end of the engagement, propose adding it to `brief-writing-conventions.md` via /bartlebot:learn. Counsel's edits are the best available specification of the target style.
+**Learning loop:** when the user edits a drafted section herself (in chat or in a returned file), diff her version against the drafted version. If the diff shows a recurring pattern rather than a case-specific fix, note it and, at the end of the engagement, propose, via /bartlebot:learn, saving the drafted and edited sentences as a before-and-after pair in `_system/brief-style-exemplars.md`, and adding a rule to `brief-writing-conventions.md` if the lesson is general. Counsel's edits are the best available specification of the target style.
 
 ---
 
@@ -253,7 +255,7 @@ After all sections are drafted and approved:
 
 ### Step 10: Quality Control
 
-Run the **Whole brief** group of `references/brief-writing/brief-review-checklist.md` (items 41–45: skim test, orienting formulas, one short sentence per page, bridges between sections, inventory coverage) and the Credibility item against the assembled brief, then the quality control checklist from the applicable skill:
+Run the **Whole brief** group of `references/brief-writing/brief-review-checklist.md` (items 41–45: skim test, orienting formulas, defined-term consistency, bridges between sections, inventory coverage) and the Credibility item against the assembled brief, then the quality control checklist from the applicable skill:
 
 - [ ] Structural completeness
 - [ ] Every opponent argument addressed (for response/reply briefs)
@@ -265,6 +267,10 @@ Run the **Whole brief** group of `references/brief-writing/brief-review-checklis
 - [ ] Argumentative headings in proper format
 - [ ] Page/word count within applicable limit identified in Step 1A
 - [ ] Voice consistency across all sections (spot-check against applicable brief skill)
+
+### Step 10A: Whole-Brief Cold Read
+
+Launch one Cold-Reader sub-agent on the assembled brief, read from the first page to the last, with the Cold-Reader prompt above (it has read nothing else). Fix every finding the same way as in Step 7A: add the missing fact, write out the missing step, define the term. This is the only review that sees the brief in the order the judge will read it.
 
 ### Step 11: Save and Deliver
 

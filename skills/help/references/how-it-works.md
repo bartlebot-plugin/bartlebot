@@ -60,7 +60,7 @@ Everything lives in the **BartleBot folder**. Each case has a folder named `Plai
 
 ### The drafting protocol (briefs)
 `/bartlebot:draft-brief` never produces a whole brief in one pass. It works in four phases:
-1. **Prepare:** identify the brief type and local-rule limits, read the case file, the model brief, and the key authorities, and ask for any opinions it doesn't have.
+1. **Prepare:** identify the brief type and local-rule limits, read the case file, the firm's brief exemplars, and the key authorities, and ask for any opinions it doesn't have.
 2. **Outline for approval:** the theme, the equities framing, and the argument structure. Nothing is drafted until the attorney approves the outline.
 3. **Draft section by section:** each section is checked by two critics, one for the firm's writing conventions and one cold reader. The attorney approves each section before the next.
 4. **Assemble and check:** quality-control the complete brief, then cite-check and proofread.

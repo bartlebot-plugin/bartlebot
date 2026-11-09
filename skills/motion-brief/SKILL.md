@@ -50,7 +50,7 @@ Distinguish sharply between two different concepts that are often confused:
 - **Burden of Proof**: Identify and show why we meet it. Address burden alongside the legal test in the Argument and Authorities section.
 
 ### 3. Authority and Evidence Strategy
-- **Cite copious authority** - Cite a case, statute, or evidence for every key proposition
+- **Cite authority for every key proposition** - a case, statute, or record evidence; one well-chosen authority with an explanatory parenthetical is better than a string
 - **Use parentheticals** - Include a parenthetical after the citation explaining the case's relevance
 - **Begin parentheticals with gerund** - Each parenthetical should begin with (in order of preference) "holding" "finding," or "noting"
 - **Use placeholders** when specific documents not available: "({cite})", "({find authority})", "({cite statute})"
@@ -204,4 +204,4 @@ Shared brief-writing references live at the plugin root in `references/brief-wri
 
 This skill's own `references/` directory holds the **model brief** (`motion_example.pdf`) demonstrating proper structure and argument development.
 
-Read the conventions, the exemplars, and the model brief before drafting.
+Read the conventions and the exemplars before drafting. Read the model brief only when the firm has no `_system/brief-style-exemplars.md` or counsel asks for it.

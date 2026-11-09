@@ -218,6 +218,17 @@ Never edit a file the user has told you they are editing or working in themselve
 Save every finished file the user will open in its correct folder in the BartleBot folder. End your reply with the file's full Windows path in a code block so the user can paste it into File Explorer and open the file in place, for example `C:\Users\[user]\...\{Folder Name}\[Case-Name]\correspondence\[file name].docx`. Do not send a download card unless the user asks for one: a downloaded copy lands in a separate Downloads folder, and edits to it do not reach the case file.
 ```
 
+### Step 8A: Brief Style Exemplars (optional; can be run again at any time)
+
+Examples steer drafting style more reliably than rules. Offer this step to the first user at a firm, and run it again whenever a user asks to add exemplars ("add a brief exemplar," "use this brief as a model").
+
+1. Ask: *Would you like to give me two to five briefs your firm filed that you consider its best writing, so drafts can follow them?* The user may skip; say that the plugin's own conventions and public exemplars apply until the firm adds its own.
+2. The briefs must be the firm's own filed work or other public court filings. Do not take passages from a treatise, a book, or another firm's unfiled work.
+3. Read each brief. Propose short passages, one or two paragraphs each, covering as many of these as the briefs offer: an introduction; a passage from a statement of facts, with its heading; an affirmative argument that opens with the ruling requested and the reason; a paragraph answering an opposing argument; a paragraph applying an authority with an explanatory parenthetical. Quote exactly, with the brief's name and page. Never save a whole brief; long exemplars cost context on every draft.
+4. Show the proposed passages and ask the user to approve, cut, or swap each. For each one kept, ask in one line what the user values in it, and record the answer as a one-sentence note above the passage.
+5. Write the approved passages to `_system/brief-style-exemplars.md` under a `## Finished exemplars` heading, grouped by kind. If the file does not exist, create it with this opening: "Brief Style Exemplars (firm file). Passages from this firm's filed briefs, and before-and-after pairs: the sentence as first drafted and the sentence counsel filed. BartleBot's draft-brief skill and its critics read this file with the plugin's brief-writing conventions. This file belongs to the firm and is not part of the plugin." Keep any `## ` sections of before-and-after pairs already in the file. In team mode this is a firm-wide file: only the firm-wide manager writes it; anyone else's passages go to the firm queue (team-mode skill).
+6. Tell the user that `/bartlebot:learn` adds before-and-after pairs over time: when counsel edits a drafted section, the drafted sentence and the filed sentence are saved side by side. Pairs teach more than finished passages because they show the specific correction.
+
 ### Step 8: Prompt User to Customize
 
 After creating the folder structure, tell the user:
@@ -229,7 +240,8 @@ After creating the folder structure, tell the user:
    - Section 12 (Task Protocol): Todoist firms add each case's Todoist project ID as cases are created (open-case does this); Task List firms check that the dashboard URL from Step 5C is recorded; firms with no task app have nothing to fill
    - The case nickname table (Section 11): Add nicknames as you create cases
    - Section 22 (Forum Rules): the rules of the courts where the firm litigates, if not already recorded in Step 5A
-4. **To create your first case**, provide a complaint or case documents and use the case-analysis skill, or run `/summarize-authorities` to process authorities.
+4. **Brief style exemplars.** Report the result of Step 8A: the passages saved to `_system/brief-style-exemplars.md`, or that the step was skipped and can be run later by asking to add exemplars.
+5. **To create your first case**, provide a complaint or case documents and use the case-analysis skill, or run `/summarize-authorities` to process authorities.
 
 ### Step 9: Solo or Team
 

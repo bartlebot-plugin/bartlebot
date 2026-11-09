@@ -38,7 +38,8 @@ Before beginning to draft, create a comprehensive list of every argument the opp
 3. **Plan responses**: For each argument, note the planned response strategy (distinguish, counter with authority, challenge factual basis, show irrelevance, etc.)
 4. **Identify needed materials**: For each of the opponent's key authorities, confirm whether you have a copy. If not, request copies using the Westlaw retrieval format above, or note that {find authority} placeholders will be needed
 5. **Identify contrary authority**: For each of the opponent's key cases, identify authority that undermines, limits, or contradicts it
-6. **Confirm standard of review**: Identify the applicable procedural posture and standard of review, and confirm that all planned arguments are framed appropriately for that standard
+6. **Catalog the opponent's vocabulary**: List the defined terms, coinages, labels, and characterizations the opponent uses for the disputed facts, orders, and arguments. For each, decide our own term, one that frames the thing our way and is accurate. Do not carry the opponent's terms into our brief; where one must be mentioned, quote and attribute it
+7. **Confirm standard of review**: Identify the applicable procedural posture and standard of review, and confirm that all planned arguments are framed appropriately for that standard
 
 ## Core Strategic Principles
 
@@ -270,4 +271,4 @@ Shared brief-writing references live at the plugin root in `references/brief-wri
 
 This skill's own `references/` directory holds the **model brief** (`response_example.pdf`) demonstrating proper defensive-with-offensive positioning.
 
-Read the conventions, the exemplars, and the model brief before drafting.
+Read the conventions and the exemplars before drafting. Read the model brief only when the firm has no `_system/brief-style-exemplars.md` or counsel asks for it.

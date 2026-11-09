@@ -36,6 +36,7 @@ Voice, introductions, statement of facts, headings, use of authorities, sentence
 - **Reframe negatively**: "The Court should reject {opponent's} argument that..."
 - **Or show failure**: "{Opponent} also fails to cite any caselaw supporting its contention that..."
 - **Emphasize why they're wrong in same sentence** when referring to their arguments
+- **Keep our vocabulary**: use the defined terms of our opening brief; do not pick up the coinages, labels, or characterizations the opposition uses. Where one must be mentioned, quote and attribute it
 - **Return focus to strongest original arguments**
 - **Maintain initiative** despite responsive format
 
@@ -178,4 +179,4 @@ Shared brief-writing references live at the plugin root in `references/brief-wri
 
 This skill's own `references/` directory holds the **model brief** (`reply_example.pdf`) demonstrating "fight on your own ground" technique.
 
-Read the conventions, the exemplars, and the model brief before drafting.
+Read the conventions and the exemplars before drafting. Read the model brief only when the firm has no `_system/brief-style-exemplars.md` or counsel asks for it.

@@ -53,7 +53,7 @@ Every claim rises or falls on its elements. The claims-and-elements file (01) or
 The case files are not one-time products. They grow with the case. New documents, deposition testimony, and legal developments are incorporated as they arrive. Every modified file gets a date-stamped update log entry.
 
 ### 3. Compact Master Summary, Detailed Specialized Files
-The master summary (00) is kept to ~150 lines — just enough to orient any task. Detailed analysis lives in the specialized files (01–07) and is loaded selectively based on the task.
+The master summary (00) is kept to about 1,200 words (~150 short lines) — just enough to orient any task. Detailed analysis lives in the specialized files (01–07) and is loaded selectively based on the task.
 
 ### 4. Posture Awareness
 Take the firm's posture from the master summary: plaintiff or defendant, individual or class action. If it does not say, ask. For a plaintiff, prove each element and frame discovery around building the case. For a defendant, attack elements rather than proving them, frame defenses affirmatively, and focus discovery on undermining the plaintiff's case.
@@ -212,7 +212,7 @@ Dates."
 - The case-analysis files are secondary summaries and can carry forward errors. Before asserting that a date, claim list, party roster, or procedural fact in someone else's draft is wrong — or relying on one of these files for a filing — verify against the primary document in `docket/`. If the primary document is not in the case folder, flag with `{verify}` instead
 
 ### Usability
-- Master summary stays under ~150 lines
+- Master summary stays under about 1,200 words (~150 short lines); move detail to the specialized files when it grows past that
 - Specialized files use scannable headings
 - Deadlines carry their derivation where computed, and their task and calendar IDs where they exist
 - Tasks live in the task app (protocols §12); `06` never carries a parallel task list
