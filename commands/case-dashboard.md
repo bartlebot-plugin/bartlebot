@@ -6,7 +6,7 @@ argument-hint: '<optional: leave blank for interactive setup, or pass "refresh" 
 
 # Build Case Dashboard
 
-This command builds a Case Dashboard as a private claude.ai artifact. The page fetches calendar events (Google Calendar, or Outlook through the Microsoft 365 connector — `calendars.provider`) (and, when `tasks.app` is `todoist`, Todoist tasks) live through its `mcp` capability every time it opens; for a Task List firm the tasks live in the dashboard's own database and its task panels show and edit them, and with no task app they say so. It displays a card grid of every active case, each with short dated "Next" bullets and drill-down tabs (Overview, Tasks, Events, Judge, Clients, Co-Counsel, Experts, Defense, Procedures).
+This command builds a Case Dashboard as a private claude.ai artifact. The page fetches calendar events (Google Calendar, or Outlook through the Microsoft 365 connector — `calendars.provider`) (and, when `tasks.app` is `todoist`, Todoist tasks) live through its `mcp` capability every time it opens; for a Task List firm the tasks live in the dashboard's own database and its task panels show and edit them, and with no task app they say so. It displays a card grid of every active case, each with short dated "Next" bullets and drill-down tabs (Overview, Tasks, Events, Judge, Clients, Co-Counsel, Experts, Opposing Counsel, Procedures).
 
 Invocation: `/case-dashboard $ARGUMENTS`
 
@@ -44,7 +44,7 @@ List every direct subfolder of the BartleBot folder that does NOT start with `_`
 - `00-master-summary.md` — caption, court, judge, phase, posture, status
 - `06-deadlines-and-tasks.md` — upcoming deadlines, for `next_items` (short bullets) and `next_deadline` (full detail)
 - `03-witness-summaries.md` — client and expert identities, if present
-- `08-contacts.md` or any defense-counsel or co-counsel file; otherwise 00 or correspondence
+- `08-contacts.md` or any opposing-counsel, defense-counsel, or co-counsel file; otherwise 00 or correspondence
 - The `court-procedures/` directory listing
 
 Extract per the skill's schema and `next_items` rules. Flag anything unverifiable with `{verify}` — a placeholder is 100x better than an invented fact.
