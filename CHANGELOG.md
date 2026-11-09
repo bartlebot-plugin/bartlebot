@@ -2,6 +2,12 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v1.8.0 — 2026-11-09
+
+- **"Defense" is now "Opposing Counsel" on the Case Dashboard**, so the label is right whichever side the firm is on. The case field is renamed `defense_counsel` → `opposing_counsel` (card pill, tab, and extraction schema). Rebuilding a dashboard built before v1.8.0 means rewriting each case entry with the renamed field.
+- **Subtasks start hidden.** Each parent task starts collapsed; the arrow beside it (now larger and darker) shows its subtasks. Adding a subtask opens its parent.
+- **Copy path copies a full local path.** A new **Folder location** button beside Show all cases lets each viewer save the full path to the case folder on their own computer (saved with their personal settings). Copy path then copies a full path that pastes into File Explorer's address bar (a path written with `/` keeps `/` separators). Without a folder location, Copy path opens the setting instead.
+
 ## v1.7.1 — 2026-11-09
 
 - **Edit tasks on the Case Dashboard.** Each task (Task List firms) has an Edit link that opens a form in place: title, case, subtask-of, due date, priority, assignee, and notes. The form opens only in the view where Edit was clicked and keeps what you have typed if the list updates while it is open. Changing a subtask's case makes it a top-level task. Deleting a task is still done by asking Claude.
