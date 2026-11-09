@@ -450,7 +450,7 @@ All commands and skills that create tasks must follow these standards. **Always 
 `tasks.app` in `_system/firm-settings.md` names where tasks live:
 
 - **`todoist`** — Todoist, through the Todoist connector. Each case has its own Todoist project (table below).
-- **`tasklist`** — the built-in Task List, a private claude.ai page whose database holds the tasks (task-list skill). One list for the firm; each task carries its case folder name. Page URL: `{task-list-page-url}`
+- **`tasklist`** — the built-in Task List: the tasks live in the Case Dashboard's own database (task-list skill), and people add, edit, complete, and reschedule them on the dashboard. One list for the firm; each task carries its case folder name. Dashboard URL: `{task-list-page-url}`
 - **`none`** — no task app. Report the proposed tasks to the user in the chat and in the run report; do not record them anywhere.
 
 "Create a task" anywhere in the plugin means: in the app named here, after the confirmation table below. Where a skill says "project," read "the case's list" for the Task List.

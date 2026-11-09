@@ -60,7 +60,7 @@ _system/intake-checklists/
 
 ### Step 3: Write _system/protocols.md
 
-Write the full case management protocols file. Use the template version included in this plugin's `references/protocols-template.md` file. This version has placeholder tables for calendar IDs, Todoist project IDs (Todoist firms only), the Task List page URL (Task List firms only), case nicknames, and forum rules (Section 22) that the user will fill in during their first session.
+Write the full case management protocols file. Use the template version included in this plugin's `references/protocols-template.md` file. This version has placeholder tables for calendar IDs, Todoist project IDs (Todoist firms only), the Case Dashboard URL that holds the tasks (Task List firms only), case nicknames, and forum rules (Section 22) that the user will fill in during their first session.
 
 ### Step 4: Write _system/case-index.md
 
@@ -137,13 +137,13 @@ Copy `skills/case-analysis/scripts/link_case_files.py`, `skills/opinion-summary/
 Ask where the firm's tasks should live (AskUserQuestion), one choice:
 
 - **Todoist** — needs a Todoist account for each user and the Todoist connector in Claude. Reminders and phone notifications come from Todoist. One Todoist project per case.
-- **The built-in Task List** — no new account: a private claude.ai page, made now, whose database holds the tasks. People check tasks off on the page. It sends no reminders; the daily brief surfaces tasks that are due.
+- **The built-in Task List** — no new account: the tasks live in the Case Dashboard (a private claude.ai page, built now), in its own database. People add and check off tasks on the dashboard. It sends no reminders; the daily brief surfaces tasks that are due.
 - **None** — no task app. Commands that would add tasks list them in chat and in their reports instead.
 
 Write `tasks.app` (`todoist`, `tasklist`, or `none`) in `_system/firm-settings.md`, then:
 
 - **Todoist:** confirm the Todoist connector is connected. Ask for the firm-level project for tasks that belong to no case (`tasks.firm_project`, `tasks.firm_project_id`; find its ID with `find-projects`, or create the project after the user confirms). Case projects are created by `/bartlebot:open-case` and recorded in the protocols §12 table.
-- **Task List:** create the page per the task-list skill's "Create the Page", and record its URL in `tasks.page_url` and in protocols §12 (`{task-list-page-url}`). Leave the `firm_project` keys as they are; they are Todoist-only. In team mode (Step 9), remind the owner to share the page with each team member as Contributor (or Can edit) so they can check tasks off.
+- **Task List:** build the Case Dashboard now, before any task is written, per the task-list skill's "Set Up" (the case-dashboard skill; it may start with zero cases, and it finds the calendars itself). Record its URL in `tasks.page_url`, in protocols §11 ("Case Dashboard URL"), and in protocols §12 (`{task-list-page-url}`). Leave the `firm_project` keys as they are; they are Todoist-only. In team mode (Step 9), remind the owner to share the dashboard with each team member as Contributor (or Can edit for case managers) so they can add and check off tasks.
 - **None:** nothing to create.
 
 Changing the app later (Edit mode) does not move tasks; follow the task-list skill's "Moving Between Todoist and the Task List".
@@ -220,7 +220,7 @@ After creating the folder structure, tell the user:
 2. **Word templates.** Report the result of Step 5A: templates written, existing files kept, placeholders still open.
 3. **Next step: customize your protocols.** Open `_system/protocols.md` and fill in:
    - Section 11 (Calendaring Protocol): your calendar names and IDs (Outlook: both), and color preferences (Google) or the importance convention (Outlook)
-   - Section 12 (Task Protocol): Todoist firms add each case's Todoist project ID as cases are created (open-case does this); Task List firms check that the page URL from Step 5C is recorded; firms with no task app have nothing to fill
+   - Section 12 (Task Protocol): Todoist firms add each case's Todoist project ID as cases are created (open-case does this); Task List firms check that the dashboard URL from Step 5C is recorded; firms with no task app have nothing to fill
    - The case nickname table (Section 11): Add nicknames as you create cases
    - Section 22 (Forum Rules): the rules of the courts where the firm litigates, if not already recorded in Step 5A
 4. **To create your first case**, provide a complaint or case documents and use the case-analysis skill, or run `/summarize-authorities` to process authorities.
@@ -235,13 +235,13 @@ Ask: **solo** (one lawyer; today's behavior, no roles or queues) or **team** (se
 
 ### Step 9B: Switch a Solo Firm to Team Mode
 
-Run by the firm's current user. Confirm, then: set `team.mode: team`; make the user firm-wide manager and manager of every active case (add each to their profile's case table, letting them mark any as backup or subscriber instead); create the folders in 9A; set up the user's private inbox (Step 13); on a Task List firm, share the Task List page with each colleague as Contributor (or Can edit); append §21 (Team Mode) of `references/protocols-template.md` to `_system/protocols.md` if it is missing; rebuild the roster; and run `team.py problems`. Then tell the user what each colleague does: install BartleBot, connect the BartleBot folder, and run `/setup` (join).
+Run by the firm's current user. Confirm, then: set `team.mode: team`; make the user firm-wide manager and manager of every active case (add each to their profile's case table, letting them mark any as backup or subscriber instead); create the folders in 9A; set up the user's private inbox (Step 13); on a Task List firm, share the Case Dashboard with each colleague as Contributor (or Can edit); append §21 (Team Mode) of `references/protocols-template.md` to `_system/protocols.md` if it is missing; rebuild the roster; and run `team.py problems`. Then tell the user what each colleague does: install BartleBot, connect the BartleBot folder, and run `/setup` (join).
 
 ### Step 10: Optional Scheduled Tasks
 
 Offer these; the user picks which, the time, and the frequency. **Claude does not create these tasks itself.** A task created from chat can show the folder as attached and still run without it. For each task the user picks:
 
-1. Write the prompt. Use only tools that exist in a scheduled cloud run (connectors and the computer link). Task reads and writes follow `tasks.app`: the Todoist connector for `todoist`; `ArtifactData` on `tasks.page_url` for `tasklist` (if the run lacks the tool, the report says tasks could not be read or lists the tasks to add, per the task-list skill); nothing for `none`. Start with a folder check: if the BartleBot folder is not mounted, write nothing, report the failure, and stop (a manager run writes its `_FAILED.md` file, `/manage-cases` Step 0). Save the prompt to `_system/scheduled-task-prompts/<task-name>.md`.
+1. Write the prompt. Use only tools that exist in a scheduled cloud run (connectors and the computer link). Task reads and writes follow `tasks.app`: the Todoist connector for `todoist`; `ArtifactData` on `tasks.page_url` (the Case Dashboard) for `tasklist` (if the run lacks the tool, the report says tasks could not be read or lists the tasks to add, per the task-list skill); nothing for `none`. Start with a folder check: if the BartleBot folder is not mounted, write nothing, report the failure, and stop (a manager run writes its `_FAILED.md` file, `/manage-cases` Step 0). Save the prompt to `_system/scheduled-task-prompts/<task-name>.md`.
 2. Give the user these steps, with the prompt file's full path in a code block: in the Claude desktop app on the computer that holds the BartleBot folder, open Scheduled tasks and create a new task; enter the name and schedule; attach the BartleBot folder; turn on "Require this computer"; paste the prompt; then click run now and approve any folder or computer prompt that appears.
 3. After the test run, check for its output (a manager run's `_system/manager-runs/YYYY-MM-DD_<Initials>.md`, a time write-up's workbook). If a `_FAILED.md` appears instead, say so. The usual cause is a folder approval that wasn't given on the first run: delete the task and create it again in the desktop app.
 4. Tell the user which approval setting the task shows and how to change it.
@@ -260,7 +260,7 @@ Record the cadence in the profile (`run_cadence`).
 
 1. Create the user's profile (Step 9's profile fields; `firm_role: none`, or `firm-backup` if the firm-wide manager named this user).
 2. Show the roster (`team.py roster`). For each case, offer manager (unmanaged cases only), backup (where none is named), subscriber, or not followed (the default).
-3. Confirm the user's connectors (calendar, email, and Todoist if `tasks.app` is `todoist`) and the firm deadlines calendar's sharing. On a Task List firm (`tasklist`), ask the page's owner to share the Task List page (`tasks.page_url`) with this user as Contributor (or Can edit). If a dashboard is in use, ask its owner to share it with this user (Can edit for a case manager, Contributor otherwise). The user's followed cases reach the dashboard on the firm-wide manager's next `/manage-cases` run.
+3. Confirm the user's connectors (calendar, email, and Todoist if `tasks.app` is `todoist`) and the firm deadlines calendar's sharing. Ask the Case Dashboard's owner to share it with this user (Can edit for a case manager, Contributor otherwise); on a Task List firm (`tasklist`) the dashboard holds the tasks, so this is required. The user's followed cases reach the dashboard on the firm-wide manager's next `/manage-cases` run.
 4. If the user manages any case, ask the run cadence.
 5. Set up the user's private inbox (Step 13).
 6. Rebuild the roster and run `team.py problems`; report a double claim at once. Nothing else is created: the firm's `CLAUDE.md`, protocols, templates, and firm settings are shared and stay as they are.
@@ -287,4 +287,4 @@ Tell the user: drop documents in the BartleBot Inbox (or attach them in chat), t
 ### Important Notes
 
 - Check for existing files before writing. If `_system/protocols.md` already exists, it likely has been customized — do NOT overwrite it, `CLAUDE.md`, or `firm-settings.md` without explicit confirmation. Join mode never writes them; edit mode changes `firm-settings.md` only for Steps 5A, 5C, and 9B, after confirmation.
-- The protocols template uses `{your-deadlines-calendar-id}`-style calendar placeholders, which the user must fill in; Todoist project-ID rows (Todoist firms, added as cases open); and `{task-list-page-url}` (written by Step 5C for Task List firms).
+- The protocols template uses `{your-deadlines-calendar-id}`-style calendar placeholders, which the user must fill in; Todoist project-ID rows (Todoist firms, added as cases open); and `{task-list-page-url}` (the Case Dashboard URL, written by Step 5C for Task List firms).

@@ -6,7 +6,7 @@ argument-hint: '<optional: leave blank for interactive setup, or pass "refresh" 
 
 # Build Case Dashboard
 
-This command builds a Case Dashboard as a private claude.ai artifact. The page fetches calendar events (Google Calendar, or Outlook through the Microsoft 365 connector — `calendars.provider`) (and, when `tasks.app` is `todoist`, Todoist tasks) live through its `mcp` capability every time it opens; for a Task List firm its task panels link to the Task List page, and with no task app they say so. It displays a card grid of every active case, each with short dated "Next" bullets and drill-down tabs (Overview, Tasks, Events, Judge, Clients, Co-Counsel, Experts, Defense, Procedures).
+This command builds a Case Dashboard as a private claude.ai artifact. The page fetches calendar events (Google Calendar, or Outlook through the Microsoft 365 connector — `calendars.provider`) (and, when `tasks.app` is `todoist`, Todoist tasks) live through its `mcp` capability every time it opens; for a Task List firm the tasks live in the dashboard's own database and its task panels show and edit them, and with no task app they say so. It displays a card grid of every active case, each with short dated "Next" bullets and drill-down tabs (Overview, Tasks, Events, Judge, Clients, Co-Counsel, Experts, Defense, Procedures).
 
 Invocation: `/case-dashboard $ARGUMENTS`
 
@@ -33,7 +33,7 @@ Check whether a dashboard already exists:
 Follow the skill's **Configuration Discovery** section:
 
 1. Calendars — use Section 11 if populated; otherwise, for Google, call the Google Calendar `list_calendars` tool (resolve its name from the live tool list), or for Outlook ask for the calendar names, and ask which calendar holds firm deadlines and which holds the user's hearings and meetings.
-2. Task app — read `tasks.app` (and `tasks.page_url` for `tasklist`) from `_system/firm-settings.md`. Todoist firms only: use Section 12 if populated; otherwise call `find-projects` and confirm the case-to-project mapping with the user.
+2. Task app — read `tasks.app` from `_system/firm-settings.md` (for `tasklist`, `tasks.page_url` is this dashboard's own URL, or empty before its first publish). Todoist firms only: use Section 12 if populated; otherwise call `find-projects` and confirm the case-to-project mapping with the user.
 3. Connectors — load the `artifact-capabilities` skill and confirm the display name of the calendar connector (Google Calendar or Microsoft 365), and of the Todoist connector for Todoist firms. If a needed connector is missing, stop and tell the user which to connect.
 4. Record any newly discovered values in `_system/protocols.md`.
 
@@ -55,7 +55,7 @@ Show a compact table of the cases found, with each case's phase and `next_items`
 
 ## Step 5: Assemble the Page
 
-Load `dashboard-template.html` from the skill's folder and replace all thirteen tokens per the skill: `{{DASHBOARD_TITLE}}`, `{{FIRM_NAME}}`, `{{VAULT_NAME}}`, `{{USER_CAL_LABEL}}`, `{{CAL_PROVIDER}}`, `{{GCAL_SERVER}}`, `{{TODOIST_SERVER}}`, `{{TASK_APP}}`, `{{TASK_LIST_URL}}`, `{{CALENDARS_CONFIG}}`, `{{CASES_ARRAY}}`, `{{CASE_TAGS}}`, `{{CASE_TODOIST_MAP}}`. Save the result in the outputs directory as `case-dashboard.html` and run the skill's Validation checks.
+Load `dashboard-template.html` from the skill's folder and replace all twelve tokens per the skill: `{{DASHBOARD_TITLE}}`, `{{FIRM_NAME}}`, `{{VAULT_NAME}}`, `{{USER_CAL_LABEL}}`, `{{CAL_PROVIDER}}`, `{{GCAL_SERVER}}`, `{{TODOIST_SERVER}}`, `{{TASK_APP}}`, `{{CALENDARS_CONFIG}}`, `{{CASES_ARRAY}}`, `{{CASE_TAGS}}`, `{{CASE_TODOIST_MAP}}`. Save the result in the outputs directory as `case-dashboard.html` and run the skill's Validation checks.
 
 ## Step 6: Publish
 
@@ -71,7 +71,7 @@ Report:
 
 - Whether the dashboard was created or updated (the card in the app links to it; do not paste the URL unless asked)
 - Number of cases on the dashboard
-- Which calendars are wired in (names, not raw IDs), and how tasks appear (live Todoist, a Task List link, or none)
+- Which calendars are wired in (names, not raw IDs), and how tasks appear (live Todoist, the dashboard's own task list, or none)
 - Whether the weekly refresh is enabled and when it next runs
 - Every `{verify}` flag needing attention
 - That the dashboard is private until the user shares it from the page's Share menu

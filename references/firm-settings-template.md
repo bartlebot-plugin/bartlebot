@@ -38,7 +38,7 @@ calendars:
   firm_calendar: "{verify}"             # calendar ID for firm events (optional)
 tasks:
   app: todoist                          # todoist | tasklist | none (setup asks)
-  page_url: ""                          # tasklist: the Task List page URL (setup writes it)
+  page_url: ""                          # tasklist: the Case Dashboard URL (setup writes it)
   firm_project: "{verify}"              # todoist only: project for firm-level tasks that belong to no case
   firm_project_id: "{verify}"           # todoist only
 billing:
