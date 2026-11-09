@@ -2,6 +2,8 @@
 
 Paragraphs from counsel-edited final briefs (Marcon v. HUB Answer Brief, Fla. 4th DCA, Aug. 2026). Critics and drafters compare drafted sections against these. Record cites normalized to the "R." house form. Case-specific facts are illustrations of technique, not templates to copy.
 
+If the firm keeps `_system/brief-style-exemplars.md` in its BartleBot folder, read it with this file. It holds before-and-after pairs from the firm's own briefs: the drafted sentence beside the sentence counsel filed.
+
 ## Exemplar 1 — Orient, affirm, refute; complete reasoning; citation-fit
 
 Note the three moves: orient to HUB's argument with a cite (without restating it at length), state the affirmative rule the cases actually support, then refute step by step. Every step of the reasoning is spelled out — the reader supplies no premise. The quotation from *Thompson* makes its relevance clear, so no parenthetical is needed there; the record cites anchor every factual assertion.

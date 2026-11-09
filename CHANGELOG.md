@@ -2,6 +2,33 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v1.12.0 — 2026-11-09
+
+- **Firm brief exemplars in setup.** A new optional setup step (8A) takes two to five briefs the firm filed and saves short, approved passages to `_system/brief-style-exemplars.md`. It can be run again at any time. `/bartlebot:learn` and the draft-brief learning loop now offer to save before-and-after pairs to the same file when counsel rewrites a drafted passage.
+- **Model briefs are a fallback.** The long model-brief PDFs are read only when a firm has no exemplars file or counsel asks, which saves context on every brief.
+- **Master summary cap by words.** About 1,200 words, not 150 lines; a few long lines could hold several pages.
+- Getting Started: new sections on teaching the firm's brief style and on choosing a model.
+
+## v1.11.1 — 2026-11-09
+
+Refinements to the v1.11.0 brief-style rules (v1.11.0 was not released).
+
+- A short sentence placed for effect is allowed sparingly, once or twice in a brief, after the point is proved.
+- Defined terms are chosen to tell our side's story and used consistently. The brief never adopts the other side's coinages, labels, or characterizations; where one must be mentioned, it is quoted and attributed. The outline lists the brief's defined terms, and response and reply briefs catalog the opponent's vocabulary before drafting.
+- One or two authorities are plenty; a string cite is for showing overwhelming weight of authority.
+- "Moreover" and its kin are allowed, with a more specific connective preferred in most cases.
+
+## v1.11.0 — 2026-11-09
+
+Brief style, rewritten from a comparison of drafted briefs against the versions counsel filed.
+
+- **New "Register and Reasoning" section at the top of the brief-writing conventions; it controls.** Formal, complete sentences that carry their reasoning; no aphorisms, fragments, or short sentences placed for effect. "Fewer words, never fewer steps." Each section opens with the ruling requested and the reason. Parties, documents, and terms are introduced formally and then used exactly; no coined labels. A record cite after every factual sentence, the introduction included. An explanatory parenthetical for every authority, and one or two authorities in place of a string.
+- **Rules removed or reversed.** The one-short-sentence-per-page rule, the semicolon-contrast and dash-for-effect techniques, rhetorical questions, and "homespun sayings" are gone. No connective is banned ("Moreover" is allowed). Exact dates are allowed. Pointed characterization of the opponent's arguments is allowed in the Introduction and Argument when the cite proves it; the Statement of Facts stays factual.
+- **The reader is described, not graded.** The Audience rule now describes a busy judge or clerk who is legally sophisticated and new to the case.
+- **Critics.** The Conventions Critic no longer has to find something to change, and its tightening pass may not remove a step of reasoning, a defined term, a cite, or a logical connective. The Cold-Reader Critic is given what precedes the section in reading order, and a new Step 10A runs a cold read of the assembled brief.
+- **Firm exemplars.** Drafting and the critics read `_system/brief-style-exemplars.md` when a firm keeps one (before-and-after pairs from its own briefs). The file is the firm's and is not part of the plugin.
+- Review checklist items 8, 16, 31, 35, 38, and 43 rewritten to match. Memos and letters are unchanged.
+
 ## v1.10.0 — 2026-11-09
 
 First of the structural builds leading to v2.0.

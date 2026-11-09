@@ -510,6 +510,27 @@ Highlights worth knowing on day one:
 
 ---
 
+## 11A. Teaching BartleBot your firm's brief style
+
+Briefs are drafted under the plugin's brief-writing conventions, which ask for formal,
+complete sentences, every step of the reasoning written out, sections that open with the
+ruling requested, and defined terms that tell your side's story. Your firm's own writing
+is the better guide. Setup offers to take two to five briefs your firm filed and save
+short passages from them to `_system/brief-style-exemplars.md`; ask Claude to "add a
+brief exemplar" at any time to add more. When you rewrite a drafted passage, run
+`/bartlebot:learn` and Claude will offer to save the drafted sentence beside yours.
+Those before-and-after pairs are the strongest teaching material the system has.
+
+## 11B. Choosing a model
+
+BartleBot works with whichever Claude model you select. As a starting point: use the most
+capable model available to you for brief drafting, case evaluation, research memos, and
+cite checking, where judgment and accuracy matter most; a mid-tier model is enough for
+the daily brief, email scan, timesheets, Word conversion, tables of authorities, and
+case views, which follow scripts or fixed formats. Anything that calendars a deadline
+deserves a capable model. These are suggestions, not tested results; judge by your own
+drafts.
+
 ## 12. Keeping the system current
 
 As you and Claude work, use `/bartlebot:learn` at the end of a session to capture

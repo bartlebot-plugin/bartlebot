@@ -65,7 +65,7 @@ Each case lives in a subfolder of the BartleBot folder named with a short hyphen
 ## 2. The Master Summary (00-master-summary.md)
 
 ### Purpose
-The master summary is the single file loaded into context for EVERY task involving a case. It must be compact — no more than roughly 150 lines of markdown — so it provides essential orientation without crowding out working space.
+The master summary is the single file loaded into context for EVERY task involving a case. It must be compact — no more than about 1,200 words (roughly 150 short lines of markdown; count words, because a few long lines can hold several pages) — so it provides essential orientation without crowding out working space.
 
 ### What It Contains
 - Case caption, court, case number, judge, posture (Plaintiff/Defendant)

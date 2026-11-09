@@ -24,7 +24,7 @@ Used by the draft-brief Conventions Critic (Step 7A) and the Step 10 quality-con
 ## Statement of Facts
 6. Does the opening sentence set the scene from altitude and sound the theme, with no date or docket cite in it?
 7. Strike every characterizing adjective or adverb ("dilatory," "candid," "egregious"). Is the detail that would let the judge reach that characterization present instead?
-8. Can any exact date be replaced by elapsed time or sequence without loss?
+8. Does each event the reader must place in sequence carry its exact date, with elapsed time added where the interval is the point?
 9. Do the fact headings, read alone, tell the story in verb-driven sentences (past tense for past events) that favor us without arguing?
 10. In technical passages, is every sentence after the first about a person or entity doing something?
 11. Is every unfavorable fact conceded in a subordinate clause with its favorable context, before the opponent can raise it?
@@ -35,7 +35,7 @@ Used by the draft-brief Conventions Critic (Step 7A) and the Step 10 quality-con
 13. Are subheadings factual and specific to this case rather than topical labels? Are alternative grounds stated as "even if" headings? Is each heading one complete sentence with a "because" where it helps?
 14. Is there an umbrella paragraph between every heading and its first subheading, stating the substance of what follows?
 15. Read the first sentence of each paragraph in order. Do the openers, by themselves, prove the heading? Does each answer the question the judge would ask next?
-16. Does the section open with its conclusion, and is every step of reasoning from rule to fact to conclusion spelled out (no enthymemes)?
+16. Does the section open with the ruling requested and the reason ("The Court should … because …"), and is every step of reasoning from rule to fact to conclusion written out, including the sentence that says what follows from the facts (no enthymemes)?
 17. Standard of Review: decisional framework only (appellate standard and procedural-posture framing); the substantive test appears at the top of Argument and Authorities, not here.
 
 ## Argument — authorities
@@ -56,16 +56,16 @@ Used by the draft-brief Conventions Critic (Step 7A) and the Step 10 quality-con
 
 ## All sections — sentence level
 30. Word sweep: any verb propped by an adverb; any "take into consideration"-style phrase; "pursuant to," "with respect to," "instant case"; "inextricably," "bald assertions," "eminently," "goes without saying," "it is important to note"? ("Conclusory" and "second bite at the apple" are allowed.)
-31. Openers: do sentences repeatedly begin However, Moreover, Furthermore, Additionally, Accordingly, Nevertheless, Consequently? Flag if repeated or mannered; recast with But, Nor, And, So, Yet, or move the connector inside the sentence. A single well-placed use is not a violation.
+31. Aphorism sweep: does any slogan, fragment, balanced contrast built for rhythm, rhetorical question, or figure of speech stand in for reasoning? Replace it with a complete sentence that states the point and why it follows. A short sentence placed for effect is allowed once or twice in a brief, after the point is proved; flag more than that. Does each connective state the actual logical relationship, with "Moreover" and its kin used only where nothing more specific fits?
 32. Does any sentence exceed about 40 words without earning it? Is the passive voice under a fifth of sentences? Any pair of sentences about the same actor that should be joined with a leading participial clause? Are lists and contrasts parallel in form?
 33. Does each paragraph open by bridging from the end of the previous one (repeated key word, pointing sentence, this/that/these)?
 34. Is any rhetorical device overused or mannered, calling attention to form over substance? Flag only if repeated or self-conscious; a single, well-placed device (including antithesis, a contrasting pair, or a three-item list) is not a violation. (Voice section controls.)
-35. Terms of art used where they exist; every reference preceded by the facts a judge who has read nothing else would need to follow it.
+35. Terms of art used where they exist. Every party, document, and term introduced formally on first reference with its short form, then used exactly as defined. Each defined term and each name for a disputed thing frames it our way; no coinage, label, or characterization is adopted from the opponent's brief (where theirs must be mentioned, it is quoted and attributed). The court named ("the trial court"). Every reference preceded by the facts a judge who has read nothing else would need to follow it.
 36. Citations: does every sentence that can take a cite have one — factual sentences (record cite), legal propositions, and absence assertions — placed after the sentence rather than mid-sentence, with an explanatory parenthetical unless a quotation in the text already makes the case's relevance plain? Any missing support carries {cite}, {find authority}, or {verify}.
 
 ## Endings
 37. Does each major section end with a one-sentence ask?
-38. Does the last argument section end on a parting thought or apt short quotation before the ask?
+38. If the last argument section ends on a parting thought, is it one plain sentence or an apt short quotation, not a slogan?
 39. Is the conclusion one sentence (or an approved wrap-up that recasts the introduction's reasons without restating facts or standards)?
 
 ## Credibility (every section)
@@ -74,6 +74,6 @@ Used by the draft-brief Conventions Critic (Step 7A) and the Step 10 quality-con
 ## Whole brief (Step 10 only — section critics cannot judge these)
 41. Skim test: reading only the headings and subheadings, does a judge know why we win?
 42. Is any orienting formula used more than twice across the brief?
-43. Is there at least one sentence of seven words or fewer on every page?
+43. Is every defined term used the same way from first reference to last, and is every cross-reference filled in?
 44. Does each section open by bridging from the end of the previous section, and do the sections in sequence build the case the introduction promised?
 45. For an opposition or reply: is every argument in the pre-draft inventory answered somewhere, and is each answered once?
