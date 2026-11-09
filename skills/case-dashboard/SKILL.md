@@ -10,12 +10,12 @@ description: Build and maintain a Case Dashboard — a private claude.ai artifac
 The Case Dashboard is a private claude.ai artifact, published with the `Artifact` tool, that renders every active case as a card with:
 
 - Caption, court, phase, billing reference, and short dated "Next" bullets
-- Drill-down modal with tabs for Overview, Tasks, Events, Judge, Clients, Co-Counsel, Experts, Defense, and Procedures
+- Drill-down modal with tabs for Overview, Tasks, Events, Judge, Clients, Co-Counsel, Experts, Opposing Counsel, and Procedures
 - "This Week" panels for calendar events and tasks across all cases (live Todoist tasks when `tasks.app` is `todoist`; the built-in Task List's tasks, kept in the dashboard's own database, when it is `tasklist`; a "No task app" note when it is `none`)
 
-Live data comes through the page's `mcp` capability: the page calls the viewer's calendar connector (Google Calendar, or the Microsoft 365 connector for Outlook — `calendars.provider` in firm settings), and the Todoist connector when `tasks.app` is `todoist`, every time it opens. For a Task List firm (`tasklist`) the dashboard IS the task list: tasks are documents in the page's own database (collection `tasks`, written by Claude through the task-list skill and by people on the page), shown live in This Week, See all tasks, the Overview tab's Next tasks, and the Tasks tab, where people with Contributor access or higher can add, edit, complete, and reschedule tasks, and hide or show subtasks with the arrows (subtasks start shown). There is no separate Task List page. Each case's **metadata** (caption, parties, judge, phase, next items, etc.) lives in the page's database, one entry per case ("Shared Data" below); a snapshot is also baked into the HTML as the fallback when the database cannot be reached. Updating a case means writing its database entry, not republishing the page; the page is republished only when the template changes.
+Live data comes through the page's `mcp` capability: the page calls the viewer's calendar connector (Google Calendar, or the Microsoft 365 connector for Outlook — `calendars.provider` in firm settings), and the Todoist connector when `tasks.app` is `todoist`, every time it opens. For a Task List firm (`tasklist`) the dashboard IS the task list: tasks are documents in the page's own database (collection `tasks`, written by Claude through the task-list skill and by people on the page), shown live in This Week, See all tasks, the Overview tab's Next tasks, and the Tasks tab, where people with Contributor access or higher can add, edit, complete, and reschedule tasks, and show or hide subtasks with the arrows (subtasks start hidden; the arrow beside a parent task shows them). There is no separate Task List page. Each case's **metadata** (caption, parties, judge, phase, next items, etc.) lives in the page's database, one entry per case ("Shared Data" below); a snapshot is also baked into the HTML as the fallback when the database cannot be reached. Updating a case means writing its database entry, not republishing the page; the page is republished only when the template changes.
 
-Each viewer sees the cases they follow (team mode), can pin or hide cases privately, and can switch on "Show all cases."
+Each viewer sees the cases they follow (team mode), can pin or hide cases privately, and can switch on "Show all cases." Each viewer can also set a **Folder location** (the full path to the case folder on their own computer, saved with their personal settings); **Copy path** buttons then copy a full local path that pastes into File Explorer's address bar. The page cannot know where the folder is on each computer, and browsers block links from claude.ai to local files, so there is no clickable file link.
 
 The artifact is private to the user until they share it from the page's Share menu. A shared viewer sees live data only from their own connectors.
 
@@ -40,7 +40,7 @@ The artifact is private to the user until they share it from the page's Share me
 - Dates: calendar all-day values go through `parseGCalDate()` and Todoist due dates through `parseTaskDate()`. Never pass a date-only string (`YYYY-MM-DD` or `...T00:00:00Z`) straight to `new Date()` — it parses as UTC and shows the previous day in U.S. time zones. Do not remove or bypass either helper.
 - Never introduce `window.cowork` or any Cowork artifact API. Those tools were retired on 10/7/2026.
 - The popup's Status and Deadline notes render through `detailBulletsHtml()`; links are built by `obsidianHref()` from `OBSIDIAN_VAULT` (the `{{VAULT_NAME}}` token). Each link is a plain `<a href="obsidian://open?vault=…&file=…" target="_blank">` with no click handler. Users open them with claude.ai's "open links in default browser" option, which hands the link to Obsidian, so keep them plain anchors. Never edit `detailBulletsHtml`, `obsidianHref`, or `OBSIDIAN_VAULT`.
-- The page writes only the viewer's own pin/hide settings (`data/users/<id>/dashboard`, with browser storage as a fallback). Case data flows from case files to the dashboard, never the reverse. Never edit the SHARED DATA AND PERSONAL VIEW block, `isCaseShown`, or `startSharedView` except to fix them in the template.
+- The page writes only the viewer's own pin/hide/show-all settings and Folder location (`localRoot`) (`data/users/<id>/dashboard`, with browser storage as a fallback). Case data flows from case files to the dashboard, never the reverse. Never edit the SHARED DATA AND PERSONAL VIEW block, `isCaseShown`, or `startSharedView` except to fix them in the template.
 
 ## Configuration Discovery
 
@@ -95,7 +95,7 @@ Always read:
 
 Read if present:
 
-- `08-contacts.md`, `defense-counsel.md`, or similar — for `defense_counsel` and `co_counsel`. Otherwise extract from 00 or recent correspondence.
+- `08-contacts.md`, `opposing-counsel.md`, `defense-counsel.md`, or similar — for `opposing_counsel` and `co_counsel`. Otherwise extract from 00 or recent correspondence.
 - `court-procedures/` directory listing — filenames only, for the Procedures tab. Do not read their contents.
 
 ### Extraction schema (per case)
@@ -126,8 +126,8 @@ Read if present:
   clients:   [{ name: "Jane Smith", role: "Named Plaintiff", contact: "..." }],
   co_counsel: [{ firm: "Firm X", attorneys: ["Jane Roe"], contact: "..." }],
   experts:   [{ name: "Dr. Smith", role: "Damages expert" }],
-  defense_counsel: [{
-    firm: "Defense Firm LLP", represents: "Acme Corp.",
+  opposing_counsel: [{                    // the other side's counsel, whichever side the firm is on
+    firm: "Opposing Firm LLP", represents: "Acme Corp.",
     attorneys: ["Bob Jones"], address: "...", phone: "...", fax: "...", email: "...",
     source: "Answer, 2026-03-04"
   }],
@@ -259,6 +259,7 @@ Load the `artifact-capabilities` skill before the first publish (it governs the 
 - **Sharing (team mode):** the owner shares the page from its Share menu: **Can edit** for case managers, **Contributor** for everyone else.
 - **Refresh of case data:** write the changed `cases/` entries with `ArtifactData`; do not republish the page.
 - **Template change or rebuild of an existing dashboard:** pass `url` = the recorded Case Dashboard URL, `file_path`, and a short `label`. OMIT `capabilities` and `icon` so the stored declaration and icon carry forward (pass the full declaration above only when upgrading a dashboard published before the database existed, when upgrading a dashboard whose stored rules lack the `tasks` rule (published before v1.7.0) on a Task List firm, or when `tasks.app` changed to or from `todoist` since the last publish, so the `mcp` servers match the new task app). If the publish is refused because the artifact changed since your copy, read the live version (`action: "read"`), re-apply the changes to it, and publish again.
+- **Rebuild of a dashboard built before v1.8.0:** case entries written then carry `defense_counsel`. When rebuilding from this template, rewrite each `cases/` entry with the field renamed to `opposing_counsel` (read the entry, rename the field, `set` it with `if_version`), or the Opposing Counsel tab shows nothing for that case.
 - **After every successful publish:** copy the published file to `_system/dashboard/case-dashboard_source_<today>.html` and delete the previous source copy. If `rm` fails with "Operation not permitted", request delete permission for the folder first. The source copy must always match what is live.
 - **If the publish fails or the `Artifact` tool is unavailable:** do not replace or delete the existing source copy. Save the patched file as `_system/dashboard/case-dashboard_PENDING-PUSH_<today>.html` and say so at the top of the report.
 - After publishing, say in one sentence what changed. Do not paste the URL unless the user asks.
@@ -390,4 +391,5 @@ carried forward.
 | Refresh reintroduces stale data | Source copy drifted from the live page (a publish without a source-copy update) | Read the live page with the Artifact tool, rebuild the source copy from it, then re-apply the changes |
 | Publish refused | The artifact changed since your copy | Read the live version, re-apply the changes, publish again |
 | All-day event shows one day early | The connector returns all-day dates as UTC-midnight ISO strings | Keep the template's `parseGCalDate` helper when editing |
+| Copy path pastes as a search (File Explorer or the browser treats it as a search term) | No Folder location set, or a dashboard built before v1.8.0 (which copies a folder-relative path) | Click **Folder location** beside Show all cases and paste the folder's full path from File Explorer's address bar; rebuild older dashboards from the current template |
 | Obsidian link does nothing | Browser blocked the custom-scheme link, or Obsidian not running | Use claude.ai's "open links in default browser" option; confirm the Obsidian vault name matches `vault.name` in firm settings |

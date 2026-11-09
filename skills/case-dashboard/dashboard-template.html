@@ -252,7 +252,7 @@ header.top .meta .date { font-weight: 600; color: #1f2937; font-size: 13px; }
 /* Dashboard tasks (tasks.app: tasklist) */
 .list li.dt-row { align-items: center; gap: 6px; }
 .list li.dt-child { padding-left: 24px; }
-.dt-arrow { background: none; border: 0; padding: 0; width: 16px; flex-shrink: 0; color: #64748b; font-size: 11px; cursor: pointer; line-height: 1; }
+.dt-arrow { background: none; border: 0; padding: 0; width: 20px; flex-shrink: 0; color: #475569; font-size: 15px; font-weight: 700; cursor: pointer; line-height: 1; }
 .dt-arrow:hover { color: #1f2937; }
 .dt-sp { display: inline-block; width: 16px; flex-shrink: 0; }
 .dt-chk { margin: 0; flex-shrink: 0; cursor: pointer; }
@@ -325,6 +325,15 @@ header.top .meta .date { font-weight: 600; color: #1f2937; font-size: 13px; }
 .show-all { font-size: 12px; color: #475569; display: inline-flex; align-items: center; gap: 5px; margin-left: 10px; white-space: nowrap; }
 .show-all input { margin: 0; }
 .cases-header .right { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.root-btn { font-size: 12px; color: #475569; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 3px 8px; cursor: pointer; white-space: nowrap; }
+.root-btn:hover { color: #1e40af; border-color: #93c5fd; }
+.root-bar { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; margin: 0 0 12px; font-size: 12px; color: #334155; }
+.root-bar label { display: block; margin-bottom: 6px; }
+.root-bar .root-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.root-bar input { flex: 1 1 260px; min-width: 0; font: inherit; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 4px; }
+.root-bar button { font: inherit; padding: 4px 10px; border: 1px solid #cbd5e1; border-radius: 4px; background: #f8fafc; cursor: pointer; }
+.root-bar button.primary { background: #1e40af; border-color: #1e40af; color: #fff; }
+.root-bar .root-note { color: #64748b; margin-top: 6px; }
 </style>
 
 <div class="wrap">
@@ -368,7 +377,17 @@ header.top .meta .date { font-weight: 600; color: #1f2937; font-size: 13px; }
     <button data-filter="prefiling">Pre-Filing</button>
   </div>
   <label class="show-all" id="show-all-wrap" hidden><input type="checkbox" id="show-all"> Show all cases <span id="hidden-count"></span></label>
+  <button class="root-btn" id="root-btn" type="button">Folder location</button>
   </div>
+</div>
+<div class="root-bar" id="root-bar" hidden>
+  <label for="root-input">Full path to the <strong>{{VAULT_NAME}}</strong> folder on your computer (from File Explorer's address bar)</label>
+  <div class="root-row">
+    <input type="text" id="root-input" placeholder="C:\Users\you\Dropbox\{{VAULT_NAME}}" spellcheck="false" autocomplete="off">
+    <button type="button" class="primary" id="root-save">Save</button>
+    <button type="button" id="root-cancel">Cancel</button>
+  </div>
+  <div class="root-note">Saved for you only. Copy path then copies a full path you can paste into File Explorer's address bar.</div>
 </div>
 
 <div class="cards" id="cards"></div>
@@ -483,7 +502,7 @@ function connErrText(m) {
 // PERSONAL VIEW STATE (see SHARED DATA AND PERSONAL VIEW below)
 // =================================================================
 let ALL_CASES = CASES.slice();
-const VIEW = { hidden: [], pinned: [], showAll: false, followed: null };
+const VIEW = { hidden: [], pinned: [], showAll: false, followed: null, localRoot: "" };
 let _weekEvCache = null;
 let _weekTodoRaw = null;
 function isCaseShown(sn) {
@@ -592,7 +611,7 @@ function renderCards(filter) {
         <span class="pill"><strong>${c.clients.length}</strong> client${c.clients.length === 1 ? "" : "s"}</span>
         <span class="pill"><strong>${c.co_counsel.length}</strong> co-counsel</span>
         <span class="pill"><strong>${c.experts.length}</strong> expert${c.experts.length === 1 ? "" : "s"}</span>
-        <span class="pill"><strong>${c.defense_counsel.length}</strong> defense</span>
+        <span class="pill"><strong>${c.opposing_counsel.length}</strong> opposing</span>
         <span class="pill"><strong>${c.court_procedures_files.length}</strong> procedure${c.court_procedures_files.length === 1 ? "" : "s"}</span>
       </div>
     </div>
@@ -637,7 +656,7 @@ const TABS = [
   { id: "clients", label: "Clients" },
   { id: "cocounsel", label: "Co-Counsel" },
   { id: "experts", label: "Experts" },
-  { id: "defense", label: "Defense" },
+  { id: "opposing", label: "Opposing Counsel" },
   { id: "procedures", label: "Procedures" }
 ];
 
@@ -765,9 +784,9 @@ function renderTab(c, tab) {
       mBody.innerHTML = `<div class="modal-section"><h3>Experts</h3>
         ${personList(c.experts, "No experts retained (or not yet captured in the case files).")}</div>`;
       break;
-    case "defense":
-      mBody.innerHTML = `<div class="modal-section"><h3>Defense Counsel</h3>
-        ${personList(c.defense_counsel, "Defense counsel not captured in the case files.")}</div>`;
+    case "opposing":
+      mBody.innerHTML = `<div class="modal-section"><h3>Opposing Counsel</h3>
+        ${personList(c.opposing_counsel, "Opposing counsel not captured in the case files.")}</div>`;
       break;
     case "procedures":
       mBody.innerHTML = `
@@ -775,7 +794,7 @@ function renderTab(c, tab) {
           ${docList(c.court_procedures_files, basePath)}
         </div>
         <div class="modal-section"><h3>Tip</h3>
-          <p style="font-size:12px;color:#64748b;">Click <em>Copy path</em> on any file to copy its location, then paste into Windows Explorer to open.</p>
+          <p style="font-size:12px;color:#64748b;">Set your <em>Folder location</em> (beside Show all cases) once, then click <em>Copy path</em> on any file to copy its full location and paste it into File Explorer\u2019s address bar to open it.</p>
         </div>`;
       break;
     case "tasks":
@@ -790,14 +809,50 @@ function renderTab(c, tab) {
     btn.addEventListener("click", async e => {
       e.stopPropagation();
       try {
-        await navigator.clipboard.writeText(btn.dataset.path);
-        showToast("Path copied to clipboard");
+        if (!VIEW.localRoot) {
+          openRootBar();
+          showToast("Set your folder location first, then click Copy path again");
+          return;
+        }
+        await navigator.clipboard.writeText(fullLocalPath(btn.dataset.path));
+        showToast("Full path copied \u2014 paste it into File Explorer's address bar");
       } catch {
         showToast("Copy failed — select the filename manually");
       }
     });
   });
 }
+
+// Folder location: each viewer's own path to the case folder, so Copy path
+// can copy a full local path (the page cannot know where the folder is).
+function fullLocalPath(rel) {
+  let r = String(rel || "");
+  const pre = OBSIDIAN_VAULT + "\\";
+  if (r.startsWith(pre)) r = r.slice(pre.length);
+  const root = VIEW.localRoot.replace(/[\\/]+$/, "");
+  const unix = root.includes("/") && !root.includes("\\");
+  if (unix) r = r.replace(/\\/g, "/");
+  return root + (unix ? "/" : "\\") + r;
+}
+function openRootBar() {
+  const bar = document.getElementById("root-bar");
+  document.getElementById("root-input").value = VIEW.localRoot;
+  bar.hidden = false;
+}
+document.getElementById("root-btn").addEventListener("click", () => {
+  const bar = document.getElementById("root-bar");
+  if (bar.hidden) openRootBar(); else bar.hidden = true;
+});
+document.getElementById("root-cancel").addEventListener("click", () => {
+  document.getElementById("root-bar").hidden = true;
+});
+document.getElementById("root-save").addEventListener("click", () => {
+  const v = document.getElementById("root-input").value.trim().replace(/^["']+|["']+$/g, "").trim();
+  VIEW.localRoot = v;
+  savePrefs();
+  document.getElementById("root-bar").hidden = true;
+  showToast(v ? "Folder location saved" : "Folder location cleared");
+});
 
 function showToast(msg) {
   const t = document.getElementById("toast");
@@ -1545,7 +1600,7 @@ document.getElementById("see-all-todos").addEventListener("click", async () => {
 // Due dates are local YYYY-MM-DD strings, read through parseTaskDate().
 // =================================================================
 let DT = [], dtLoaded = false, dtDb = null, dtProblem = "", dtResched = null;
-const dtClosed = new Set(); // parent task ids whose subtasks are hidden (all start shown)
+const dtOpen = new Set(); // parent task ids whose subtasks are shown (all start hidden)
 let dtEditing = null, dtEditScope = ""; // task whose edit form is open, and the view it opened in (week | next | case | all)
 function dtNorm(id, d) {
   return {
@@ -1588,14 +1643,14 @@ function dtRowHtml(t, opts, kids, isChild) {
   const dateText = t.due ? formatTaskDate(t.due) + (t.due_time ? " " + t.due_time : "") : "no date";
   const isOverdue = !!t.due && t.due < dtToday();
   const arrow = kids && kids.length
-    ? `<button class="dt-arrow" data-dt-act="fold" data-id="${esc(t.id)}" aria-expanded="${!dtClosed.has(t.id)}" aria-label="${!dtClosed.has(t.id) ? "Hide" : "Show"} ${kids.length} subtask${kids.length === 1 ? "" : "s"}">${!dtClosed.has(t.id) ? "▾" : "▸"}</button>`
+    ? `<button class="dt-arrow" data-dt-act="fold" data-id="${esc(t.id)}" aria-expanded="${dtOpen.has(t.id)}" aria-label="${dtOpen.has(t.id) ? "Hide" : "Show"} ${kids.length} subtask${kids.length === 1 ? "" : "s"}">${dtOpen.has(t.id) ? "▾" : "▸"}</button>`
     : `<span class="dt-sp"></span>`;
   const when = dtResched === t.id
     ? `<input type="date" class="dt-date" data-dt-act="due" data-id="${esc(t.id)}" value="${esc(t.due)}" aria-label="New due date">`
     : `<button class="dt-when" data-dt-act="resched" data-id="${esc(t.id)}" title="Reschedule">${esc(dateText)}</button>`;
   const tag = opts.showCase ? `<span class="case-tag">${esc(dtCaseLabel(t.case))}</span>` : "";
   const pl = t.priority < 4 ? "P" + t.priority + " · " : "";
-  const sub = kids && kids.length && dtClosed.has(t.id) ? `<span class="dt-meta">${kids.length} subtask${kids.length === 1 ? "" : "s"}</span>` : "";
+  const sub = kids && kids.length && !dtOpen.has(t.id) ? `<span class="dt-meta">${kids.length} subtask${kids.length === 1 ? "" : "s"}</span>` : "";
   const who = t.assignee ? `<span class="dt-meta">${esc(t.assignee)}</span>` : "";
   const notes = !opts.compact && t.notes ? `<div class="dt-notes">${esc(t.notes.slice(0, 180))}${t.notes.length > 180 ? "…" : ""}</div>` : "";
   return `<li class="dt-row${isChild ? " dt-child" : ""}">${arrow}<input type="checkbox" class="dt-chk" data-dt-act="done" data-id="${esc(t.id)}" ${done ? "checked" : ""} aria-label="Complete: ${esc(t.title)}">
@@ -1614,7 +1669,7 @@ function dtListHtml(list, opts, top) {
   const tree = dtTree(list);
   const rows = (top || tree.top).map(t => {
     const k = tree.kids.get(t.id) || [];
-    return dtRowHtml(t, opts, k, false) + (!dtClosed.has(t.id) ? k.map(c => dtRowHtml(c, opts, null, true)).join("") : "");
+    return dtRowHtml(t, opts, k, false) + (dtOpen.has(t.id) ? k.map(c => dtRowHtml(c, opts, null, true)).join("") : "");
   }).join("");
   return `<ul class="list${opts.compact ? " compact" : ""}">${rows}</ul>`;
 }
@@ -1729,7 +1784,7 @@ document.addEventListener("click", ev => {
   const el = ev.target.closest("[data-dt-act]");
   if (!el) return;
   const a = el.dataset.dtAct, id = el.dataset.id;
-  if (a === "fold") { dtClosed.has(id) ? dtClosed.delete(id) : dtClosed.add(id); dtRefreshAll(); }
+  if (a === "fold") { dtOpen.has(id) ? dtOpen.delete(id) : dtOpen.add(id); dtRefreshAll(); }
   else if (a === "edit") {
     const box = el.closest("#todo-body, #dt-next, #dt-case, #dt-all");
     dtEditScope = box ? ({ "todo-body": "week", "dt-next": "next", "dt-case": "case", "dt-all": "all" })[box.id] : "";
@@ -1787,7 +1842,7 @@ document.addEventListener("submit", ev => {
   if (!title) return;
   const id = "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const parent = String(fd.get("parent") || "");
-  if (parent) dtClosed.delete(parent);
+  if (parent) dtOpen.add(parent);
   dtWrite(id, {
     title, case: String(fd.get("case") || ""), due: String(fd.get("due") || ""), due_time: "",
     priority: Number(fd.get("priority")) || 2, parent, assignee: String(fd.get("assignee") || "").trim(),
@@ -1826,12 +1881,13 @@ function applyPrefs(p) {
   VIEW.hidden = Array.isArray(p && p.hidden) ? p.hidden.slice() : [];
   VIEW.pinned = Array.isArray(p && p.pinned) ? p.pinned.slice() : [];
   VIEW.showAll = !!(p && p.showAll);
+  VIEW.localRoot = p && typeof p.localRoot === "string" ? p.localRoot : "";
 }
 function loadLocalPrefs() {
   try { const s = JSON.parse(localStorage.getItem("case-dashboard-prefs") || "null"); if (s) applyPrefs(s); } catch (e) {}
 }
 function savePrefs() {
-  const p = { hidden: VIEW.hidden, pinned: VIEW.pinned, showAll: VIEW.showAll };
+  const p = { hidden: VIEW.hidden, pinned: VIEW.pinned, showAll: VIEW.showAll, localRoot: VIEW.localRoot };
   try { localStorage.setItem("case-dashboard-prefs", JSON.stringify(p)); } catch (e) {}
   if (_prefsRef) {
     clearTimeout(_prefsTimer);
@@ -1861,7 +1917,7 @@ function normalizeCase(c) {
   const arr = v => Array.isArray(v) ? v : [];
   return Object.assign({}, c, {
     clients: arr(c.clients), co_counsel: arr(c.co_counsel), experts: arr(c.experts),
-    defense_counsel: arr(c.defense_counsel), court_procedures_files: arr(c.court_procedures_files),
+    opposing_counsel: arr(c.opposing_counsel), court_procedures_files: arr(c.court_procedures_files),
     next_items: arr(c.next_items), judge: c.judge || {}
   });
 }

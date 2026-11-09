@@ -111,4 +111,5 @@ Court deadlines go on the firm's deadlines calendar, in Google Calendar or Outlo
 - **Every command appears twice** — two copies of the plugin are installed (for example, one from a file and one from the GitHub marketplace). Remove one under Customize > Plugins.
 - **"No profile carries your email"** — team mode, and you have not joined yet. Run `/bartlebot:setup`.
 - **"Queued for [initials]"** — you are not the acting manager of that case, so the change waits in its `_queue/` for the manager's next run. Nothing is lost.
+- **Copy path on the Case Dashboard pastes as a search** — set your **Folder location** (the button beside Show all cases) to the full path of the case folder on your computer, copied from File Explorer's address bar. It is saved for you only; Copy path then copies a full path you can paste into File Explorer.
 - **A scheduled manager run did nothing** — look for `_system/manager-runs/…_FAILED.md`; the run started without the BartleBot folder attached. Run `/bartlebot:manage-cases` by hand.
