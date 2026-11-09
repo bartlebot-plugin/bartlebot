@@ -2,6 +2,15 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v2.0.0 — 2026-11-09
+
+Version 2.0 completes the restructuring and brief-style work of v1.10.0 through v1.12.0 (below): every command is a skill with stated paths to its reference files; the brief-writing conventions are rebuilt around formal register, explicit reasoning, and defined terms that tell the client's story; and a firm can teach the system its own style with exemplars. This release adds adjustments made after redraft tests of the v1.12 rules, which fixed register and missing reasoning but at first produced text that was too long, mechanical, and flat.
+
+- **Economy.** State each step once; cut sentences that only announce or restate; tell a sequence of events in one sentence where it reads cleanly; a heading and its first sentence must not repeat each other; a revised section should not be longer than the draft it replaces without added substance.
+- **Variety.** No connective or sentence pattern more than twice in a section.
+- **Advocacy.** Pointed characterization of the opponent's arguments is encouraged where the cite proves it, and established idioms of advocacy ("end run," "Worse still") are welcome. Formal does not mean bloodless.
+- Review checklist items 29 and 32 rewritten to match. (v1.12.1 was v1.12.0 with only the version number changed; v1.12.2 was not released.)
+
 ## v1.12.0 — 2026-11-09
 
 - **Firm brief exemplars in setup.** A new optional setup step (8A) takes two to five briefs the firm filed and saves short, approved passages to `_system/brief-style-exemplars.md`. It can be run again at any time. `/bartlebot:learn` and the draft-brief learning loop now offer to save before-and-after pairs to the same file when counsel rewrites a drafted passage.
