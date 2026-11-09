@@ -23,6 +23,8 @@ zz_closed/ without breaking them), use forward slashes, and encode spaces as
 Scope: every .md file in a case folder except under drafts/, templates/, and
 any folder whose name starts with "_" or "." (drafts are written for Word,
 which never carries links). Nothing outside case folders is touched.
+Closed cases in zz_closed/ are skipped unless named with --case (links from
+an active case to a closed case's documents still resolve).
 
 Usage:
   python3 link_case_files.py "<BartleBot folder>"            # dry run, report only
@@ -72,7 +74,9 @@ def is_case(path):
 
 def case_folders(root, only=None):
     out = []
-    for parent in (root, os.path.join(root, 'zz_closed')):
+    # Closed cases (zz_closed/) are scanned only when named with --case.
+    parents = [root] + ([os.path.join(root, 'zz_closed')] if only else [])
+    for parent in parents:
         if not os.path.isdir(parent):
             continue
         for name in sorted(os.listdir(parent)):
@@ -249,7 +253,7 @@ def _bare(text, note_dir, case_dir, index, res, note_rel, n):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('root', help='Path to the BartleBot folder')
-    ap.add_argument('--case', action='append', help='Limit to this case folder (repeatable)')
+    ap.add_argument('--case', action='append', help='Limit to this case folder (repeatable); closed cases in zz_closed/ are skipped unless named here')
     ap.add_argument('--apply', action='store_true', help='Write changes (default: dry run)')
     ap.add_argument('--report', default=None)
     ap.add_argument('--no-report', action='store_true')

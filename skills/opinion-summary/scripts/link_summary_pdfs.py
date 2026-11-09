@@ -21,7 +21,8 @@ summary (protocols §20). Matching never guesses:
 
 PDFs are searched in the summary's own case first, then in every case's
 legal-research/ (a cross-case link). Anything unmatched or ambiguous is
-reported, not linked.
+reported, not linked. Closed cases in zz_closed/ are skipped unless named
+with --case (their PDFs can still be linked from an active case).
 
 Usage:
   python3 -I -B link_summary_pdfs.py "<BartleBot folder>"             # dry run
@@ -63,14 +64,21 @@ def enc(path):
 
 def cases(root, only):
     out = []
-    for parent in (root, os.path.join(root, 'zz_closed')):
+    # Closed cases (zz_closed/) are processed only when named with --case;
+    # their PDFs stay in the cross-case search index either way.
+    closed = os.path.join(root, 'zz_closed')
+    for parent in (root, closed):
         if not os.path.isdir(parent):
             continue
         for name in sorted(os.listdir(parent)):
             p = os.path.join(parent, name)
             if name.startswith(('_', '.')) or not os.path.isfile(os.path.join(p, '00-master-summary.md')):
                 continue
-            out.append((name, p, (not only) or name in only))
+            if only:
+                selected = name in only
+            else:
+                selected = parent != closed
+            out.append((name, p, selected))
     return out
 
 
@@ -174,7 +182,8 @@ def find(summary_path, title, own_idx, all_idx):
 def main():
     ap = argparse.ArgumentParser(description='Link case summaries to their opinion PDFs.')
     ap.add_argument('root')
-    ap.add_argument('--case', action='append')
+    ap.add_argument('--case', action='append',
+                    help='Limit to this case folder (repeatable); closed cases in zz_closed/ are skipped unless named here')
     ap.add_argument('--apply', action='store_true')
     ap.add_argument('--no-backup', action='store_true')
     a = ap.parse_args()
