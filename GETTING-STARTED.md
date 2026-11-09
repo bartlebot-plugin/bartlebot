@@ -45,7 +45,7 @@ skill files, and points to the exact command.
 
 | Software | Used for |
 |---|---|
-| **Todoist** | Tasks, if the firm chooses it in setup: one project per case (protocols §12), phone reminders, the dashboard's task panels, the daily brief. Without it, use BartleBot's built-in **Task List** (a private claude.ai page; no new account, no reminders; the daily brief lists what is due) or no task app. |
+| **Todoist** | Tasks, if the firm chooses it in setup: one project per case (protocols §12), phone reminders, the dashboard's task panels, the daily brief. Without it, use BartleBot's built-in **Task List** (kept in the Case Dashboard; no new account, no reminders; the daily brief lists what is due) or no task app. |
 | **Obsidian** | Browsing the case files as linked notes. Setup can install the folder settings (Section 4, Step 6). |
 | **Typora** (or another Markdown editor) | Reading and editing the case files, drafts, and other Markdown files in a formatted view outside Claude. |
 | **FreshBooks**, with an **n8n** (or similar) automation | Posting approved timesheets and keeping the matter and timekeeper lookup current (Section 10). Without it, timesheets drafts entries only. |
@@ -203,8 +203,8 @@ Open `_system/protocols.md` and fill in:
   preferences (Google) or the importance convention (Outlook), and the
   case nickname table (add a nickname as you open each case).
 - **Section 12 (Tasks):** Todoist firms list each case's Todoist project ID
-  (open-case adds them as cases open). Task List firms need only the page URL, which
-  setup records. Firms with no task app have nothing to fill.
+  (open-case adds them as cases open). Task List firms need only the Case Dashboard URL,
+  which setup records. Firms with no task app have nothing to fill.
 
 With the connectors from Section 3, Claude can look these up: say "fill in our
 calendar IDs in the protocols" (and, for Todoist, "and the Todoist project IDs").
@@ -275,8 +275,8 @@ SharePoint library synced to each computer) without overwriting each other's wor
   anyone, as always.
 - **Deadlines and tasks.** Anyone may calendar a deadline or add a task, after Claude
   checks for a duplicate; a subscriber's addition leaves a notice for the manager.
-  On a Task List firm, the page's owner shares the page with you as Contributor so
-  you can check tasks off.
+  On a Task List firm, the dashboard's owner shares the dashboard with you as
+  Contributor so you can add and check off tasks.
 - **Your own inbox.** Each person has a private `BartleBot Inbox` folder that only they
   can see, outside the shared folder. Right-click a file > **Send to > BartleBot Inbox**
   (or attach it in chat), then run `/bartlebot:process-inbox`. Claude checks the document
@@ -432,9 +432,10 @@ invoke them by name. The major ones:
 - **daily-brief** — a short morning brief in chat for the cases you follow: today's
   events, deadlines in the next week, tasks due, and emails that need action. Writes
   nothing. Setup can schedule it.
-- **task-list** — the built-in Task List for firms that chose it instead of Todoist: a
-  private claude.ai page that holds the case tasks. Other skills add, find, complete,
-  and delete tasks there; you check them off on the page.
+- **task-list** — the built-in Task List for firms that chose it instead of Todoist: the
+  case tasks live in the Case Dashboard's own database. Other skills add, find,
+  complete, and delete tasks there; you add, edit, check off, and reschedule them on
+  the dashboard, with arrows to hide or show subtasks.
 - **timesheets** — draft time entries from email, calendar, and daily
   activity, your own or (for a listed assistant) an attorney's (see Section 10).
 

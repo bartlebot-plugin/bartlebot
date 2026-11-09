@@ -249,6 +249,25 @@ header.top .meta .date { font-weight: 600; color: #1f2937; font-size: 13px; }
 .priority.p2 { color: #9a3412; font-weight: 500; }
 .priority.p3 { color: #1e40af; }
 .overdue { color: #991b1b; font-weight: 700; }
+/* Dashboard tasks (tasks.app: tasklist) */
+.list li.dt-row { align-items: center; gap: 6px; }
+.list li.dt-child { padding-left: 24px; }
+.dt-arrow { background: none; border: 0; padding: 0; width: 16px; flex-shrink: 0; color: #64748b; font-size: 11px; cursor: pointer; line-height: 1; }
+.dt-arrow:hover { color: #1f2937; }
+.dt-sp { display: inline-block; width: 16px; flex-shrink: 0; }
+.dt-chk { margin: 0; flex-shrink: 0; cursor: pointer; }
+.dt-when { background: none; border: 0; padding: 0; font: inherit; text-align: left; cursor: pointer; color: inherit; }
+.dt-when:hover { text-decoration: underline; }
+.dt-date { font: inherit; font-size: 11px; padding: 1px 3px; border: 1px solid #cbd5e1; border-radius: 4px; }
+.dt-meta { color: #64748b; font-size: 11px; margin-left: 4px; }
+.dt-notes { color: #64748b; font-size: 11px; margin-top: 2px; }
+.dt-add { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.dt-add input, .dt-add select { font: inherit; font-size: 12px; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 5px; background: #fff; color: #1f2937; }
+.dt-add input[name=title] { flex: 1 1 220px; min-width: 0; }
+.dt-editbtn { background: none; border: 0; padding: 0 2px; font: inherit; font-size: 11px; color: #2563eb; cursor: pointer; flex-shrink: 0; }
+.dt-editbtn:hover { text-decoration: underline; }
+.dt-add button.dt-cancel { background: #e2e8f0; color: #1f2937; }
+.dt-add button { font: inherit; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 5px; border: 0; background: #2563eb; color: #fff; cursor: pointer; }
 
 .doc-list { display: flex; flex-direction: column; gap: 4px; }
 .doc {
@@ -442,21 +461,16 @@ async function callMcp(toolConst, args) {
 // =================================================================
 // =================================================================
 // TASK APP (tasks.app in firm settings). "todoist" shows live Todoist tasks.
-// "tasklist" and "none" show a note instead: a page cannot read another
-// artifact's database, so Task List tasks stay on the Task List page.
-// Anything else (including an unfilled token) means "todoist", so a
-// dashboard built before this setting behaves exactly as before.
+// "tasklist" keeps the tasks in THIS page's database (collection `tasks`; see
+// DASHBOARD TASKS below). "none" shows a note. Anything else (including an
+// unfilled token) means "todoist", so a dashboard built before this setting
+// behaves exactly as before.
 // =================================================================
 const TASK_APP = (function (v) { return (v === "tasklist" || v === "none") ? v : "todoist"; })("{{TASK_APP}}");
-const TASK_LIST_URL = (function (u) { return /^https:\/\/claude\.ai\/[^\s"'<>]*$/.test(u) ? u : ""; })("{{TASK_LIST_URL}}");
 const TASKS_LIVE = TASK_APP === "todoist";
+const DASH_TASKS = TASK_APP === "tasklist";
 document.querySelectorAll(".cal-name").forEach(el => { el.textContent = CAL_NAME; });
 function taskNoteHtml() {
-  if (TASK_APP === "tasklist") {
-    return TASK_LIST_URL
-      ? `<div class="empty-section">Tasks are kept on the firm's <a href="${esc(TASK_LIST_URL)}" target="_blank" rel="noopener">Task List</a>.</div>`
-      : `<div class="empty-section">Tasks are kept on the firm's Task List page.</div>`;
-  }
   return `<div class="empty-section">No task app. Tasks are not tracked on this dashboard.</div>`;
 }
 // Calendar errors come through the shared bridge, whose message names Todoist.
@@ -809,6 +823,7 @@ function localViewHtml(c) {
 // Per-case Tasks + Events renderers (called from modal)
 // =================================================================
 async function renderCaseTasks(c) {
+  if (DASH_TASKS) { dtRenderCaseTab(c); return; }
   if (!TASKS_LIVE) {
     mBody.innerHTML = `<div class="modal-section"><h3>Tasks — ${esc(c.short_name)}</h3>${taskNoteHtml()}</div>`;
     return;
@@ -994,7 +1009,9 @@ async function renderCaseOverview(c) {
 
   // Top 5 upcoming tasks (soonest due date first, then undated).
   let tasksHtml;
-  if (!TASKS_LIVE) {
+  if (DASH_TASKS) {
+    tasksHtml = `<div id="dt-next" data-case="${esc(c.short_name)}">${dtNextHtml(c.short_name)}</div>`;
+  } else if (!TASKS_LIVE) {
     tasksHtml = taskNoteHtml();
   } else if (tasks && tasks.error) {
     tasksHtml = `<div class="empty-section">Couldn't load tasks: ${esc(tasks.error)}</div>`;
@@ -1397,6 +1414,7 @@ async function fetchTodoistAllCaseTasks() {
 async function loadWeekTodos() {
   const body = document.getElementById("todo-body");
   const countEl = document.getElementById("todo-count");
+  if (DASH_TASKS) { dtRenderWeek(); return; }
   if (!TASKS_LIVE) {
     body.innerHTML = taskNoteHtml();
     countEl.textContent = "—";
@@ -1471,6 +1489,7 @@ document.getElementById("see-all-events").addEventListener("click", async () => 
 
 document.getElementById("see-all-todos").addEventListener("click", async () => {
   mTitle.textContent = "All Case Tasks";
+  if (DASH_TASKS) { dtRenderAll(); return; }
   if (!TASKS_LIVE) {
     mSub.innerHTML = "";
     mTabs.innerHTML = "";
@@ -1514,6 +1533,285 @@ document.getElementById("see-all-todos").addEventListener("click", async () => {
   const errorNote = tasks._errors ? `<div class="empty-section" style="margin-bottom:10px;">Some projects failed to load: ${esc(tasks._errors.join("; "))}</div>` : "";
   mBody.innerHTML = errorNote + html;
 });
+
+// =================================================================
+// DASHBOARD TASKS (tasks.app: tasklist)
+// Tasks are documents in this page's database, collection `tasks` (fields:
+// title, case, due, due_time, priority 1-4, parent, assignee, notes, status
+// open|done, created_at, completed_at, created_by, source). `case` is the case
+// folder name (= short_name), "" for a firm task. Claude writes the same
+// documents with ArtifactData (task-list skill). Contributors and up may add,
+// complete and reschedule (db rule on `tasks`); Viewers read only.
+// Due dates are local YYYY-MM-DD strings, read through parseTaskDate().
+// =================================================================
+let DT = [], dtLoaded = false, dtDb = null, dtProblem = "", dtResched = null;
+const dtClosed = new Set(); // parent task ids whose subtasks are hidden (all start shown)
+let dtEditing = null, dtEditScope = ""; // task whose edit form is open, and the view it opened in (week | next | case | all)
+function dtNorm(id, d) {
+  return {
+    id, title: String(d.title || "(untitled)"), case: String(d.case || ""),
+    due: /^\d{4}-\d{2}-\d{2}$/.test(d.due || "") ? d.due : "",
+    due_time: /^\d{2}:\d{2}$/.test(d.due_time || "") ? d.due_time : "",
+    priority: [1, 2, 3, 4].includes(Number(d.priority)) ? Number(d.priority) : 2,
+    parent: String(d.parent || ""), assignee: String(d.assignee || ""),
+    notes: String(d.notes || ""), status: d.status === "done" ? "done" : "open"
+  };
+}
+function dtYmd(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function dtToday() { return dtYmd(new Date()); }
+function dtPlus(n) { const d = new Date(); d.setDate(d.getDate() + n); return dtYmd(d); }
+function dtCmp(a, b) { return (a.due || "9999").localeCompare(b.due || "9999") || a.priority - b.priority || a.title.localeCompare(b.title); }
+function dtOpenTasks() { return DT.filter(t => t.status === "open"); }
+function dtCaseLabel(sn) { return sn ? shortLabel(sn) : "Firm"; }
+function dtStatusHtml() {
+  if (!dtLoaded) return `<div class="loading">Loading tasks…</div>`;
+  if (dtProblem) return `<div class="empty-section">${esc(dtProblem)}</div>`;
+  return "";
+}
+// One row. `kids` = open subtasks of this task within the list being drawn.
+function dtEditHtml(t, isChild) {
+  const hasKids = DT.some(x => x.parent === t.id && x.status === "open");
+  const parents = hasKids ? [] : dtOpenTasks().filter(x => x.case === t.case && !x.parent && x.id !== t.id).sort(dtCmp);
+  return `<li class="dt-row${isChild ? " dt-child" : ""}"><form class="dt-add dt-edit" data-dt-form="edit" data-id="${esc(t.id)}" style="flex:1;margin:0">
+    <input name="title" value="${esc(t.title)}" aria-label="Task" required>
+    <select name="case" aria-label="Case"><option value="">Firm (no case)</option>${ALL_CASES.map(c => `<option value="${esc(c.short_name)}"${c.short_name === t.case ? " selected" : ""}>${esc(c.short_name)}</option>`).join("")}${t.case && !ALL_CASES.some(c => c.short_name === t.case) ? `<option value="${esc(t.case)}" selected>${esc(t.case)}</option>` : ""}</select>
+    ${hasKids ? `<input type="hidden" name="parent" value="">` : `<select name="parent" aria-label="Subtask of"><option value="">Not a subtask</option>${parents.map(x => `<option value="${esc(x.id)}"${x.id === t.parent ? " selected" : ""}>Subtask of: ${esc(x.title.slice(0, 60))}</option>`).join("")}</select>`}
+    <input name="due" type="date" value="${esc(t.due)}" aria-label="Due date">
+    <select name="priority" aria-label="Priority">${[1, 2, 3, 4].map(p => `<option value="${p}"${p === t.priority ? " selected" : ""}>P${p}</option>`).join("")}</select>
+    <input name="assignee" value="${esc(t.assignee)}" placeholder="Assignee" aria-label="Assignee" size="8">
+    <input name="notes" value="${esc(t.notes)}" placeholder="Notes" aria-label="Notes" style="flex:1 1 100%">
+    <button type="submit">Save</button><button type="button" class="dt-cancel" data-dt-act="cancel-edit">Cancel</button></form></li>`;
+}
+function dtRowHtml(t, opts, kids, isChild) {
+  if (dtEditing === t.id && dtEditScope === opts.scope && dtDb) return dtEditHtml(t, isChild);
+  const done = t.status === "done";
+  const dateText = t.due ? formatTaskDate(t.due) + (t.due_time ? " " + t.due_time : "") : "no date";
+  const isOverdue = !!t.due && t.due < dtToday();
+  const arrow = kids && kids.length
+    ? `<button class="dt-arrow" data-dt-act="fold" data-id="${esc(t.id)}" aria-expanded="${!dtClosed.has(t.id)}" aria-label="${!dtClosed.has(t.id) ? "Hide" : "Show"} ${kids.length} subtask${kids.length === 1 ? "" : "s"}">${!dtClosed.has(t.id) ? "▾" : "▸"}</button>`
+    : `<span class="dt-sp"></span>`;
+  const when = dtResched === t.id
+    ? `<input type="date" class="dt-date" data-dt-act="due" data-id="${esc(t.id)}" value="${esc(t.due)}" aria-label="New due date">`
+    : `<button class="dt-when" data-dt-act="resched" data-id="${esc(t.id)}" title="Reschedule">${esc(dateText)}</button>`;
+  const tag = opts.showCase ? `<span class="case-tag">${esc(dtCaseLabel(t.case))}</span>` : "";
+  const pl = t.priority < 4 ? "P" + t.priority + " · " : "";
+  const sub = kids && kids.length && dtClosed.has(t.id) ? `<span class="dt-meta">${kids.length} subtask${kids.length === 1 ? "" : "s"}</span>` : "";
+  const who = t.assignee ? `<span class="dt-meta">${esc(t.assignee)}</span>` : "";
+  const notes = !opts.compact && t.notes ? `<div class="dt-notes">${esc(t.notes.slice(0, 180))}${t.notes.length > 180 ? "…" : ""}</div>` : "";
+  return `<li class="dt-row${isChild ? " dt-child" : ""}">${arrow}<input type="checkbox" class="dt-chk" data-dt-act="done" data-id="${esc(t.id)}" ${done ? "checked" : ""} aria-label="Complete: ${esc(t.title)}">
+    <span class="when ${isOverdue ? "overdue" : ""}">${when}</span>
+    <span class="what">${tag}<span class="priority p${t.priority}">${esc(pl)}${esc(t.title)}</span>${who}${sub}${notes}</span>${dtDb ? `<button class="dt-editbtn" data-dt-act="edit" data-id="${esc(t.id)}" aria-label="Edit: ${esc(t.title)}">Edit</button>` : ""}</li>`;
+}
+// Draw `list` (open tasks) as top-level rows with their subtasks beneath.
+// A subtask whose parent is not in `list` is drawn as a top-level row.
+function dtTree(list) {
+  const ids = new Set(list.map(t => t.id)), kids = new Map();
+  list.forEach(t => { if (t.parent && ids.has(t.parent)) { if (!kids.has(t.parent)) kids.set(t.parent, []); kids.get(t.parent).push(t); } });
+  kids.forEach(a => a.sort(dtCmp));
+  return { top: list.filter(t => !(t.parent && ids.has(t.parent))).sort(dtCmp), kids };
+}
+function dtListHtml(list, opts, top) {
+  const tree = dtTree(list);
+  const rows = (top || tree.top).map(t => {
+    const k = tree.kids.get(t.id) || [];
+    return dtRowHtml(t, opts, k, false) + (!dtClosed.has(t.id) ? k.map(c => dtRowHtml(c, opts, null, true)).join("") : "");
+  }).join("");
+  return `<ul class="list${opts.compact ? " compact" : ""}">${rows}</ul>`;
+}
+function dtAddFormHtml(sn, withCase) {
+  const caseSel = withCase
+    ? `<select name="case" aria-label="Case"><option value="">Firm (no case)</option>${ALL_CASES.map(c => `<option value="${esc(c.short_name)}">${esc(c.short_name)}</option>`).join("")}</select>`
+    : `<input type="hidden" name="case" value="${esc(sn)}">`;
+  const parents = withCase ? [] : dtOpenTasks().filter(t => t.case === sn && !t.parent).sort(dtCmp);
+  const parentSel = parents.length
+    ? `<select name="parent" aria-label="Subtask of"><option value="">Not a subtask</option>${parents.map(t => `<option value="${esc(t.id)}">Subtask of: ${esc(t.title.slice(0, 60))}</option>`).join("")}</select>`
+    : "";
+  return `<form class="dt-add" data-dt-form="add">
+    <input name="title" placeholder="Add a task" aria-label="New task" required>
+    ${caseSel}${parentSel}
+    <input name="due" type="date" aria-label="Due date">
+    <select name="priority" aria-label="Priority"><option value="1">P1</option><option value="2" selected>P2</option><option value="3">P3</option><option value="4">P4</option></select>
+    <input name="assignee" placeholder="Assignee" aria-label="Assignee" size="8">
+    <button type="submit">Add</button></form>`;
+}
+function dtRenderWeek() {
+  const body = document.getElementById("todo-body");
+  const countEl = document.getElementById("todo-count");
+  const st = dtStatusHtml();
+  if (st) { body.innerHTML = st; countEl.textContent = "—"; return; }
+  const wk = dtPlus(7);
+  const list = dtOpenTasks().filter(t => t.due && t.due <= wk);
+  countEl.textContent = list.length;
+  body.innerHTML = list.length
+    ? dtListHtml(list, { showCase: true, scope: "week" })
+    : `<ul class="list"><li class="empty">No tasks due or overdue this week.</li></ul>`;
+}
+function dtNextHtml(sn) {
+  const st = dtStatusHtml();
+  if (st) return st;
+  const tree = dtTree(dtOpenTasks().filter(t => t.case === sn));
+  if (!tree.top.length) return `<div class="empty-section">No open tasks for this case.</div>`;
+  return dtListHtml(dtOpenTasks().filter(t => t.case === sn), { compact: true, scope: "next" }, tree.top.slice(0, 5));
+}
+function dtCaseBodyHtml(sn) {
+  const st = dtStatusHtml();
+  if (st) return st;
+  const list = dtOpenTasks().filter(t => t.case === sn);
+  if (!list.length) return `<div class="empty-section">No open tasks for this case.</div>`;
+  const tree = dtTree(list), t0 = dtToday(), wk = dtPlus(7);
+  const b = { "Overdue": [], "This Week": [], "Later": [], "No Due Date": [] };
+  tree.top.forEach(t => b[!t.due ? "No Due Date" : t.due < t0 ? "Overdue" : t.due <= wk ? "This Week" : "Later"].push(t));
+  return Object.keys(b).filter(k => b[k].length).map(k =>
+    `<div class="modal-section"><h3>${k} <span style="color:#94a3b8;font-weight:500">(${b[k].length})</span></h3>${dtListHtml(list, { scope: "case" }, b[k])}</div>`).join("");
+}
+function dtRenderCaseTab(c) {
+  const n = dtOpenTasks().filter(t => t.case === c.short_name).length;
+  mBody.innerHTML = `<div class="modal-section"><h3>Open Tasks — ${esc(c.short_name)} <span style="color:#94a3b8;font-weight:500" id="dt-case-n">(${n})</span></h3>
+    ${dtDb ? dtAddFormHtml(c.short_name, false) : ""}</div>
+    <div id="dt-case" data-case="${esc(c.short_name)}">${dtCaseBodyHtml(c.short_name)}</div>`;
+}
+function dtAllBodyHtml() {
+  const st = dtStatusHtml();
+  if (st) return st;
+  const open = dtOpenTasks();
+  if (!open.length) return `<div class="empty-section">No open tasks.</div>`;
+  const order = ALL_CASES.map(c => c.short_name);
+  const keys = [...new Set(open.map(t => t.case))].sort((a, b) => {
+    const ia = a ? (order.indexOf(a) + 1 || 9e3) : 1e4, ib = b ? (order.indexOf(b) + 1 || 9e3) : 1e4;
+    return ia - ib || a.localeCompare(b);
+  });
+  return keys.map(k => {
+    const list = open.filter(t => t.case === k);
+    return `<div class="modal-section"><h3>${esc(k || "Firm")} <span style="color:#94a3b8;font-weight:500">(${list.length})</span></h3>${dtListHtml(list, { scope: "all" })}</div>`;
+  }).join("");
+}
+function dtRenderAll() {
+  mSub.innerHTML = `<span class="badge phase-settlement">Grouped by case</span>`;
+  mTabs.innerHTML = "";
+  currentCaseName = null;
+  currentTab = "dt-all";
+  mBody.innerHTML = `<div class="modal-section">${dtDb ? dtAddFormHtml("", true) : ""}</div><div id="dt-all">${dtAllBodyHtml()}</div>`;
+  modal.classList.add("open");
+}
+// Redraw every task view on screen. Add forms sit outside the redrawn parts,
+// so typing in one survives a database update.
+function dtRefreshAll() {
+  const ef = document.querySelector("form[data-dt-form=edit]");
+  const kept = ef && ef.dataset.id === dtEditing ? Object.fromEntries(new FormData(ef)) : null;
+  if (dtEditing && !DT.some(t => t.id === dtEditing && t.status === "open")) dtEditing = null;
+  dtRenderWeek();
+  const next = document.getElementById("dt-next");
+  if (next) next.innerHTML = dtNextHtml(next.dataset.case);
+  const cs = document.getElementById("dt-case");
+  if (cs) {
+    cs.innerHTML = dtCaseBodyHtml(cs.dataset.case);
+    const n = document.getElementById("dt-case-n");
+    if (n) n.textContent = "(" + dtOpenTasks().filter(t => t.case === cs.dataset.case).length + ")";
+  }
+  const all = document.getElementById("dt-all");
+  if (all) all.innerHTML = dtAllBodyHtml();
+  if (kept) document.querySelectorAll("form[data-dt-form=edit]").forEach(f => {
+    Object.entries(kept).forEach(([k, v]) => { const el = f.elements[k]; if (el) el.value = v; });
+  });
+}
+function dtWriteErr(e) {
+  const c = e && e.code;
+  showToast(c === "permission_denied" || c === "not_granted" ? "You can view tasks but not change them." : "That change didn't save. Try again.");
+}
+async function dtWrite(id, data, isNew) {
+  if (!dtDb) { showToast("The task database isn't available here."); return; }
+  try {
+    const ref = dtDb.collection("tasks").doc(id);
+    if (isNew) await ref.set(data); else await ref.update(data);
+  } catch (e) { dtWriteErr(e); }
+}
+document.addEventListener("click", ev => {
+  const el = ev.target.closest("[data-dt-act]");
+  if (!el) return;
+  const a = el.dataset.dtAct, id = el.dataset.id;
+  if (a === "fold") { dtClosed.has(id) ? dtClosed.delete(id) : dtClosed.add(id); dtRefreshAll(); }
+  else if (a === "edit") {
+    const box = el.closest("#todo-body, #dt-next, #dt-case, #dt-all");
+    dtEditScope = box ? ({ "todo-body": "week", "dt-next": "next", "dt-case": "case", "dt-all": "all" })[box.id] : "";
+    dtEditing = id; dtResched = null; dtRefreshAll();
+    const f = document.querySelector("form[data-dt-form=edit] input[name=title]"); if (f) f.focus();
+  }
+  else if (a === "cancel-edit") { dtEditing = null; dtRefreshAll(); }
+  else if (a === "resched") {
+    dtResched = id; dtRefreshAll();
+    const inp = document.querySelector(`input.dt-date[data-id="${CSS.escape(id)}"]`);
+    if (inp) { inp.focus(); try { inp.showPicker && inp.showPicker(); } catch (e) {} }
+  }
+});
+document.addEventListener("change", ev => {
+  const el = ev.target.closest("[data-dt-act]");
+  if (!el) return;
+  const a = el.dataset.dtAct, id = el.dataset.id;
+  if (a === "done") {
+    const done = el.checked;
+    dtWrite(id, { status: done ? "done" : "open", completed_at: done ? new Date().toISOString() : "" });
+    if (done) showToast("Task completed.");
+  } else if (a === "due") {
+    dtResched = null;
+    dtWrite(id, { due: el.value || "" });
+    dtRefreshAll();
+  }
+});
+document.addEventListener("focusout", ev => {
+  if (ev.target.matches && ev.target.matches("input.dt-date") && dtResched) {
+    setTimeout(() => { if (dtResched && !document.activeElement?.matches?.("input.dt-date")) { dtResched = null; dtRefreshAll(); } }, 200);
+  }
+});
+document.addEventListener("submit", ev => {
+  const ef = ev.target.closest("form[data-dt-form=edit]");
+  if (ef) {
+    ev.preventDefault();
+    const fd = new FormData(ef), id = ef.dataset.id;
+    const title = String(fd.get("title") || "").trim();
+    if (!title) return;
+    const kase = String(fd.get("case") || "");
+    const old = DT.find(t => t.id === id);
+    let parent = String(fd.get("parent") || "");
+    if (old && kase !== old.case) parent = "";   // a subtask stays in its parent's case
+    dtEditing = null;
+    dtWrite(id, { title, case: kase, parent, due: String(fd.get("due") || ""), priority: Number(fd.get("priority")) || 2,
+      assignee: String(fd.get("assignee") || "").trim(), notes: String(fd.get("notes") || "") });
+    dtRefreshAll();
+    return;
+  }
+  const f = ev.target.closest("form[data-dt-form=add]");
+  if (!f) return;
+  ev.preventDefault();
+  const fd = new FormData(f);
+  const title = String(fd.get("title") || "").trim();
+  if (!title) return;
+  const id = "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const parent = String(fd.get("parent") || "");
+  if (parent) dtClosed.delete(parent);
+  dtWrite(id, {
+    title, case: String(fd.get("case") || ""), due: String(fd.get("due") || ""), due_time: "",
+    priority: Number(fd.get("priority")) || 2, parent, assignee: String(fd.get("assignee") || "").trim(),
+    notes: "", status: "open", created_at: new Date().toISOString(), completed_at: "",
+    created_by: "page", source: ""
+  }, true);
+  f.reset();
+});
+async function dtStart() {
+  dtRefreshAll();
+  for (let i = 0; i < 50 && !(window.claude && typeof window.claude.use === "function"); i++) {
+    await new Promise(r => setTimeout(r, 100));
+  }
+  if (window.claude && typeof window.claude.use === "function") {
+    try { dtDb = await window.claude.use("db"); } catch (e) { dtDb = null; }
+  }
+  if (!dtDb) { dtLoaded = true; dtProblem = "The task database isn't reachable. Open this page on claude.ai while signed in."; dtRefreshAll(); return; }
+  const timer = setTimeout(() => { if (!dtLoaded) { dtLoaded = true; dtProblem = "Tasks are taking a while to load. They'll appear when the database answers."; dtRefreshAll(); } }, 10000);
+  dtDb.collection("tasks").onSnapshot(snap => {
+    clearTimeout(timer); dtLoaded = true; dtProblem = "";
+    DT = snap.docs.filter(d => d.exists).map(d => dtNorm(d.id, d.data() || {}));
+    dtRefreshAll();
+  }, () => { clearTimeout(timer); dtLoaded = true; dtProblem = "Couldn't read the task database. Reload the page to try again."; dtRefreshAll(); });
+}
 
 // =================================================================
 // SHARED DATA AND PERSONAL VIEW
@@ -1618,4 +1916,5 @@ async function startSharedView() {
 // Kick off live data
 // =================================================================
 startSharedView();
+if (DASH_TASKS) dtStart();
 </script>

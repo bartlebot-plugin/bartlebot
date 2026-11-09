@@ -2,6 +2,17 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v1.7.1 — 2026-11-09
+
+- **Edit tasks on the Case Dashboard.** Each task (Task List firms) has an Edit link that opens a form in place: title, case, subtask-of, due date, priority, assignee, and notes. The form opens only in the view where Edit was clicked and keeps what you have typed if the list updates while it is open. Changing a subtask's case makes it a top-level task. Deleting a task is still done by asking Claude.
+- Subtasks now start shown; the arrow beside a parent task hides them.
+
+## v1.7.0 — 2026-11-08
+
+- **The Task List moves into the Case Dashboard.** For firms with `tasks.app: tasklist`, tasks are now documents in the dashboard's own database (collection `tasks`, same fields and ids as before) and show live in This Week, See all tasks, each case's Overview (Next tasks), and the Tasks tab. People with Contributor access or higher add, complete, and reschedule tasks on the dashboard (click a task's date to move it), and a new arrow beside each parent task shows or hides its subtasks. The separate Task List page is retired; `tasks.page_url` now holds the dashboard URL.
+- The dashboard's `db` rules add `tasks` (read: view, write: interact); case entries stay admin-write. The `{{TASK_LIST_URL}}` token is removed (twelve tokens).
+- Setup builds the Case Dashboard first on a Task List firm (it may start with zero cases), because tasks cannot be written until it exists. The task-list skill has a new "Set Up" and a one-time "Move Tasks from an Old Task List Page" for firms set up before v1.7.0. Todoist and no-task-app firms are unchanged.
+
 ## v1.6.1 — 2026-11-08
 
 - **Docket view fix.** The Docket and Chronology page showed no docket entries for cases built from the `07-procedural-history.md` template, because the parser read the Category vocabulary table as the docket and merged the real docket table into it. The parser now skips tables under Docket Summary that lack Date and Docket Entry columns, never merges two adjacent tables, and warns when a file has docket rows it could not read. The template points to protocols §17.1 for the vocabulary instead of repeating the table, and §17.5 no longer tells backfills to copy it.

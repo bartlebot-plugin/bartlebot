@@ -11,9 +11,9 @@ The Case Dashboard is a private claude.ai artifact, published with the `Artifact
 
 - Caption, court, phase, billing reference, and short dated "Next" bullets
 - Drill-down modal with tabs for Overview, Tasks, Events, Judge, Clients, Co-Counsel, Experts, Defense, and Procedures
-- "This Week" panels for calendar events and tasks across all cases (live Todoist tasks when `tasks.app` is `todoist`; otherwise a short note — a link to the Task List page, or "No task app")
+- "This Week" panels for calendar events and tasks across all cases (live Todoist tasks when `tasks.app` is `todoist`; the built-in Task List's tasks, kept in the dashboard's own database, when it is `tasklist`; a "No task app" note when it is `none`)
 
-Live data comes through the page's `mcp` capability: the page calls the viewer's calendar connector (Google Calendar, or the Microsoft 365 connector for Outlook — `calendars.provider` in firm settings), and the Todoist connector when `tasks.app` is `todoist`, every time it opens. A page cannot read another artifact's database, so a Task List firm's dashboard links to the Task List page instead of showing its tasks. Each case's **metadata** (caption, parties, judge, phase, next items, etc.) lives in the page's database, one entry per case ("Shared Data" below); a snapshot is also baked into the HTML as the fallback when the database cannot be reached. Updating a case means writing its database entry, not republishing the page; the page is republished only when the template changes.
+Live data comes through the page's `mcp` capability: the page calls the viewer's calendar connector (Google Calendar, or the Microsoft 365 connector for Outlook — `calendars.provider` in firm settings), and the Todoist connector when `tasks.app` is `todoist`, every time it opens. For a Task List firm (`tasklist`) the dashboard IS the task list: tasks are documents in the page's own database (collection `tasks`, written by Claude through the task-list skill and by people on the page), shown live in This Week, See all tasks, the Overview tab's Next tasks, and the Tasks tab, where people with Contributor access or higher can add, edit, complete, and reschedule tasks, and hide or show subtasks with the arrows (subtasks start shown). There is no separate Task List page. Each case's **metadata** (caption, parties, judge, phase, next items, etc.) lives in the page's database, one entry per case ("Shared Data" below); a snapshot is also baked into the HTML as the fallback when the database cannot be reached. Updating a case means writing its database entry, not republishing the page; the page is republished only when the template changes.
 
 Each viewer sees the cases they follow (team mode), can pin or hide cases privately, and can switch on "Show all cases."
 
@@ -29,13 +29,13 @@ The artifact is private to the user until they share it from the page's Share me
 - Template: `{plugin root}/skills/case-dashboard/dashboard-template.html` — Artifact page content with `{{PLACEHOLDER}}` tokens in place of firm-specific data.
 - Live dashboard: a claude.ai artifact. Its URL is recorded in `_system/protocols.md` Section 11 as "Case Dashboard URL".
 - Source copy: `_system/dashboard/case-dashboard_source_<YYYY-MM-DD>.html` — an exact copy of what is live. Every refresh starts from the newest source copy, and every successful publish replaces it.
-- Firm configuration: `_system/protocols.md` Sections 11 (Calendar) and 12 (Tasks), and `tasks.app` / `tasks.page_url` in `_system/firm-settings.md`.
+- Firm configuration: `_system/protocols.md` Sections 11 (Calendar) and 12 (Tasks), and `tasks.app` / `tasks.page_url` in `_system/firm-settings.md` (for a Task List firm, `tasks.page_url` is this dashboard's URL).
 
 ## Page Format — Read Before Editing the Template or a Source Copy
 
 - The file is Artifact page content, NOT a full HTML document. It begins with `<title>` then `<style>`, and has no `<!doctype>`, `<html>`, `<head>`, or `<body>` tags. Do not add any; the Artifact tool wraps the page at publish time.
 - It has TWO `<script>` blocks. The first is the CONNECTOR BRIDGE (`getMcp`, `_mcpRoute`, `_normalizeMcp`, `callMcp`). It obtains the connector client with `window.claude.use("mcp")` and routes the page's three calls to the calendar connector (Google Calendar `list_events`, or Microsoft 365 `outlook_calendar_search` when `CAL_PROVIDER` is `outlook`) and the Todoist connector (`find-tasks`, `find-tasks-by-date`). Never edit the bridge except to fill its tokens.
-- The task panels are gated by `TASK_APP` (the `{{TASK_APP}}` token, read once near the top of the second script). Only `"todoist"` calls Todoist; `"tasklist"` and `"none"` render `taskNoteHtml()` in every task panel (This Week, See all tasks, the Overview tab's Next tasks, the Tasks tab) and never call Todoist. An unrecognized or unfilled value means `"todoist"`. Keep the gate on every task caller; the bridge itself stays untouched.
+- The task panels are gated by `TASK_APP` (the `{{TASK_APP}}` token, read once near the top of the second script). Only `"todoist"` calls Todoist. `"tasklist"` (`DASH_TASKS`) draws every task panel (This Week, See all tasks, the Overview tab's Next tasks, the Tasks tab) from the page's `tasks` collection through the DASHBOARD TASKS block (`dtStart`, `dtRenderWeek`, `dtRenderCaseTab`, `dtNextHtml`, `dtRenderAll`), never calls Todoist, and keeps its add forms outside the parts redrawn on each database update. A task's Edit form opens only in the view where Edit was clicked (`dtEditScope`), and a redraw while it is open keeps what the user has typed. `"none"` renders `taskNoteHtml()`. An unrecognized or unfilled value means `"todoist"`. Keep the gate on every task caller; the bridge itself stays untouched.
 - `GCAL_TOOL`, `TODOIST_FIND_TASKS`, and `TODOIST_FIND_BY_DATE` are internal route keys, not connector tool names. No connector UUID belongs anywhere in the page.
 - Dates: calendar all-day values go through `parseGCalDate()` and Todoist due dates through `parseTaskDate()`. Never pass a date-only string (`YYYY-MM-DD` or `...T00:00:00Z`) straight to `new Date()` — it parses as UTC and shows the previous day in U.S. time zones. Do not remove or bypass either helper.
 - Never introduce `window.cowork` or any Cowork artifact API. Those tools were retired on 10/7/2026.
@@ -48,7 +48,7 @@ Before building the dashboard, the skill needs:
 
 1. **Firm-wide deadlines calendar** — the calendar that holds filing deadlines, SOL deadlines, and other case-wide dates.
 2. **User's personal/scheduling calendar** — the calendar that holds the user's hearings, depositions, meetings, and travel.
-3. **Task app** — `tasks.app` in `_system/firm-settings.md` (`todoist`, `tasklist`, or `none`; missing means `todoist`), and for `tasklist` its `tasks.page_url`.
+3. **Task app** — `tasks.app` in `_system/firm-settings.md` (`todoist`, `tasklist`, or `none`; missing means `todoist`), and for `tasklist` its `tasks.page_url` (empty until this dashboard is first published; then the dashboard's URL).
 4. **Todoist project ID for each active case** — Todoist firms only; one Todoist project per case.
 5. **Connector names** — the display names of the user's calendar connector (Google Calendar or Microsoft 365), and for Todoist firms the Todoist connector, in the artifact `mcp` capability roster.
 
@@ -181,7 +181,7 @@ If any field cannot be extracted from the case files, use `{verify}` (not an emp
 
 ## Template Substitution
 
-Load `dashboard-template.html` from this skill's folder and replace all thirteen tokens. Leaving any `{{...}}` in the final page is a build failure.
+Load `dashboard-template.html` from this skill's folder and replace all twelve tokens. Leaving any `{{...}}` in the final page is a build failure.
 
 ### Text tokens
 
@@ -198,7 +198,6 @@ Load `dashboard-template.html` from this skill's folder and replace all thirteen
 ### Task tokens
 
 - **`{{TASK_APP}}`** — `tasks.app` from firm settings: `todoist`, `tasklist`, or `none`.
-- **`{{TASK_LIST_URL}}`** — `tasks.page_url` for a Task List firm (a `https://claude.ai/…` link; anything else is ignored and the note shows without a link); an empty string otherwise.
 
 ### Data tokens
 
@@ -231,6 +230,7 @@ Work on a copy in the outputs directory named `case-dashboard.html`, then:
 6. Confirm the file starts with `<title>` and contains no `<!doctype>`, `<html>`, `<head>`, or `<body>` tag.
 7. Confirm `function parseTaskDate` and `function parseGCalDate` are present and that no `new Date(` call takes a `dueDate` argument directly.
 8. Confirm `const TASK_APP` receives the firm's `tasks.app` value, and that the `mcp` declaration you will publish names the Todoist server only when that value is `todoist`.
+9. Confirm `function dtStart` is present and is called only behind `DASH_TASKS`, and that no `{{TASK_LIST_URL}}` token or `TASK_LIST_URL` constant remains (both were removed in v1.7.0).
 
 If any check fails, fix it before publishing.
 
@@ -247,16 +247,18 @@ Load the `artifact-capabilities` skill before the first publish (it governs the 
     ] },
     "db": { "rules": [
       { "path": "", "read": "view", "write": "admin" },
-      { "path": "data/users/{self}", "write": "interact" }
+      { "path": "data/users/{self}", "write": "interact" },
+      { "path": "tasks", "read": "view", "write": "interact" }
     ] },
     "user": { "scopes": ["profile", "email"] }
   }
   ```
-  For a firm whose `tasks.app` is `tasklist` or `none`, publish WITHOUT the Todoist entry: `"mcp": { "servers": [ { "server": "<GCAL_SERVER>", "tools": ["list_events"] } ] }` (Outlook: `["outlook_calendar_search"]`), the rest unchanged. Changing `calendars.provider` later means a republish with the full `capabilities` declaration and the new `{{CAL_PROVIDER}}` and `{{GCAL_SERVER}}`.
-  Record the returned URL in protocols.md Section 11 as "Case Dashboard URL". Then write every case entry (and, in team mode, the `follows/` documents) with one `ArtifactData` batch, and verify: list `cases` at `as_level: "view"` (readable), and try one case update at `as_level: "interact"` (must be refused).
+  For a firm whose `tasks.app` is `tasklist` or `none`, publish WITHOUT the Todoist entry: `"mcp": { "servers": [ { "server": "<GCAL_SERVER>", "tools": ["list_events"] } ] }` (Outlook: `["outlook_calendar_search"]`), the rest unchanged. The `tasks` rule lets Contributors add, edit, complete, and reschedule tasks on a Task List firm; case entries stay admin-write. It is harmless on other firms (the collection stays empty), so keep it in every declaration. Changing `calendars.provider` later means a republish with the full `capabilities` declaration and the new `{{CAL_PROVIDER}}` and `{{GCAL_SERVER}}`.
+  Record the returned URL in protocols.md Section 11 as "Case Dashboard URL". Then write every case entry (and, in team mode, the `follows/` documents) with one `ArtifactData` batch, and verify: list `cases` at `as_level: "view"` (readable), and try one case update at `as_level: "interact"` (must be refused). On a Task List firm, also list `tasks` at `as_level: "view"`, and set and then delete one test task at `as_level: "interact"` (both must succeed).
+  A Task List firm may publish the dashboard before it has any case (setup does this, because tasks cannot be written until the dashboard exists): `const CASES = [];`, `const CASE_TAGS = [];`, an empty Todoist map, and inventory count zero. Record the URL in `tasks.page_url` (firm settings) and in protocols §12 as well as §11.
 - **Sharing (team mode):** the owner shares the page from its Share menu: **Can edit** for case managers, **Contributor** for everyone else.
 - **Refresh of case data:** write the changed `cases/` entries with `ArtifactData`; do not republish the page.
-- **Template change or rebuild of an existing dashboard:** pass `url` = the recorded Case Dashboard URL, `file_path`, and a short `label`. OMIT `capabilities` and `icon` so the stored declaration and icon carry forward (pass the full declaration above only when upgrading a dashboard published before the database existed, or when `tasks.app` changed to or from `todoist` since the last publish, so the `mcp` servers match the new task app). If the publish is refused because the artifact changed since your copy, read the live version (`action: "read"`), re-apply the changes to it, and publish again.
+- **Template change or rebuild of an existing dashboard:** pass `url` = the recorded Case Dashboard URL, `file_path`, and a short `label`. OMIT `capabilities` and `icon` so the stored declaration and icon carry forward (pass the full declaration above only when upgrading a dashboard published before the database existed, when upgrading a dashboard whose stored rules lack the `tasks` rule (published before v1.7.0) on a Task List firm, or when `tasks.app` changed to or from `todoist` since the last publish, so the `mcp` servers match the new task app). If the publish is refused because the artifact changed since your copy, read the live version (`action: "read"`), re-apply the changes to it, and publish again.
 - **After every successful publish:** copy the published file to `_system/dashboard/case-dashboard_source_<today>.html` and delete the previous source copy. If `rm` fails with "Operation not permitted", request delete permission for the folder first. The source copy must always match what is live.
 - **If the publish fails or the `Artifact` tool is unavailable:** do not replace or delete the existing source copy. Save the patched file as `_system/dashboard/case-dashboard_PENDING-PUSH_<today>.html` and say so at the top of the report.
 - After publishing, say in one sentence what changed. Do not paste the URL unless the user asks.
@@ -350,7 +352,7 @@ carried forward.
 
 - Every active case folder appears on the dashboard unless explicitly excluded.
 - Every case has at minimum: caption, court, judge, phase, posture, status_summary, next_items, next_deadline.
-- Todoist firms: every Todoist-mapped case shows tasks; unmapped cases show a "no project mapped" note. Other task apps: every task panel shows the Task List link or "No task app".
+- Todoist firms: every Todoist-mapped case shows tasks; unmapped cases show a "no project mapped" note. Task List firms: every task panel reads the dashboard's `tasks` collection. No task app: every task panel shows "No task app".
 - Every case has at least one `CASE_TAGS` pattern.
 
 ### Accuracy
@@ -382,8 +384,9 @@ carried forward.
 | Calendar or Todoist fails after working before | Connector renamed, disconnected, or reconnected under a different name | Check the `artifact-capabilities` roster; if the name changed, update `GCAL_SERVER`/`TODOIST_SERVER` in the page and republish with a matching `capabilities` declaration |
 | Card shows no events though events exist | CASE_TAGS pattern too narrow | Add patterns for that case's calendar nickname |
 | Card shows no tasks though Todoist has tasks | CASE_TODOIST_MAP missing or wrong project ID | Check protocols.md Section 12 |
-| Task panels show the Task List note or "No task app" on a Todoist firm, or the reverse | `TASK_APP` in the page does not match `tasks.app` in firm settings | Rebuild from the template with the right `{{TASK_APP}}`, and republish with the full `capabilities` declaration for that task app |
-| Task List note has no link | `{{TASK_LIST_URL}}` empty or not a claude.ai link | Fill it from `tasks.page_url` and republish |
+| Task panels show dashboard tasks or "No task app" on a Todoist firm, or the reverse | `TASK_APP` in the page does not match `tasks.app` in firm settings | Rebuild from the template with the right `{{TASK_APP}}`, and republish with the full `capabilities` declaration for that task app |
+| Task List firm: people cannot add or check off tasks | The stored `db` rules lack the `tasks` rule, or the person has View access only | Republish with the full `capabilities` declaration above; share the dashboard with them as Contributor |
+| Task List firm: panels show only a link to a Task List page | Dashboard built from a template before v1.7.0 | Rebuild from the current template, republish with the full declaration, and run the task-list skill's "Move Tasks from an Old Task List Page" |
 | Refresh reintroduces stale data | Source copy drifted from the live page (a publish without a source-copy update) | Read the live page with the Artifact tool, rebuild the source copy from it, then re-apply the changes |
 | Publish refused | The artifact changed since your copy | Read the live version, re-apply the changes, publish again |
 | All-day event shows one day early | The connector returns all-day dates as UTC-midnight ISO strings | Keep the template's `parseGCalDate` helper when editing |
