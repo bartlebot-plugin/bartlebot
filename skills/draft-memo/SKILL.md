@@ -5,6 +5,8 @@ description: Draft an internal firm memorandum using the firm's Memorandum.dotx 
 
 # Draft Internal Memo
 
+**Plugin file paths.** When this skill loads, it shows its base directory. The plugin root is two levels above it (`../..`). A plugin-level path in this file, such as `references/templates/` or `references/brief-writing/`, starts at the plugin root; another skill's files are at `../<skill-name>/`.
+
 This skill produces firm-standard internal memoranda. Most memos fall into one of two categories — **legal research memos** or **case evaluation memos** — and this skill is designed to integrate with the existing skills that produce that substance. Work-attribution and other one-off memo types are also supported as secondary patterns.
 
 ## Workflow
@@ -110,7 +112,7 @@ Pause for review after the first draft. Apply corrections without re-revising ot
 Use bartlebot:convert-to-word with `Memorandum.dotx`: the firm's own copy in `_system/templates/` when one exists (it may use the firm's licensed fonts), otherwise the plugin's `references/templates/Memorandum.dotx` (Times New Roman and Arial). The template is a frame: the Memorandum banner, the TO / FROM / DATE / RE block, the initials line, and the cc: line are kept and the markdown body replaces `{BODY}` after the RE: line — so the markdown holds the memo body only (headings such as Question Presented, Short Answer, Facts, Analysis, Conclusion come from the markdown, not the template). Fill the header from the command line; the continuation header repeats the recipient and date from the same keys:
 
 ```bash
-python {convert-to-word SKILL_DIR}/scripts/md2docx.py memo.md memo.docx \
+python <this skill's base directory>/../convert-to-word/scripts/md2docx.py memo.md memo.docx \
     --reference "<BartleBot folder>/_system/templates/Memorandum.dotx" \
     --fill "{Recipient}=Jane Q. Roe; John Smith" --fill "{Author}=Robert Smith" \
     --fill "{Date}=September 8, 2026" --fill "{Subject}=Venue transfer exposure in Smith" \

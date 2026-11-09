@@ -5,8 +5,14 @@ description: Draft high-quality legal motion briefs with strategic positioning, 
 
 # Motion Brief Writing Skill
 
+**Plugin file paths.** When this skill loads, it shows its base directory. The plugin root is two levels above it (`../..`). A plugin-level path in this file, such as `references/templates/` or `references/brief-writing/`, starts at the plugin root; another skill's files are at `../<skill-name>/`. "Conventions §N" means `../convert-to-word/references/word-document-conventions.md`: open that file directly, find the sections for the document type in its Contents table, and read each cited section in full.
+
 ## Overview
 This skill enables drafting of high-quality legal motion briefs with strategic positioning, proper citation formatting, and persuasive argument structure. Motion briefs are affirmative documents that set the legal and factual framework for relief.
+
+## How This Skill Is Used
+
+Briefs are drafted under the draft-brief protocol: local-rule check, outline, counsel's approval, then section-by-section drafting with critic review. This file supplies the rules for one brief type within that protocol. If this skill was triggered directly by a request to draft a brief, load `bartlebot:draft-brief` first and follow it. Do not draft a brief from this file alone.
 
 ## Document Loading
 
@@ -19,7 +25,7 @@ Before drafting, load and review all relevant case documents from the working di
 
 ## Shared Drafting Standards
 
-Voice, introductions, statement of facts, headings, use of authorities, sentence-level style, citation form, quotation rules, banned phrases, transitions, Markdown markup, and the Westlaw retrieval format all live in the plugin-root `references/brief-writing/brief-writing-conventions.md`, which controls where this file differs. Read it, `gold-standard-exemplars.md`, and `brief-review-checklist.md` before drafting.
+Voice, introductions, statement of facts, headings, use of authorities, sentence-level style, citation form, quotation rules, banned phrases, transitions, Markdown markup, and the Westlaw retrieval format all live in the plugin-root `references/brief-writing/brief-writing-conventions.md`, which controls where this file differs. Read it, `gold-standard-exemplars.md`, and `brief-review-checklist.md` before drafting. From this skill's base directory, that folder is `../../references/brief-writing/`; read each file in full.
 
 ## Core Strategic Principles
 
@@ -99,9 +105,66 @@ Distinguish sharply between two different concepts that are often confused:
 ### Formatting Requirements
 See "Markdown markup for drafts" and the heading rules in `brief-writing-conventions.md`: Markdown heading levels only (no typed numbers or letters), argumentative full-sentence headings with a period, sentence capitalization (topic labels use headline style; see word-document-conventions.md), active voice, "because" where it adds specificity.
 
-## Section Patterns (loaded per section, not up front)
+## Section Patterns
 
-The per-section drafting patterns for this brief type live in this skill's `references/section-patterns.md`. Do not load that file in Phase 1. When drafting a section (draft-brief Step 7), read only the pattern headed for that section type and paste it into the Conventions Critic's prompt; the critic does not read this SKILL.md or the full conventions.
+Per-section drafting patterns for this brief type. When drafting a section (draft-brief Step 7), apply the pattern for that section type and paste that pattern into the Conventions Critic's prompt; the critic does not read this file or the full conventions.
+
+### Citation Strategies (Argument and Authorities)
+
+1. **Lead with strongest authority:** Put the most favorable case or statute first
+2. **Don't make up authorities:** Cite only the authorities cited in the pleadings or provided in the case files. For any other legal principle, leave a `{cite}` or `{Find Authority - [specific topic]}` placeholder. A placeholder to be filled in later is always better than a citation that may be wrong.
+3. **Use signals effectively:**
+   - "See" if the case cited does not directly support the proposition
+   - "See also" for additional support
+   - "Cf." for distinguishable authority
+4. **Parenthetical explanations:** Always explain why the case supports your point.
+   - Start each parenthetical with a verb ending in -ing indicating the procedural context such as "reversing," "holding," or "finding."
+   - Use parentheticals to show (in order of preference) (1) when a court was reversed on appeal for doing what your opponent is asking the court to do; (2) held to the contrary of the legal position your opponent is advocating; (3) found facts contrary to the factual position your opponent is advocating
+
+### Argument Development Patterns
+
+#### Legal Test Application
+For each element of applicable legal test:
+
+1. **State the Legal Rule**
+   - Cite controlling authority
+   - Quote relevant language
+2. **Apply Law to Facts**
+   - Use undisputed facts
+   - Draw clear logical connections
+   - Cite one to three key cases with parenthetical citations showing relevance
+   - Explain relevance of one key case if facts are on point
+   - Don't address counterarguments preemptively unless our position has an obvious weakness
+3. **Conclude the Element**
+   - State conclusion clearly
+   - Explain why conclusion follows
+
+#### Authority Hierarchy
+1. **Controlling Authority** (same jurisdiction, higher court)
+2. **Persuasive Authority** (other jurisdictions, same level)
+3. **Secondary Authority** (legal encyclopedias, law review)
+
+### Statutory Analysis Approach
+- **Primary argument**: Plain language of statute supports our position
+- **Secondary argument**: Our position furthers statute's purpose or intent
+- **Policy support**: Show why rule promotes judicial economy or fairness
+
+### Common Motion Types
+
+#### Summary Judgment Motions
+- **Standard**: No genuine issue of material fact
+- **Strategy**: Emphasize undisputed facts
+- **Focus**: Legal conclusions from established facts
+
+#### Motions to Dismiss
+- **Standard**: Failure to state a claim
+- **Strategy**: Accept facts as alleged
+- **Focus**: Legal sufficiency of allegations
+
+#### Discovery Motions
+- **Standard**: Good cause or proportionality
+- **Strategy**: Demonstrate necessity and scope
+- **Focus**: Relevance and burden balance
 
 ## Quality Control Checklist
 

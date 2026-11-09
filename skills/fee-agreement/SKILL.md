@@ -5,6 +5,8 @@ description: Prepare a client fee agreement for signature from the firm template
 
 # Client Fee Agreements
 
+**Plugin file paths.** When this skill loads, it shows its base directory. The plugin root is two levels above it (`../..`). A plugin-level path in this file, such as `references/templates/` or `references/brief-writing/`, starts at the plugin root; another skill's files are at `../<skill-name>/`. "Conventions §N" means `../convert-to-word/references/word-document-conventions.md`: open that file directly, find the sections for the document type in its Contents table, and read each cited section in full.
+
 Each agreement is prepared from a fixed template; the drafting work is filling a handful of fields correctly and verifying nothing else moved.
 
 ## Team Mode

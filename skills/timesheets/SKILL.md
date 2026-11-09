@@ -5,6 +5,8 @@ description: Generate draft attorney time entries from email correspondence, cal
 
 # Timesheets
 
+**Plugin file paths.** When this skill loads, it shows its base directory. The plugin root is two levels above it (`../..`). A plugin-level path in this file, such as `references/templates/` or `references/brief-writing/`, starts at the plugin root; another skill's files are at `../<skill-name>/`.
+
 Generate draft attorney time entries by analyzing email correspondence, calendar events, and Cowork usage, then output a formatted Excel spreadsheet for human review before it is posted to the firm's billing system.
 
 ## Firm Configuration

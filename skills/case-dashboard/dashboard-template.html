@@ -159,6 +159,7 @@ header.top .meta .date { font-weight: 600; color: #1f2937; font-size: 13px; }
   font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
   padding: 3px 8px; border-radius: 999px; text-transform: uppercase;
   white-space: nowrap;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom;
 }
 .phase-pleading       { background: #fef3c7; color: #92400e; }
 .phase-discovery      { background: #dbeafe; color: #1e40af; }
@@ -601,7 +602,7 @@ function renderCards(filter) {
       </div>
       <div class="court">${c.court}</div>
       <div class="row">
-        <span class="${phaseBadgeClass(c.phase_class)}">${c.phase}</span>
+        <span class="${phaseBadgeClass(c.phase_class)}" title="${esc(c.phase)}">${c.phase}</span>
       </div>
       <div class="next-block">
         <span class="label">Next</span>

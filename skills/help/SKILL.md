@@ -5,6 +5,8 @@ description: Answer questions about how to use BartleBot and its case file syste
 
 # Help
 
+**Plugin file paths.** When this skill loads, it shows its base directory. The plugin root is two levels above it (`../..`). A plugin-level path in this file, such as `references/templates/` or `references/brief-writing/`, starts at the plugin root; another skill's files are at `../<skill-name>/`.
+
 People ask how to do something, what a command does, where a file belongs, or whether Claude can do a task at all. Answer from the plugin's own documentation, briefly, and point to the exact command to run. New users often don't know the firm's systems (the drafting protocol, the filing checklist, the Word templates) or that Claude can draft client updates and assemble hearing notebooks. A good answer opens those doors.
 
 ## Where the Answers Are
@@ -12,8 +14,8 @@ People ask how to do something, what a command does, where a file belongs, or wh
 Read these before answering. Never answer from memory of what the plugin "probably" does.
 
 1. **`references/how-it-works.md`** (this skill): the firm's systems in plain language, a capability tour, and common questions. Read it for every help request.
-2. **`GETTING-STARTED.md`** at the plugin root: setup, the file system, and the full command and skill catalogs.
-3. **The specific skill or command file** the question is about (`skills/<name>/SKILL.md`, `commands/<name>.md`), whenever the answer depends on how that tool actually works. Read it, then answer.
+2. **`GETTING-STARTED.md`** at the plugin root (two levels above this skill's base directory, `../../GETTING-STARTED.md`): setup, the file system, and the full command and skill catalogs.
+3. **The specific skill or command file** the question is about (`../<name>/SKILL.md` from this skill's base directory; every command is a skill), whenever the answer depends on how that tool actually works. Read it, then answer.
 4. **The user's own system:** `_system/protocols.md` (the firm's working rules), `_system/firm-settings.md` (firm, practice areas and jurisdictions, people, billing, templates), `_system/case-index.md` (cases), and in team mode `_system/case-roster.md` and the user's own profile in `_system/users/`. A question about "our" process is answered from these.
 
 ## How to Answer

@@ -5,6 +5,8 @@ description: Set up and maintain a filing checklist system for complex multi-doc
 
 # Filing Checklist System
 
+**Plugin file paths.** When this skill loads, it shows its base directory. The plugin root is two levels above it (`../..`). A plugin-level path in this file, such as `references/templates/` or `references/brief-writing/`, starts at the plugin root; another skill's files are at `../<skill-name>/`. "Conventions §N" means `../convert-to-word/references/word-document-conventions.md`: open that file directly, find the sections for the document type in its Contents table, and read each cited section in full.
+
 A system for tracking and assembling complex filings — any filing composed of multiple documents (motion, memorandum, declarations, exhibits, proposed orders). The checklist is the index; the folder mirrors the index; the Filing subfolder holds what is ready to file.
 
 ## Team Mode

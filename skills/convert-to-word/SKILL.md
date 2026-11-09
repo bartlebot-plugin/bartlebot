@@ -5,6 +5,8 @@ description: Convert markdown text to properly formatted Word documents with leg
 
 # Markdown-to-Word Conversion
 
+**Plugin file paths.** When this skill loads, it shows its base directory. The plugin root is two levels above it (`../..`). A plugin-level path in this file, such as `references/templates/` or `references/brief-writing/`, starts at the plugin root; another skill's files are at `../<skill-name>/`.
+
 Convert legal markdown to styled .docx files using Python (`mistune` + `python-docx`). This replaces the VBA PasteAndFormatMarkdown macro with a proper markdown parser that correctly handles inline formatting without crashing on legal citation patterns.
 
 ## Read First

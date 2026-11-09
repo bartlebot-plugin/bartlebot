@@ -5,6 +5,8 @@ description: The rules for several lawyers sharing one BartleBot folder — case
 
 # Team Mode
 
+**Plugin file paths.** When this skill loads, it shows its base directory. The plugin root is two levels above it (`../..`). A plugin-level path in this file, such as `references/templates/` or `references/brief-writing/`, starts at the plugin root; another skill's files are at `../<skill-name>/`.
+
 Several lawyers, each on their own Claude account, share one BartleBot folder. **Every shared file has exactly one writer**: for a case, its acting manager; for firm-wide files, the firm-wide manager. Everyone else proposes changes through a queue, so no two people's Claude ever overwrites the same file.
 
 **Solo mode** (`team.mode: solo` in `_system/firm-settings.md`, or no `team:` key) is unchanged: one user writes everything, and nothing in this skill applies except the optional profile that holds daily-brief settings.

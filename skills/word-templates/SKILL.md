@@ -5,6 +5,8 @@ description: Create and use per-case Word shell documents (pre-formatted caption
 
 # Word Templates and Case Shells
 
+**Plugin file paths.** When this skill loads, it shows its base directory. The plugin root is two levels above it (`../..`). A plugin-level path in this file, such as `references/templates/` or `references/brief-writing/`, starts at the plugin root; another skill's files are at `../<skill-name>/`. "Conventions §N" means `../convert-to-word/references/word-document-conventions.md`: open that file directly, find the sections for the document type in its Contents table, and read each cited section in full.
+
 A shell is a Word document that already contains everything constant about a case's filings — attorney block, court name, caption with parties and case number, judge and department, signature block or jurat, and the firm's paragraph styles — with placeholders for everything that varies. Drafting into a shell eliminates caption errors (wrong case number, wrong judge, wrong party name) and formatting rework.
 
 ## Read First

@@ -2,6 +2,22 @@
 
 Read this before ANY Word-document work in the BartleBot folder — convert-to-word conversion, shell fills, declarations, letters on letterhead, footers, signature blocks, list styles, tracked-change edits. It is the single source of truth for firm Word conventions; the project CLAUDE.md covers only the general rules (ASCII quotes in markdown source; never type outline numbers into heading text). If `_system/word-conventions-pending.md` exists, read it too — it carries rules announced since this plugin version was built; fold them in here at the next plugin build. (Current through legal v4.7.0, 2026-09-29: §23 added; §§14, 15, 18 and 22 revised. v4.5.0: §22 added; §§4 and 21 revised. v4.3.0: §§19–21 added, §16 revised. v4.0.0: §§15–18 added; §§2, 4, 9, 12, 13 and Part B revised.)
 
+## Contents — find your document type, then read those sections in full
+
+Section numbers are permanent IDs in order of adoption, not a reading order. Other files cite them ("conventions §24"), so they are never renumbered. Use this index to pick the sections for the document in hand, and read each one completely.
+
+| Working on | Read |
+|---|---|
+| Any Word document | §1 headings as true Heading paragraphs · §2 fonts · §14 Subject and Title properties · §15 frames, fills, and the template set · §30 fill-in blanks · §32 no links · §33 style hierarchy · §34 template fonts · Operational notes |
+| Pleadings, motions, and briefs | §3 footers · §5 Numbered Paragraph indents · §6 footer title line · §7 brief footer layout · §8 list styles · §13 recycled-shell footer audit · §16 pagination with preliminary matter · §17 Table of Authorities · §19 caption tables · §22 heading, list, block, and table spacing · §27 heading capitalization · §31 numbered paragraphs vs. numbered lists |
+| Signature blocks | §4 declarations · §9 motions · §10 firm names in small caps · §11 bar numbers · §18 signature lines · §20 attorney blocks |
+| Declarations | §4 · §5 · §18 |
+| Tables | §21 · §22 · §26 |
+| Discovery requests, notices, and proposed orders outside California | §23 |
+| Letters on letterhead | §12 second-page header · §24 date control · §25 bottom margin and signature images · §28 continuation header · Part B letterhead templates |
+| Memos and deposition outlines | §2 (font exception) · §15 |
+| Redlines and tracked changes | §29 · Part C |
+
 ## Part A — Formatting conventions
 
 ## 1. Section labels must be true Heading paragraphs, not bold body text

@@ -1,9 +1,35 @@
 ---
 name: case-view
 description: Generate an ad hoc, filterable HTML view of a case's chronology or docket from the tagged Markdown case files — a mini-chronology on one issue or witness, a docket summary limited to dispositive motions, discovery motions, pleadings, or settlement filings, or a date-bounded slice of either. MANDATORY TRIGGERS — mini chron, mini-chronology, mini chronology, chronology on [issue/witness], chron for [witness], docket summary of [category], filtered docket, dispositive motions summary, discovery motions summary, pleadings summary, timeline view, case view, show me the chronology, show me the docket, what happened on [issue], everything [witness] touched. Reads 02-chronology.md and 07-procedural-history.md; never writes to them. Output is a self-contained HTML artifact, not a saved file, unless the user asks for a copy.
+argument-hint: '<case> [chron|docket] [issue/witness slugs, docket categories, party, date range, "hot"]'
 ---
 
 # Case View
+
+## Running This Skill
+
+Build a filtered view of a case's chronology or docket.
+
+The user's instructions for this run are in the request that invoked this skill. When the skill is typed as a command, they appear after this file as ARGUMENTS.
+
+## Steps
+
+1. Follow the Procedure section below.
+2. Resolve the case from the argument and `_system/case-index.md`.
+3. If the argument names a witness or issue, read the Tag Legend in the case's `02-chronology.md` and match to an existing slug. If no slug matches, stop and show the legend — do not guess.
+4. If the argument names a docket category, it must be one of: `pleading`, `dispositive`, `class-cert`, `discovery`, `discovery-motion`, `settlement`, `scheduling`, `venue`, `trial`, `appeal`, `admin` (protocols §17.1). Map plain language to these ("MTDs" → `dispositive`; "motions to compel" → `discovery-motion`; "the complaints" → `pleading`).
+5. If the source file is untagged, offer to backfill per protocols §17.5 before generating.
+6. Run `scripts/build_view.py` (in this skill's base directory) with the preset, publish the result with the session's artifact tool, and report the match count in one sentence.
+
+## Examples
+
+- `/bartlebot:case-view Prime docket settlement` → docket entries tagged `settlement`, newest first
+- `/bartlebot:case-view Acme chron merger-agreement` → chronology rows tagged with that issue
+- `/bartlebot:case-view Acme chron @smith` → everything tagged to the witness slug `smith`
+- `/bartlebot:case-view Acme docket Court 2026-01-01..` → everything the Court issued since Jan 1, 2026
+- `/bartlebot:case-view Prime hot` → HOT chronology entries only
+
+---
 
 ## What this does
 
@@ -31,7 +57,7 @@ If the requested file has no tag columns (a case created before §17), stop and 
    - a free phrase ("anything about the release") → `--q release`
    - no filter at all ("show me the docket") → dataset only
 3. **Get the files where the script can read them.** Stage `02`/`07` (and `00`) into the container, or run the script on the user's machine with the plugin's script path — whichever the session supports. Do not retype table contents.
-4. **Run** `{plugin root}/skills/case-view/scripts/build_view.py` (template at `{plugin root}/skills/case-view/view-template.html`) with the preset, `--title` (short, specific: "Acme — settlement docket", "Widget — chron on the merger agreement"), and `--out` to a working path. The script prints a JSON report:
+4. **Run** `scripts/build_view.py` (in this skill's base directory) (template: `view-template.html` in the same base directory) with the preset, `--title` (short, specific: "Acme — settlement docket", "Widget — chron on the merger agreement"), and `--out` to a working path. The script prints a JSON report:
    - exit 0 — proceed
    - exit 2 — a requested slug or category is not in the file. Report exactly which and stop; do not publish a view that silently ignores a filter.
    - `warnings` lists untagged files — surface them.
