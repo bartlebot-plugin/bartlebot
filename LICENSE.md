@@ -1,6 +1,6 @@
-# BartleBot Evaluation License
+# BartleBot™ Evaluation License
 
-*Version 1.0 — November 6, 2026*
+*Version 1.1 — November 10, 2026*
 
 Copyright © 2026 Amy E. Tabor ("Licensor"). All rights reserved except as granted below.
 
@@ -49,7 +49,7 @@ TO THE FULLEST EXTENT PERMITTED BY LAW, LICENSOR WILL NOT BE LIABLE FOR ANY INDI
 
 ## 9. General
 
-1. **Ownership.** Licensor owns the Software. No rights are granted except those expressly stated.
+1. **Ownership.** Licensor owns the Software. BartleBot™ is a trademark of Licensor. No rights are granted except those expressly stated.
 2. **Governing law and venue.** Texas law governs this license, without regard to conflict-of-laws rules. Any dispute will be brought only in the state or federal courts in Harris County, Texas.
 3. **Entire agreement.** This is the entire agreement about the evaluation and supersedes any prior understanding about it. A later commercial license, if any, will be a separate agreement.
 4. **Contact.** amyetabor@gmail.com

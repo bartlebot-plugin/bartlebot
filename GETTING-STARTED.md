@@ -1,4 +1,4 @@
-# BartleBot — Getting Started
+# BartleBot™ — Getting Started
 
 *For the work you would prefer not to do.*
 

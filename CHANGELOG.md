@@ -2,6 +2,28 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v2.5.1 — 2026-11-10
+
+- **Footer text is 10 pt in the non-California discovery and notice templates.** In `Written Discovery` (all three), `Depo Notice.dotx`, `30(b)(6) Notice.dotx`, and `Initial Disclosures.dotx`, the case number and the title in the footer printed at 12 pt, and the title was not in small caps, because the text inside the two footer controls had lost its formatting. Both are now 10 pt small caps like the rest of the footer, and the title line is exactly 10 pt high. Conventions §3, §6, §36.
+
+## v2.5.0 — 2026-11-10
+
+- **Heading 2 hangs in `CA Pleading.dotx`.** Heading 2 has a hanging indent under its outline letter (0.5" left, 0.25" hanging). It had a first-line indent, so a second line ran back to the margin.
+- **Footers in every court and discovery template.** Footer text is black: the gray runs left in the California deposition-notice, 30(b)(6)-notice, and initial-disclosures templates are removed. The rule above the footer title line no longer touches the case number in the written-discovery, deposition-notice, 30(b)(6)-notice, and initial-disclosures templates. Conventions §36 (new).
+- **Cite-check verifies record cites against the record.** A record citation is checked against the exhibit, declaration, transcript, discovery response, or docket entry itself, never against a brief that quotes it.
+- **Conventions.** §10: in counsel and signature blocks only the firm name is in small caps; attorneys' names are in normal type. §35 (new): on pleading paper the court title sits on line 8 or lower.
+- A firm's own templates in `_system/templates/` are not changed by an update. To pick up the v2.4.0 and v2.5.0 template fixes, fix the firm copy or remove it and run the template fill again.
+
+## v2.4.0 — 2026-11-10
+
+- **Case Dashboard: This Week – To-Dos card.** The card shows at most three tasks, ordered by priority (P1 first), then due date, with a "Show all N" button that expands it in place and "Show fewer" to collapse it. The count in the card header is still the full number. The same card for Todoist firms. Card titles use an en dash. Existing dashboards get the change at their next rebuild from the template.
+- **Pleading templates.** The counsel block is left-aligned (a justified block stretched each line to the right margin), and the firm name in counsel and signature blocks is in small caps, in every court and discovery template that has one. In `CA Pleading.dotx`, footer text is black and the footer rule no longer touches the case number.
+- **Converter: headings.** Where a template gives Heading 3, 4, or 5 its own indent (the hanging indent in `CA Pleading.dotx`), `md2docx.py` keeps the template's indent and alignment. It used to write a first-line indent and justification over them. Conventions §22.
+- **Converter: `--cover-page`.** On `CA Pleading.dotx` the option was ignored. It now makes the caption an unnumbered cover that keeps the line-number header, and starts the notice on the next page at i. On `Pleading.dotx` the cover page still showed a page number, because the field sat inside a content control; fixed. Conventions §16.
+- **Hearing notebook.** The index of authorities has the Tab column on the left.
+- **Trademark notice.** BartleBot™ in the README and Getting Started titles, with a trademark and copyright line at the foot of the README. The evaluation license in the repository is version 1.1.
+- An example in the brief-writing conventions used a real case name; it now uses a fictional one.
+
 ## v2.3.0 — 2026-11-09
 
 - **The master summary no longer carries an update log.** The summary loads on every task, and the log at its foot grew without limit (in one case, three-quarters of an 8,000-word summary). Log entries for the master summary now go in a new per-case file, `09-update-log.md`, read only when a task needs the history. New template; protocols template v1.17 (§§1, 2, 4); case-analysis, open-case, and setup updated. New script `skills/case-analysis/scripts/move_update_log.py` (runtime copy in `_system/scripts/`) moves existing logs unchanged, leaves a link, and saves each original in the case's `_archive/`.

@@ -1,6 +1,6 @@
 ![BartleBot: For the work you would prefer not to do.](BartleBot-banner.png)
 
-# BartleBot
+# BartleBot™
 
 *For the work you would prefer not to do.*
 
@@ -67,3 +67,5 @@ Ask Claude in your BartleBot folder: "how do I …," "what can you do," "is ther
 ## Author
 
 Amy E. Tabor
+
+BartleBot™ is a trademark of Amy E. Tabor. © 2026 Amy E. Tabor.
