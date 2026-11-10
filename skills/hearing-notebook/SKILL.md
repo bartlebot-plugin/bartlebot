@@ -134,14 +134,14 @@ Review all briefing on the motion(s) being heard and create an index of key case
   - Minor cases that merely reinforce a point discussed at greater length through a key authority
   - Passing "see also" or "cf." citations that add nothing beyond the primary authorities
 
-**Format the authorities index as a table**, organized alphabetically:
+**Format the authorities index as a table**, organized alphabetically, with the Tab column on the left (the same position as in the document index):
 
-| AUTHORITY | TAB NO. |
-|-----------|---------|
-| *ABM Industries Overtime Cases*, 19 Cal.App.5th 277 (2017) | 1 |
-| Cal. Civ. Code § 56.05 | 2 |
+| TAB NO. | AUTHORITY |
+|---------|-----------|
+| 1 | *ABM Industries Overtime Cases*, 19 Cal.App.5th 277 (2017) |
+| 2 | Cal. Civ. Code § 56.05 |
 
-Follow the model index format in `INDEX - Hearing Notebook.docx` (firm copy first), which uses separate sections for cases, statutes, and other categories of authorities as appropriate.
+Follow the model index format in `INDEX - Hearing Notebook.docx` (firm copy first), which uses separate sections for cases, statutes, and other categories of authorities as appropriate. Where the model's authorities table shows the Tab column on the right, move it to the left when building the index.
 
 **Volume management:** If the authorities notebook will exceed 500 double-sided pages, break into separate volumes of no more than 500 double-sided pages each.
 

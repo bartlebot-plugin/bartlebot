@@ -265,6 +265,8 @@ header.top .meta .date { font-weight: 600; color: #1f2937; font-size: 13px; }
 .dt-add { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
 .dt-add input, .dt-add select { font: inherit; font-size: 12px; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 5px; background: #fff; color: #1f2937; }
 .dt-add input[name=title] { flex: 1 1 220px; min-width: 0; }
+.dt-more { background: none; border: 0; padding: 6px 0 0; font: inherit; font-size: 12px; font-weight: 600; color: #2563eb; cursor: pointer; }
+.dt-more:hover { text-decoration: underline; }
 .dt-editbtn { background: none; border: 0; padding: 0 2px; font: inherit; font-size: 11px; color: #2563eb; cursor: pointer; flex-shrink: 0; }
 .dt-editbtn:hover { text-decoration: underline; }
 .dt-add button.dt-cancel { background: #e2e8f0; color: #1f2937; }
@@ -353,14 +355,14 @@ header.top .meta .date { font-weight: 600; color: #1f2937; font-size: 13px; }
 <section class="grid-top">
   <div class="panel">
     <h2>
-      <span>This Week — Calendar <span class="count" id="cal-count">…</span></span>
+      <span>This Week – Calendar <span class="count" id="cal-count">…</span></span>
       <button class="see-all" id="see-all-events">See all upcoming →</button>
     </h2>
     <ul class="list" id="cal-week"><li class="loading">Loading calendar events…</li></ul>
   </div>
   <div class="panel">
     <h2>
-      <span>This Week — To-Dos <span class="count" id="todo-count">—</span></span>
+      <span>This Week – To-Dos <span class="count" id="todo-count">—</span></span>
       <button class="see-all" id="see-all-todos">See all tasks →</button>
     </h2>
     <div id="todo-body"></div>
@@ -1488,12 +1490,24 @@ async function loadWeekTodos() {
     countEl.textContent = "0";
     return;
   }
-  tasks.sort((a, b) => {
-    const da = a.dueDate ? parseTaskDate(a.dueDate).getTime() : Infinity;
-    const db = b.dueDate ? parseTaskDate(b.dueDate).getTime() : Infinity;
-    return da - db;
-  });
-  body.innerHTML = `<ul class="list">${tasks.map(t => {
+  weekTodoistTasks = tasks;
+  renderWeekTodoist();
+}
+// Todoist path of the This Week – To-Dos card: same order, cap and "Show all N" as dtRenderWeek().
+let weekTodoistTasks = null;
+function todoistPriNum(p) { const m = /^p([1-4])$/.exec(String(p || "")); return m ? Number(m[1]) : 4; }
+function renderWeekTodoist() {
+  const body = document.getElementById("todo-body");
+  const countEl = document.getElementById("todo-count");
+  const tasks = weekTodoistTasks;
+  if (!tasks || !tasks.length) return;
+  const due = t => t.dueDate ? parseTaskDate(t.dueDate).getTime() : Infinity;
+  tasks.sort((a, b) => todoistPriNum(a.priority) - todoistPriNum(b.priority) || due(a) - due(b)
+    || String(a.content || "").localeCompare(String(b.content || "")));
+  const over = tasks.length > DT_WEEK_CAP;
+  if (!over) dtWeekAll = false;
+  const shown = dtWeekAll ? tasks : tasks.slice(0, DT_WEEK_CAP);
+  body.innerHTML = `<ul class="list">${shown.map(t => {
     const shortName = PROJECT_TO_CASE[t.projectId];
     const tagHtml = shortName ? `<span class="case-tag">${esc(shortLabel(shortName))}</span>` : "";
     const dateText = formatTaskDate(t.dueDate);
@@ -1502,7 +1516,7 @@ async function loadWeekTodos() {
       <span class="when ${isOverdue ? "overdue" : ""}">${esc(dateText)}</span>
       <span class="what">${tagHtml}<span class="priority ${priorityClass(t.priority)}">${esc(priorityLabel(t.priority))}${esc(t.content)}</span></span>
     </li>`;
-  }).join("")}</ul>`;
+  }).join("")}</ul>` + dtWeekMoreHtml(tasks.length, over);
   countEl.textContent = tasks.length;
 }
 
@@ -1617,6 +1631,14 @@ function dtYmd(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padS
 function dtToday() { return dtYmd(new Date()); }
 function dtPlus(n) { const d = new Date(); d.setDate(d.getDate() + n); return dtYmd(d); }
 function dtCmp(a, b) { return (a.due || "9999").localeCompare(b.due || "9999") || a.priority - b.priority || a.title.localeCompare(b.title); }
+// This Week – To-Dos card: priority first (P1 at the top), then earliest due date, then title.
+function dtCmpPri(a, b) { return a.priority - b.priority || (a.due || "9999").localeCompare(b.due || "9999") || a.title.localeCompare(b.title); }
+const DT_WEEK_CAP = 3;   // top-level rows the This Week – To-Dos card shows before "Show all N"
+let dtWeekAll = false;   // true once the viewer expands the card
+function dtWeekMoreHtml(total, hidden) {
+  if (dtWeekAll) return `<button class="dt-more" id="dt-week-more" data-dt-act="week-more" aria-expanded="true">Show fewer</button>`;
+  return hidden ? `<button class="dt-more" id="dt-week-more" data-dt-act="week-more" aria-expanded="false">Show all ${total}</button>` : "";
+}
 function dtOpenTasks() { return DT.filter(t => t.status === "open"); }
 function dtCaseLabel(sn) { return sn ? shortLabel(sn) : "Firm"; }
 function dtStatusHtml() {
@@ -1698,9 +1720,12 @@ function dtRenderWeek() {
   const wk = dtPlus(7);
   const list = dtOpenTasks().filter(t => t.due && t.due <= wk);
   countEl.textContent = list.length;
-  body.innerHTML = list.length
-    ? dtListHtml(list, { showCase: true, scope: "week" })
-    : `<ul class="list"><li class="empty">No tasks due or overdue this week.</li></ul>`;
+  if (!list.length) { body.innerHTML = `<ul class="list"><li class="empty">No tasks due or overdue this week.</li></ul>`; return; }
+  const top = dtTree(list).top.sort(dtCmpPri);
+  const over = top.length > DT_WEEK_CAP;
+  if (!over) dtWeekAll = false;
+  body.innerHTML = dtListHtml(list, { showCase: true, scope: "week" }, dtWeekAll ? top : top.slice(0, DT_WEEK_CAP))
+    + dtWeekMoreHtml(list.length, over);
 }
 function dtNextHtml(sn) {
   const st = dtStatusHtml();
@@ -1785,6 +1810,7 @@ document.addEventListener("click", ev => {
   const el = ev.target.closest("[data-dt-act]");
   if (!el) return;
   const a = el.dataset.dtAct, id = el.dataset.id;
+  if (a === "week-more") { dtWeekAll = !dtWeekAll; if (DASH_TASKS) dtRenderWeek(); else renderWeekTodoist(); return; }
   if (a === "fold") { dtOpen.has(id) ? dtOpen.delete(id) : dtOpen.add(id); dtRefreshAll(); }
   else if (a === "edit") {
     const box = el.closest("#todo-body, #dt-next, #dt-case, #dt-all");

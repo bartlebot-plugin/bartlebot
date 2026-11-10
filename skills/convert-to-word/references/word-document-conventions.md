@@ -9,7 +9,7 @@ Section numbers are permanent IDs in order of adoption, not a reading order. Oth
 | Working on | Read |
 |---|---|
 | Any Word document | §1 headings as true Heading paragraphs · §2 fonts · §14 Subject and Title properties · §15 frames, fills, and the template set · §30 fill-in blanks · §32 no links · §33 style hierarchy · §34 template fonts · Operational notes |
-| Pleadings, motions, and briefs | §3 footers · §5 Numbered Paragraph indents · §6 footer title line · §7 brief footer layout · §8 list styles · §13 recycled-shell footer audit · §16 pagination with preliminary matter · §17 Table of Authorities · §19 caption tables · §22 heading, list, block, and table spacing · §27 heading capitalization · §31 numbered paragraphs vs. numbered lists |
+| Pleadings, motions, and briefs | §3 footers · §5 Numbered Paragraph indents · §6 footer title line · §7 brief footer layout · §8 list styles · §13 recycled-shell footer audit · §16 pagination with preliminary matter · §17 Table of Authorities · §19 caption tables · §22 heading, list, block, and table spacing · §27 heading capitalization · §31 numbered paragraphs vs. numbered lists · §35 court title line · §36 footer color and rule |
 | Signature blocks | §4 declarations · §9 motions · §10 firm names in small caps · §11 bar numbers · §18 signature lines · §20 attorney blocks |
 | Declarations | §4 · §5 · §18 |
 | Tables | §21 · §22 · §26 |
@@ -78,6 +78,8 @@ The **full block appears twice** in a combined notice-of-motion-plus-memorandum 
 
 Firm names — in signature blocks, attorney blocks, and anywhere else they appear as standalone lines — are formatted in **small caps**: type the name in mixed case ("Smith & Jones LLP", "Co-Counsel Firm, PLLC") and apply `run.font.small_caps = True`. Do not type them in all caps, which defeats the large-initial small-caps rendering.
 
+In a counsel block or a signature block, only the firm name is in small caps. The attorneys' names are in normal type (11/10/2026). The plugin templates carry small caps on the firm-name line since v2.4.0.
+
 ## 11. Attorney bar numbers for signature blocks (8/13/2026)
 
 Bar numbers live in the People table of `_system/firm-settings.md` (each admission as `ST 12345678`). Use the one for the court's state in signature blocks (e.g., the Texas number for Texas state-court filings). If a number is not there, ask or leave a `{placeholder}` rather than guessing.
@@ -144,7 +146,7 @@ Implementation note (learned 9/14/2026, from a set of case shells): suppressing 
 
 Implementation: three kinds of section. (1) cover — `<w:titlePg/>` with a first-page footer that keeps the Case No. and title lines but has no PAGE field (and the `first` header pointed at the default header, above); (2) preliminary matter — `<w:pgNumType w:fmt="lowerRoman" w:start="1"/>`; (3) memorandum — `<w:pgNumType w:start="1"/>` (decimal). Never restart the roman count at the TOA. Keep the `Case No.`/`Title` footer controls in every footer part.
 
-`md2docx.py` builds this itself: a title paragraph reading "Memorandum of Points and Authorities" (or a `<!-- section: memorandum -->` line) starts the memorandum; anything converted before it is preliminary matter; `--cover-page` (or `<!-- section: cover -->` after a markdown caption) makes the caption a cover. `--single-section` opts out. The v4.0.0 `CA Pleading.dotx` already carries the four sections (caption, notice, TOC/TOA, memorandum) with the right formats; `Pleading.dotx` is single-section and numbered from page 1, and gains sections only when the markdown calls for them. Check the exported PDF: cover unnumbered (if any), preliminary i, ii, …, memorandum restarting at 1.
+`md2docx.py` builds this itself: a title paragraph reading "Memorandum of Points and Authorities" (or a `<!-- section: memorandum -->` line) starts the memorandum; anything converted before it is preliminary matter; `--cover-page` (or `<!-- section: cover -->` after a markdown caption) makes the caption a cover. `--single-section` opts out. The v4.0.0 `CA Pleading.dotx` already carries the four sections (caption, notice, TOC/TOA, memorandum) with the right formats; `Pleading.dotx` is single-section and numbered from page 1, and gains sections only when the markdown calls for them. With `--cover-page` on a frame that carries its own sections (`CA Pleading.dotx`), the caption section becomes the cover: `titlePg` is set, the `first` header reference is pointed at the default header so the line numbers stay, the first-page footer is the one with no PAGE field, and the next section starts on a new page numbered from 1 in its own format (11/10/2026). Without `--cover-page` the template's own layout is kept, with the notice beginning on the numbered caption page. Check the exported PDF: cover unnumbered (if any), preliminary i, ii, …, memorandum restarting at 1.
 
 ## 17. Table of Authorities is left-justified (9/3/2026)
 
@@ -171,7 +173,7 @@ Every paragraph inside a content table is set to **line spacing exactly 15 pt**,
 Announced in `plugin-builds/Claude Template Updates.md` (9/18) and resolved against §§4, 18, and 21 on 9/22. Where this section and an earlier section disagree, this section controls.
 
 - **Heading 1**: line spacing exactly 24 pt; **0 pt before and 0 pt after**.
-- **Heading 2**: line spacing exactly 18 pt; 0 pt before and **12 pt after** (California templates; non-California templates use exactly 18 pt, 6 pt before and after — §23). Headings 3–5: exactly 18 pt, 0 before, 6 pt after (unchanged; the discovery templates, which had 12 pt exact / 12 pt after on Heading 3, are brought to it in v4.5.0).
+- **Heading 2**: line spacing exactly 18 pt; 0 pt before and **12 pt after** (California templates; non-California templates use exactly 18 pt, 6 pt before and after — §23). Headings 3–5: exactly 18 pt, 0 before, 6 pt after (unchanged; the discovery templates, which had 12 pt exact / 12 pt after on Heading 3, are brought to it in v4.5.0). Where a template gives Heading 3, 4, or 5 its own indent (in `CA Pleading.dotx`, a hanging indent under the outline number: Heading 3 `left=1080 hanging=360`, Heading 4 `left=1440 hanging=360`), `md2docx.py` keeps the template's indent and alignment for that heading and writes no first-line indent or justification over it (11/10/2026); a template that sets no indent on these headings still gets the 0.5" first-line indent. Heading 2 in `CA Pleading.dotx` also hangs under its outline letter: `left=720 hanging=360` (v2.5.0; it had a 0.5" first-line indent).
 - **Section signs (§) and pilcrows (¶)** are followed by a **non-breaking space** (U+00A0), never an ordinary space, so a line break can never separate the sign from its number. `md2docx.py` makes the substitution on conversion; when filling or auditing a shell, search for "§ " and "¶ " followed by a digit and replace the space.
 - **Footnote separator** paragraph: 0 pt space after.
 - **ABC List** style (lettered lists): line spacing exactly 18 pt; 6 pt after; **left indent 0.8", right indent 0.75", hanging indent 0.3"**.
@@ -306,3 +308,11 @@ In every plugin template, Body Text, Numbered Paragraph, and Heading 1 are based
 ## 34. Template fonts: Times New Roman and Arial only (11/5/2026)
 
 Every plugin template uses only Times New Roman and Arial for text, theme fonts included ("change all fonts to Times New Roman and Arial"). No licensed or unusual faces (Equity, Concourse, Copperplate, Tahoma, Calibri, Cambria, Aptos, Arial Unicode MS) and no embedded fonts. The only other fonts are the standard symbol fonts that draw bullets and checkboxes (Symbol, Wingdings, Courier New "o" bullets, MS Gothic and Segoe UI Symbol checkboxes). A template added later follows the same rule.
+
+## 35. Pleading paper: court title no higher than line 8 (11/10/2026)
+
+On line-numbered pleading paper, the court title on the caption page begins on line 8 or lower. After building or converting a caption page, check the line the court title falls on; if the counsel block is short and the title rises above line 8, add blank lines above it.
+
+## 36. Footers: black text, and a rule that clears the case number (11/10/2026)
+
+Footer text is black, never gray. Where a footer has a rule above the document-title line, that paragraph carries 3 pt of space before (`w:spacing w:before="60"`) so the rule does not touch the case-number line above it and exactly 10 pt line spacing (`w:spacing w:before="60" w:line="200" w:lineRule="exact"`). Text inside the footer's `Case No.` and `Title` controls carries its own 10 pt small-caps run formatting (`w:smallCaps`, `w:sz 20`, `w:szCs 20`); the control's own properties do not format its contents (v2.5.1). Every plugin court and discovery template is built this way since v2.5.0; check a firm's own templates and case shells for gray footer runs (`w:color w:val="808080"`) and a rule paragraph with no spacing.

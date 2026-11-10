@@ -629,6 +629,12 @@ def _set_style_font_name(style, name='Times New Roman'):
             del rFonts.attrib[qn(attr)]
 
 
+def _style_sets_indent(style):
+    """True when the style's own definition carries a w:ind element."""
+    pPr = style.element.find(qn('w:pPr'))
+    return pPr is not None and pPr.find(qn('w:ind')) is not None
+
+
 def ensure_styles(doc, fonts_only=False, keep_fonts=False):
     """Configure firm-standard styles on the document.
 
@@ -753,6 +759,14 @@ def ensure_styles(doc, fonts_only=False, keep_fonts=False):
                 style.base_style = styles['Normal']
             except (ValueError, KeyError):
                 continue
+        if existed and name in ('Heading 3', 'Heading 4', 'Heading 5') \
+                and _style_sets_indent(style):
+            # The reference template gives this heading its own indent (a
+            # hanging indent under the outline number). Keep the template's
+            # indent and alignment; a first-line indent written here would
+            # replace the hanging indent (11/10/2026).
+            props = {k: v for k, v in props.items()
+                     if k not in ('first_indent', 'alignment')}
         try:
             if keep_fonts and existed:
                 continue
@@ -1560,6 +1574,53 @@ def _end_section_before(para_el, sectpr):
     return p
 
 
+def _point_first_header_at_default(sectpr):
+    """titlePg switches a section to its first-page header. On pleading paper
+    the line numbers live in the header, and a template's first-page header
+    can be a different (legacy) part, so point the `first` headerReference at
+    the default header: only the footer changes on the cover (conventions,
+    cover pages). With no default header in the section, drop the `first`
+    reference so the page inherits what it had."""
+    default = first = None
+    for ref in sectpr.findall(qn('w:headerReference')):
+        if ref.get(qn('w:type')) == 'default':
+            default = ref
+        elif ref.get(qn('w:type')) == 'first':
+            first = ref
+    if default is None:
+        if first is not None:
+            sectpr.remove(first)
+        return
+    if first is None:
+        first = OxmlElement('w:headerReference')
+        first.set(qn('w:type'), 'first')
+        default.addnext(first)
+    first.set(qn('r:id'), default.get(qn('r:id')))
+
+
+def apply_cover_to_frame(doc):
+    """--cover-page on a frame that already carries its own sections (CA
+    Pleading: caption / notice / TOC-TOA / memorandum). The caption section
+    becomes the cover: standard header kept, first-page footer with no PAGE
+    field, and numbering begins at 1 (in the next section's own format) on
+    the page after the cover."""
+    sections = doc.sections
+    if len(sections) < 2:
+        return False
+    _point_first_header_at_default(sections[0]._sectPr)
+    _ensure_unnumbered_first_footer(doc, sections[0])
+    nxt = sections[1]._sectPr
+    # the caption stands alone: the next section starts on a new page even
+    # where the template runs it on from the caption (a continuous break)
+    typ = nxt.find(qn('w:type'))
+    if typ is not None and typ.get(qn('w:val')) == 'continuous':
+        nxt.remove(typ)
+    pnt = nxt.find(qn('w:pgNumType'))
+    fmt = pnt.get(qn('w:fmt')) if pnt is not None else None
+    _set_pgnumtype(nxt, fmt=fmt, start=1)
+    return True
+
+
 def _ensure_unnumbered_first_footer(doc, section):
     """Give `section` a first-page footer with no PAGE field (Case No. and
     title lines kept). Uses the template's own first-page footer when one
@@ -1579,7 +1640,9 @@ def _ensure_unnumbered_first_footer(doc, section):
         dst.append(copy.deepcopy(child))
     # strip PAGE field runs (begin..end) and the dash runs around them
     for p in dst.iter(qn('w:p')):
-        runs = [r for r in p if r.tag == qn('w:r')]
+        # every run in the paragraph, including runs inside a content control
+        # (Pleading.dotx keeps its PAGE field in a "Page Numbers" control)
+        runs = list(p.iter(qn('w:r')))
         drop, inside = [], False
         for r in runs:
             fc = r.find(qn('w:fldChar'))
@@ -1596,7 +1659,7 @@ def _ensure_unnumbered_first_footer(doc, section):
                 if t in ('–', '-', ''):
                     drop.append(r)
             for r in drop:
-                p.remove(r)
+                r.getparent().remove(r)
 
 
 def apply_sections(doc, body_first_el, cover_break_el, prelim_break_el, memo_break_el):
@@ -1632,6 +1695,7 @@ def apply_sections(doc, body_first_el, cover_break_el, prelim_break_el, memo_bre
             cols.addprevious(tp)
         else:
             sp.append(tp)
+        _point_first_header_at_default(sp)
         _end_section_before(cover_break_el, sp)
         _ensure_unnumbered_first_footer(doc, doc.sections[0])
         # numbering begins on the first page after the cover
@@ -1859,6 +1923,10 @@ def build_docx(classified, output_path, reference_path=None, footnotes_dict=None
     if not single_section and not frame_has_sections \
             and (memo_break is not None or cover_break is not None):
         apply_sections(doc, first_el, cover_break, prelim_break, memo_break)
+    elif frame_has_sections and cover_page and not single_section \
+            and apply_cover_to_frame(doc):
+        print("Cover page: the frame's caption section carries no page number; "
+              "numbering begins on the next page.")
     elif frame_has_sections and (memo_break is not None or cover_break is not None):
         print("Note: reference already has its own sections; no page-number "
               "sections were added (use the template's structure).")

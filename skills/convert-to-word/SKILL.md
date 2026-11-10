@@ -134,7 +134,7 @@ Per conventions §16, a pleading with a notice of motion and/or TOC/TOA before t
 - `--cover-page` makes the frame's caption a caption-only cover with no page number (numbering starts on the next page); when the markdown carries its own caption, put `<!-- section: cover -->` on its own line right after it;
 - `--single-section` turns all of this off and keeps the reference's section layout as is.
 
-`CA Pleading.dotx` already carries its four sections (caption, notice, TOC/TOA, memorandum) in the right formats, so a body converted into it needs nothing extra. `Pleading.dotx` is single-section and numbered from page 1 — the sections appear only when the markdown has preliminary matter. Always check the exported PDF's page numbers before filing.
+`CA Pleading.dotx` already carries its four sections (caption, notice, TOC/TOA, memorandum) in the right formats, so a body converted into it needs nothing extra. With `--cover-page`, its caption section becomes an unnumbered cover that keeps the line-number header, and the notice starts on the next page, numbered from i. `Pleading.dotx` is single-section and numbered from page 1 — the sections appear only when the markdown has preliminary matter. Always check the exported PDF's page numbers before filing.
 
 ### Signature lines
 

@@ -149,6 +149,8 @@ Search the case files for copies of every cited authority and record document.
 
 **For record documents:** Search `docket/`, `discovery/`, `depositions/`, `key-documents/`, `drafts/`, and any other case subfolders.
 
+**Check record citations against the record document itself.** Verify every record citation against the cited exhibit, declaration, transcript, discovery response, or docket entry. Never verify a record citation against a brief that quotes or describes the document. If the document is not in the case files, list it as missing and report the citation as not verified.
+
 **For statutes and regulations:** These can generally be verified from the text without a separate PDF, but note if any cited version is historical (a specific effective date) and may need confirmation.
 
 **If ANY case authorities are missing, you MUST stop here and ask the user to retrieve them before proceeding.** Do not skip ahead. Do not proceed to Phase 2 without all sources in hand.
