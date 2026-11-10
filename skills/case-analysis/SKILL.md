@@ -50,7 +50,7 @@ Protocols, templates, and the case index live at:
 Every claim rises or falls on its elements. The claims-and-elements file (01) organizes around legal elements, mapping facts and evidence to each element systematically. Gaps become visible. Strengths become clear.
 
 ### 2. Living File System
-The case files are not one-time products. They grow with the case. New documents, deposition testimony, and legal developments are incorporated as they arrive. Every modified file gets a date-stamped update log entry.
+The case files are not one-time products. They grow with the case. New documents, deposition testimony, and legal developments are incorporated as they arrive. Every modified file gets a date-stamped update log entry (the master summary's entries go in `09-update-log.md`, not in the summary).
 
 ### 3. Compact Master Summary, Detailed Specialized Files
 The master summary (00) is kept to about 1,200 words (~150 short lines) — just enough to orient any task. Detailed analysis lives in the specialized files (01–07) and is loaded selectively based on the task.
@@ -120,7 +120,7 @@ Consult the intake matrix in protocols.md Section 4, Step 3 for which files to u
 If the document creates or modifies deadlines, update 06-deadlines-and-tasks.md and (if it's a top-5 deadline) 00-master-summary.md.
 
 ### Step 5: Log Updates
-Add a date-stamped entry to the Update Log at the bottom of each modified file.
+Add a date-stamped entry to the Update Log at the bottom of each modified file. The master summary carries no log: put its entry at the top of `09-update-log.md` in the case folder. If a master summary still has an Update Log at its foot (cases set up before v2.3.0), move it with `python3 -I -B _system/scripts/move_update_log.py . --case <folder>`; the script moves the log unchanged, leaves a link, and saves the original in the case's `_archive/`.
 
 ### Step 6: Report to User
 Summarize what was updated and flag any new deadlines, action items, or strategic implications. Action items are proposed as tasks (protocols Section 12), never written into `06`.
@@ -150,7 +150,7 @@ Summarize what was updated and flag any new deadlines, action items, or strategi
 - **Periodically**: Review 06 for stale deadlines and unresolved open questions; review the case's task list for stale tasks
 
 ### Update Discipline
-- Add date-stamped entries to every file's Update Log
+- Add date-stamped entries to every file's Update Log (for the master summary, to `09-update-log.md`)
 - Move resolved items to "Resolved" subsections rather than deleting
 - Meeting notes live in `work-product/meeting-notes/` with a `-Summary.md` beside each original (protocols §4); carry their facts into the case files citing the summary
 - Cross-reference new evidence to the elements it supports in 01

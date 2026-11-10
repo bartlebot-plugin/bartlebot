@@ -64,6 +64,10 @@ _system/intake-checklists/
 
 Write the full case management protocols file. Use the template version included in this plugin's `references/protocols-template.md` file. This version has placeholder tables for calendar IDs, Todoist project IDs (Todoist firms only), the Case Dashboard URL that holds the tasks (Task List firms only), case nicknames, and forum rules (Section 22) that the user will fill in during their first session.
 
+Then split it. A single long protocols file costs context on every task that consults it. Copy `scripts/split_protocols.py` (in this skill's base directory) to `_system/scripts/` and run it on the firm's `_system` folder (`python3 -I -B _system/scripts/split_protocols.py _system`). It leaves the short sections every task needs in `_system/protocols.md`, with a contents table, and moves the long sections into `_system/protocols/`. Section numbers do not change, so "protocols §11" still means section 11; the contents table says which file holds it.
+
+**An existing firm** whose `_system/protocols.md` is still one long file (no `_system/protocols/` folder): offer to split it the same way. The script works on the firm's own customized text, writes `protocols.before-split.md` as a backup, and loses nothing. In team mode only the firm-wide manager runs it.
+
 ### Step 4: Write _system/case-index.md
 
 Write an empty case index:
@@ -106,6 +110,7 @@ Copy all 9 template files into `_system/templates/`:
 - `06-deadlines-and-tasks.md`
 - `07-procedural-history.md`
 - `08-contacts.md`
+- `09-update-log.md`
 
 Use the template files included in this plugin's `references/templates/` directory.
 
@@ -132,7 +137,7 @@ Skills use `_system/templates/` first and the plugin's generic templates only wh
 
 ### Step 5B: Link Check Script and Obsidian Settings
 
-Copy `skills/case-analysis/scripts/link_case_files.py`, `skills/opinion-summary/scripts/link_summary_pdfs.py`, `skills/team-mode/scripts/team.py`, and `skills/convert-to-word/scripts/fill_firm_templates.py` to `_system/scripts/`, and `skills/case-view/scripts/build_view.py`, `skills/case-view/scripts/build_case_views.py`, and `skills/case-view/view-template.html` to `_system/scripts/case-view/` (protocols §20). If the user browses the folder in Obsidian, copy `references/obsidian/app.json` to `.obsidian/app.json` (merge its keys into an existing file rather than replacing it), copy `references/obsidian/claude-cases-hide.css` to `.obsidian/snippets/`, and add `"claude-cases-hide"` to `enabledCssSnippets` in `.obsidian/appearance.json`. Tell the user to reload Obsidian.
+Copy `skills/case-analysis/scripts/link_case_files.py`, `skills/opinion-summary/scripts/link_summary_pdfs.py`, `skills/team-mode/scripts/team.py`, `skills/convert-to-word/scripts/fill_firm_templates.py`, `skills/setup/scripts/split_protocols.py`, and `skills/case-analysis/scripts/move_update_log.py` to `_system/scripts/`, and `skills/case-view/scripts/build_view.py`, `skills/case-view/scripts/build_case_views.py`, and `skills/case-view/view-template.html` to `_system/scripts/case-view/` (protocols §20). If the user browses the folder in Obsidian, copy `references/obsidian/app.json` to `.obsidian/app.json` (merge its keys into an existing file rather than replacing it), copy `references/obsidian/claude-cases-hide.css` to `.obsidian/snippets/`, and add `"claude-cases-hide"` to `enabledCssSnippets` in `.obsidian/appearance.json`. Tell the user to reload Obsidian.
 
 ### Step 5C: Task App
 
@@ -227,7 +232,7 @@ Examples steer drafting style more reliably than rules. Offer this step to the f
 3. Read each brief. Propose short passages, one or two paragraphs each, covering as many of these as the briefs offer: an introduction; a passage from a statement of facts, with its heading; an affirmative argument that opens with the ruling requested and the reason; a paragraph answering an opposing argument; a paragraph applying an authority with an explanatory parenthetical. Quote exactly, with the brief's name and page. Never save a whole brief; long exemplars cost context on every draft.
 4. Show the proposed passages and ask the user to approve, cut, or swap each. For each one kept, ask in one line what the user values in it, and record the answer as a one-sentence note above the passage.
 5. Write the approved passages to `_system/brief-style-exemplars.md` under a `## Finished exemplars` heading, grouped by kind. If the file does not exist, create it with this opening: "Brief Style Exemplars (firm file). Passages from this firm's filed briefs, and before-and-after pairs: the sentence as first drafted and the sentence counsel filed. BartleBot's draft-brief skill and its critics read this file with the plugin's brief-writing conventions. This file belongs to the firm and is not part of the plugin." Keep any `## ` sections of before-and-after pairs already in the file. In team mode this is a firm-wide file: only the firm-wide manager writes it; anyone else's passages go to the firm queue (team-mode skill).
-6. Tell the user that `/bartlebot:learn` adds before-and-after pairs over time: when counsel edits a drafted section, the drafted sentence and the filed sentence are saved side by side. Pairs teach more than finished passages because they show the specific correction.
+6. Tell the user that `/bartlebot:learn` adds before-and-after pairs over time, and that `/bartlebot:learn mine [case] [brief]` builds them from any brief already drafted here and filed: when counsel edits a drafted section, the drafted sentence and the filed sentence are saved side by side. Pairs teach more than finished passages because they show the specific correction.
 
 ### Step 8: Prompt User to Customize
 

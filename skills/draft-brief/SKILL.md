@@ -71,7 +71,7 @@ First load the brief-type skill chosen in Step 1 with the Skill tool: `bartlebot
 Then read these shared brief-writing references in full. They are at `../../references/brief-writing/` from this skill's base directory (the plugin root is two levels up):
 - **`brief-writing-conventions.md`** — firm conventions; controlling for voice and citation form
 - **`gold-standard-exemplars.md`** — counsel-edited paragraphs the drafts must read like
-- **`_system/brief-style-exemplars.md`** in the BartleBot folder, if the firm keeps one — before-and-after pairs from the firm's own briefs; the "after" column is the target. Read the conventions' "Register and Reasoning" section twice; it controls.
+- **`_system/brief-style-exemplars.md`** in the BartleBot folder, if the firm keeps one — before-and-after pairs from the firm's own briefs; the "after" column is the target. Read the conventions' "Register and Reasoning" section twice.
 - **`brief-review-checklist.md`** — the review questions the critics apply to every section
 - **`basic_citation_formats.pdf`** — Bluebook / California Style Manual comparison (for California state-court filings)
 
@@ -175,7 +175,7 @@ Provide each sub-agent with the full text of the drafted section, the brief type
 
 **What the drafter pastes into the Conventions Critic prompt (never whole files):**
 - The checklist groups routed for this section type (table at the top of `brief-review-checklist.md`).
-- The conventions passages that govern this section type: Every section → "Register and Reasoning" (always paste it in full). Introduction → "Introductions" + "Voice"; Statement of Facts → "Statement of Facts" + "Writing for the Reader"; Standard of Review → the standard-of-review bullets of the skill's Document Structure; Argument → "Structure and Argument" + "Using Authorities" + "Referring to Arguments" + "Sentence-Level Style" + "Section Endings"; Conclusion → "Conclusion".
+- The conventions passages that govern this section type. Every section → "The Reader," "Register and Reasoning," "Terms and Vocabulary," and "Accuracy" (always paste these in full). Introduction → add "Introductions" and "Treating the Opponent." Statement of Facts → add "Statement of Facts" and "Citations." Standard of Review → add the standard-of-review bullets of the skill's Document Structure. Argument → add "Treating the Opponent," "Structure and Argument," "Responding to Arguments" (response and reply briefs), "Using Authorities," "Citations," "Sentence-Level Style," and "Section Endings and Conclusion." Conclusion → add "Section Endings and Conclusion."
 - The skill pattern for this section type from the skill's "Section Patterns" (Step 7).
 
 This keeps each critic launch to the section text plus roughly 15–20 K characters of instructions instead of the full reference set.
@@ -281,3 +281,5 @@ Launch one Cold-Reader sub-agent on the assembled brief, read from the first pag
    - Any {cite} or {Find Authority} placeholders that need to be filled
    - Any authorities that should be obtained for strengthening the brief
    - Any sections flagged during QC review
+
+Tell counsel in one line that the Markdown draft is kept in `_archive/` beside the Word file, and that once the brief is filed, `/bartlebot:learn mine [case] [brief]` will compare that draft with the filed version and propose before-and-after pairs for the firm's `_system/brief-style-exemplars.md`.

@@ -1,7 +1,7 @@
 ---
 name: learn
 description: Review the current conversation and suggest updates to skills, commands, CLAUDE.md, or other standard protocols based on what was learned. Summarizes proposed changes and waits for user approval before writing any files. Use at the end of a work session to capture corrections, preferences, and workflow improvements.
-argument-hint: '<optional: focus area, e.g. "discovery-respond" or "brief style" or "all">'
+argument-hint: '<optional: focus area, e.g. "discovery-respond" or "brief style"; or "mine [case] [brief]" to compare a draft with the filed brief>'
 ---
 
 # Learn Command
@@ -19,6 +19,18 @@ When `_system/firm-settings.md` sets `team.mode: team`, every target in Step 2 e
 - **Plugin changes, `word-conventions-pending.md`, `protocols.md`, `CLAUDE.md`:** unless the user is the firm-wide manager, write each approved change as one queue file in `_system/_queue/` (team-mode skill, "Queue a change"; type `plugin`, `protocols`, or `template`; the body is the queue entry in the format above). The firm-wide manager's `/manage-cases` run flags these for review and, once approved, applies them or appends them to `pending-plugin-edits.md`.
 - **Case files:** run the team-mode check for the case; queue the change unless the user is its acting manager.
 - **The user's own preferences** (email folders, cases followed): edit the user's own profile directly.
+
+## Mining a Filed Brief for Style Pairs
+
+Run this when the user asks to "mine" a brief, to learn from a filed brief, or to compare a draft with what was filed (`/bartlebot:learn mine Smith opposition to MSJ`). It builds before-and-after pairs for the firm's `_system/brief-style-exemplars.md` from the firm's own edits.
+
+1. **Find the two versions.** The "before" is the Markdown draft that convert-to-word archived: look in `_archive/` beside the brief's Word file (`drafts/`, `drafts/<filing>/`, or `work-product/`). If several drafts are archived, use the last one saved before the first Word conversion and say which. The "after" is the filed version: the final `.docx` in the filing folder (a `.docx` reads more cleanly than the filed PDF). If either is missing, say so and stop; do not substitute a later Word draft for the "before" without asking.
+2. **Compare.** Run `scripts/compare_draft_to_filed.py <draft> <filed> <report.txt>` from this skill's base directory (`python3 -I -B`). The script runs where the plugin is installed; when the case files are on the user's computer, stage the two files into the session first. Write the report to a scratch location, not the case folder. Report the summary line (paragraphs unchanged, edited, dropped, added).
+3. **Read the report in full** and group the edits by lesson. Look for counsel's changes of style and reasoning: sentences rewritten for register; steps of reasoning added; openings changed to state the ruling and the reason; terms redefined or the opponent's terms replaced; cites and parentheticals added; text tightened; characterization added or removed. Set aside changes of fact, of law, and of strategy (arguments cut or added); they are not style.
+4. **Propose pairs.** For each lesson, quote one to three pairs exactly: the drafted sentence or short passage, and counsel's version. Prefer short pairs that show one thing. Say how often the pattern appeared. Where counsel's edits contradict a rule in `references/brief-writing/brief-writing-conventions.md`, say so and ask whether the rule should change.
+5. **After approval,** add the approved pairs to `_system/brief-style-exemplars.md` under the heading that names the lesson (team mode: firm-wide manager, otherwise the firm queue), noting the brief and date in the file's Sources line. Queue a conventions change only for a lesson that is general and that the user approves as a rule.
+
+The comparison report and the pairs are the firm's work product. Nothing from them goes into the plugin.
 
 ## Step 1: Analyze the Conversation
 
@@ -50,7 +62,7 @@ For each learning, determine where it belongs. The plugin's files are read-only 
 
 - **Plugin skills, commands, references, and templates** — queue the change in `_system/plugin-builds/pending-plugin-edits.md` (create the file from the format below if it does not exist). This file is the single intake queue for the next plugin build; the build session reads it, applies every entry, and archives it. Never edit the installed plugin directory or a `.claude/skills` duplicate.
 - **Firm Word-formatting conventions that must apply before the next build** — append to `_system/word-conventions-pending.md` (the Word skills read it at runtime) AND queue the same text in `pending-plugin-edits.md` so it is folded into `references/word-document-conventions.md` at the build.
-- **`_system/protocols.md`** — firm-wide case-management rules the user wants in force immediately. Edit the live file directly (after approval) and queue a matching entry for `references/protocols-template.md` so new installs get it.
+- **`_system/protocols.md`** — firm-wide case-management rules the user wants in force immediately. Edit the live file directly (after approval) and queue a matching entry for `references/protocols-template.md` so new installs get it. Where the firm's protocols are split, the contents table in `_system/protocols.md` says which file in `_system/protocols/` holds each section; edit that file.
 - **Project `CLAUDE.md`** (root of the BartleBot folder) — broad voice/tone/collaboration rules. Edit directly after approval; queue a matching entry for the `setup` command's CLAUDE.md block.
 - **Brief style: before-and-after pairs** — when the session shows counsel rewriting a drafted brief passage (an edited section pasted back, a returned file, or a correction such as "too casual" or "spell this out"), propose saving the pair to `_system/brief-style-exemplars.md`: the drafted sentence or short passage on the left, counsel's version on the right, under the heading that names the lesson (create a heading if none fits). Quote both exactly. Save only pairs that show a point of style or reasoning, not a change of fact or strategy. Write the firm file directly after approval (team mode: firm-wide manager, otherwise the firm queue). If the same lesson recurs across matters and is not already in the plugin's `references/brief-writing/brief-writing-conventions.md`, also queue a rule for it.
 - **Case analysis files** (`[case]/`) — case-specific facts or context. Edit directly after approval.
@@ -99,7 +111,7 @@ Then ask:
 
 After the user approves (all or a subset):
 
-1. For live files (protocols.md, CLAUDE.md, case files, word-conventions-pending.md): read the current version, apply the edit, verify the file ends cleanly.
+1. For live files (protocols.md or the `_system/protocols/` file that holds the section, CLAUDE.md, case files, word-conventions-pending.md): read the current version, apply the edit, verify the file ends cleanly.
 2. For plugin changes: append the queue entry to `pending-plugin-edits.md`. Do **not** rebuild the plugin as part of this command. Rebuilds happen when the user asks for one; that session follows `_system/protocols.md` Section 13 (Plugin Build and Install Audit Protocol) and the `plugin-development` project memory, applies every queued entry, bumps the version, updates `CHANGELOG.md`, and moves the consumed queue file to `plugin-builds/Archive/`.
 
 ## Step 6: Summary

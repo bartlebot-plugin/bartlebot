@@ -18,7 +18,7 @@ The user's instructions for this run are in the request that invoked this skill.
 
 1. Locate the target brief. If the user specified a path, use that. If the user said "inbox" or did not specify, look for the most recent brief in `_inbox/`.
 2. Read the full brief into memory.
-3. Read the citation format reference, `../../references/brief-writing/basic_citation_formats.pdf` (paths here start from this skill's base directory; the plugin root is two levels up), and the Citation Form and Citation Conventions sections of `../../references/brief-writing/brief-writing-conventions.md`, to refresh citation form rules.
+3. Read the citation format reference, `../../references/brief-writing/basic_citation_formats.pdf` (paths here start from this skill's base directory; the plugin root is two levels up), and the Citations and Using Authorities sections of `../../references/brief-writing/brief-writing-conventions.md`, to refresh citation form rules.
 4. Determine the citation format in use — the manual the court requires (check the court's rules, the case's `court-procedures/` folder, and `practice.citation_manual` in `_system/firm-settings.md`; a court's own rule governs):
    - **Bluebook** — the default: federal courts and state courts that do not require their own manual
    - **California Style Manual** — if the brief is filed in a California state court (Superior Court, Court of Appeal, Supreme Court)
