@@ -1,8 +1,10 @@
 # Case Management System — Protocols
 
-*Version 1.16 — {setup-date}*
+*Version 1.17 — {setup-date}*
 
 ## Contents — read the sections your task needs, in full
+
+*(Setup splits this file: the long sections move to `_system/protocols/`, and this table is replaced by one that says where each section is. Section numbers never change.)*
 
 This file is long. Do not read it end to end for every task, and do not skim a section you rely on. Find the task below and read each listed section completely.
 
@@ -37,6 +39,7 @@ Each case lives in a subfolder of the BartleBot folder named with a short hyphen
 ├── 06-deadlines-and-tasks.md     # Deadlines with sources and derivations, open questions, completed log (tasks live in the task app, §12)
 ├── 07-procedural-history.md      # Docket history, rulings, significant orders
 ├── 08-contacts.md                # Key contacts: client, our team and co-counsel, opposing counsel, registered agent, court staff — with source for each entry
+├── 09-update-log.md              # Running log of changes to the master summary, newest first (kept out of 00 so it stays short)
 ├── docket/                       # Everything filed on court docket (pleadings, motions, orders, judgments)
 │   └── transcripts/              # Hearing transcripts (court reporter), named by hearing date
 ├── discovery/
@@ -65,7 +68,7 @@ Each case lives in a subfolder of the BartleBot folder named with a short hyphen
 ## 2. The Master Summary (00-master-summary.md)
 
 ### Purpose
-The master summary is the single file loaded into context for EVERY task involving a case. It must be compact — no more than about 1,200 words (roughly 150 short lines of markdown; count words, because a few long lines can hold several pages) — so it provides essential orientation without crowding out working space.
+The master summary is the single file loaded into context for EVERY task involving a case. It must be compact — no more than about 1,200 words (roughly 150 short lines of markdown; count words, because a few long lines can hold several pages) — so it provides essential orientation without crowding out working space. It carries no update log; the log for the master summary is `09-update-log.md` in the same folder, which is read only when a task needs the history. Keep detail in the specialized files and point to them: deadlines beyond the next few in `06`, counsel and contacts in `08`, claims detail in `01`.
 
 ### What It Contains
 - Case caption, court, case number, judge, posture (Plaintiff/Defendant)
@@ -203,7 +206,7 @@ If the document creates or modifies any deadline, update:
 - Tasks per Section 12 for any action item the document triggers
 
 ### Step 5: Log the Update
-Add a date-stamped entry to the "Update Log" section at the bottom of each file that was modified, noting what changed and why.
+Add a date-stamped entry to the "Update Log" section at the bottom of each file that was modified, noting what changed and why. The master summary is the exception: it carries no log. Add its entry at the top of the case's `09-update-log.md` instead (create the file from the template if it is missing).
 
 ## 5. Document-Type Intake Checklists
 

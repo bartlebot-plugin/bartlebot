@@ -2,6 +2,19 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v2.3.0 — 2026-11-09
+
+- **The master summary no longer carries an update log.** The summary loads on every task, and the log at its foot grew without limit (in one case, three-quarters of an 8,000-word summary). Log entries for the master summary now go in a new per-case file, `09-update-log.md`, read only when a task needs the history. New template; protocols template v1.17 (§§1, 2, 4); case-analysis, open-case, and setup updated. New script `skills/case-analysis/scripts/move_update_log.py` (runtime copy in `_system/scripts/`) moves existing logs unchanged, leaves a link, and saves each original in the case's `_archive/`.
+
+## v2.2.0 — 2026-11-09
+
+- **Protocols split by topic.** Setup now splits `_system/protocols.md` into a short index (the sections every task needs, about 12 KB) and topic files in `_system/protocols/` (directory structure; document intake; deadlines and tasks; calendaring; filings; tagging and views; closing a case; links; plugin build audit). A task that needs the calendaring rules reads 12 KB, not 70. Section numbers are unchanged, so every "protocols §N" reference still resolves through the index's contents table. New script `skills/setup/scripts/split_protocols.py` (runtime copy in `_system/scripts/`) does the split on a firm's own text, with a backup; setup offers it to existing firms.
+
+## v2.1.0 — 2026-11-09
+
+- **Brief-writing conventions consolidated.** The file is rewritten as one coherent set of rules, about 37 percent shorter, with no section overriding another. Duplicate rules (defined terms, economy, reasoning, opening with the ruling, citations) are merged; sections are renamed (The Reader; Register and Reasoning; Terms and Vocabulary; Treating the Opponent; Responding to Arguments; Citations; Accuracy; Draft Mechanics). No rule of substance changed from v2.0.0.
+- **Mining a filed brief.** `/bartlebot:learn mine [case] [brief]` compares the archived Markdown draft with the filed version (new script `skills/learn/scripts/compare_draft_to_filed.py`) and proposes before-and-after pairs for the firm's `_system/brief-style-exemplars.md`. The Markdown draft was already kept in `_archive/` at conversion; it is now put to use.
+
 ## v2.0.0 — 2026-11-09
 
 Version 2.0 completes the restructuring and brief-style work of v1.10.0 through v1.12.0 (below): every command is a skill with stated paths to its reference files; the brief-writing conventions are rebuilt around formal register, explicit reasoning, and defined terms that tell the client's story; and a firm can teach the system its own style with exemplars. This release adds adjustments made after redraft tests of the v1.12 rules, which fixed register and missing reasoning but at first produced text that was too long, mechanical, and flat.

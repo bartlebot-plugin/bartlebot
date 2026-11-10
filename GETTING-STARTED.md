@@ -220,6 +220,9 @@ calendar IDs in the protocols" (and, for Todoist, "and the Todoist project IDs")
   plugin states general principles and uses California, Texas, and federal rules only
   as examples; each case's `court-procedures/` folder holds that court's local rules
   and judge's procedures.
+  It is an index: the short sections every task needs, plus a table saying which
+  file in `_system/protocols/` holds each longer section (calendaring, intake,
+  filings, closing a case). Section numbers stay the same wherever a section is kept.
 - **`_system/intake-checklists/`** holds the document intake checklists; add your own.
 - **Timesheets:** list anyone who drafts time for an attorney in
   `_system/timesheet-assistants.md`. Firm-specific matching rules (how to recognize a
@@ -518,7 +521,9 @@ ruling requested, and defined terms that tell your side's story. Your firm's own
 is the better guide. Setup offers to take two to five briefs your firm filed and save
 short passages from them to `_system/brief-style-exemplars.md`; ask Claude to "add a
 brief exemplar" at any time to add more. When you rewrite a drafted passage, run
-`/bartlebot:learn` and Claude will offer to save the drafted sentence beside yours.
+`/bartlebot:learn` and Claude will offer to save the drafted sentence beside yours. After a
+brief is filed, `/bartlebot:learn mine [case] [brief]` compares the archived draft with
+the filed version and proposes pairs from every edit you made.
 Those before-and-after pairs are the strongest teaching material the system has.
 
 ## 11B. Choosing a model

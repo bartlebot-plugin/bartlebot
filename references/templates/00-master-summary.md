@@ -61,5 +61,4 @@
 ---
 *Last Updated: [Date]*
 
-### Update Log
-- [Date]: Initial creation from [source document].
+**Update log:** [09-update-log.md](09-update-log.md)
