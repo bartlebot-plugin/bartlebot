@@ -4,6 +4,8 @@
 
 *For the work you would prefer not to do.*
 
+Website: https://bartlebot.com
+
 BartleBot is a plugin for Claude Cowork, built for litigation attorneys and paralegals. It keeps a structured case file system in a shared folder and adds commands and skills that do the following:
 
 - draft briefs (outline first, then section by section, with attorney approval at each step);
@@ -11,7 +13,7 @@ BartleBot is a plugin for Claude Cowork, built for litigation attorneys and para
 - draft and answer written discovery and meet-and-confer letters;
 - prepare deposition outlines, hearing notebooks, and trial notebooks;
 - file incoming documents and keep the case files, calendar, and task list current;
-- produce Word documents on the firm's own templates, with automatic tables of authorities;
+- produce Word documents on the firm's own templates, proofread and cite checked;
 - write client updates, status briefings, a daily brief, and draft time entries.
 
 It works for one lawyer (**solo mode**) or for several lawyers who share one case folder (**team mode**). In team mode each case has one manager, who writes its case files. Everyone else's changes wait in a queue for the manager to apply.

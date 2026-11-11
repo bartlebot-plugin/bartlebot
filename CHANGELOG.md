@@ -2,6 +2,14 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v2.5.2 — 2026-11-11
+
+- **Case view: header prints clean.** The court, case number, and caption in the Docket and Chronology page are taken from the master summary without their source citation: Markdown links and a trailing source parenthetical such as "(ECF 12 at 1 [docket/…pdf](docket/…pdf))" are removed. A parenthetical that is part of the value, such as "(Lead Case)", stays.
+- **Case view: HOT shown once.** A flagged row shows the HOT badge only. The `[HOT]` marker is removed from every field of the row (it used to stay in the detail text), and a row is flagged when the marker is in any field. A chronology event or docket entry that begins with `[HOT]` is no longer mistaken for a template placeholder and dropped.
+- Existing pages change when they are next rebuilt (`build_case_views.py`, runtime copy in `_system/scripts/case-view/`).
+- **Hearing notebook model index.** In `INDEX - Hearing Notebook.docx`, the index of authorities has the Tab column on the left, as the skill already said. A firm's own copy in `_system/templates/` is not changed by an update.
+- **README.** Link to bartlebot.com; the Word-documents line now reads "proofread and cite checked."
+
 ## v2.5.1 — 2026-11-10
 
 - **Footer text is 10 pt in the non-California discovery and notice templates.** In `Written Discovery` (all three), `Depo Notice.dotx`, `30(b)(6) Notice.dotx`, and `Initial Disclosures.dotx`, the case number and the title in the footer printed at 12 pt, and the title was not in small caps, because the text inside the two footer controls had lost its formatting. Both are now 10 pt small caps like the rest of the footer, and the title line is exactly 10 pt high. Conventions §3, §6, §36.
