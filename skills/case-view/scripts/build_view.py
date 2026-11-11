@@ -85,6 +85,30 @@ def tags(cell):
     return [t.strip().strip("`").lower() for t in cell.split(";") if t.strip()]
 
 HOT_RE = re.compile(r"\*\*\[HOT\]\*\*\s*|\[HOT\]\s*")
+
+def unhot(*cells):
+    """(hot, cleaned cells): a row is hot when any cell carries the [HOT] marker;
+    the marker is removed from every cell, because the page shows a badge."""
+    hot = any(HOT_RE.search(c or "") for c in cells)
+    return hot, [HOT_RE.sub("", c or "").strip() for c in cells]
+
+_MD_LINK_RE = re.compile(r"\[\[[^\]]*\]\]|\[[^\]]*\]\([^)]*\)")
+_SOURCE_PAREN_RE = re.compile(
+    r"^\(\s*(?:see\s+|source:?\s+|per\s+)?(?:ECF|Dkt|Doc|Docket|D\.E\.|R\.|Ex\.|Exh\.|Exhibit|Compl|FAC|SAC|TAC|Order|Notice)\b", re.I)
+
+def clean_header_value(v):
+    """A header field as it should print: no Markdown links, and no trailing
+    source parenthetical. Case files cite a source after the value, often with a
+    relative link (protocols, links): "N.D. Cal. (ECF 307 at 1 [docket/x.pdf](docket/x.pdf))"."""
+    v = _MD_LINK_RE.sub("\x00", v or "")
+    while True:
+        m = re.search(r"\s*(\([^()]*\))\s*$", v)
+        if not m or not ("\x00" in m.group(1) or _SOURCE_PAREN_RE.match(m.group(1))):
+            break
+        v = v[:m.start()]
+    v = v.replace("\x00", "")
+    return re.sub(r"\s{2,}", " ", v).strip().rstrip(",;").strip()
+
 DKT_RE = re.compile(r"\b(?:Dkt\.?|ECF|Doc\.?)\s*(?:No\.?)?\s*#?\s*(\d+(?:-\d+)?)", re.I)
 
 def parse_legend(text):
@@ -121,15 +145,15 @@ def parse_chron(text):
     out = []
     for r in rows:
         g = lambda k: r[idx[k]] if k in idx and idx[k] < len(r) else ""
-        ev = g("event")
+        # strip the marker first: an event that begins "[HOT]" is not a placeholder row
+        hot, (ev, sig, src) = unhot(g("event"), g("significance"), g("source"))
         if not ev.strip() or ev.strip()[0] == "[" or g("date").strip()[:1] == "[":
             continue  # template placeholder row
-        hot = bool(HOT_RE.search(ev)) or bool(HOT_RE.search(g("significance")))
         out.append({
             "date": g("date"),
-            "event": HOT_RE.sub("", ev).strip(),
-            "significance": g("significance"),
-            "source": g("source"),
+            "event": ev,
+            "significance": sig,
+            "source": src,
             "issues": tags(g("issues")),
             "witnesses": tags(g("witnesses")),
             "hot": hot,
@@ -251,6 +275,8 @@ def parse_docket(text):
         for r in rows:
             g = lambda k: r[idx[k]] if k in idx and idx[k] < len(r) else ""
             entry = g("docket entry") or g("entry") or g("description") or g("title")
+            # strip the marker first: an entry that begins "[HOT]" is not a placeholder row
+            hot, (entry, sig, fb) = unhot(entry, g("significance"), g("filed by"))
             if not entry.strip() or entry.strip()[0] in "{[" or g("date").strip()[:1] in "[":
                 continue  # placeholder / template rows
             cats = tags(g("category"))
@@ -258,17 +284,16 @@ def parse_docket(text):
             if not dkt or dkt.strip() in ("—", "-"):
                 m = DKT_RE.search(entry) or DKT_RE.search(g("significance"))
                 dkt = m.group(1) if m else ""
-            fb = g("filed by")
             out.append({
                 "date": g("date"),
-                "entry": HOT_RE.sub("", entry).strip(),
+                "entry": entry,
                 "filedBy": fb,
                 "filedByGroup": party_group(fb),
-                "significance": g("significance"),
+                "significance": sig,
                 "categories": cats,
                 "dkt": dkt.strip().strip("`"),
                 "forum": (re.sub(r"[*_`]", "", forum).split(":")[0].strip() if multi else ""),
-                "hot": bool(HOT_RE.search(entry)),
+                "hot": hot,
             })
     return out, tagged
 
@@ -284,9 +309,9 @@ def case_meta(case_dir):
     def grab(label):
         m = re.search(r"^\s*[-*]?\s*\*\*%s\.?:?\*\*:?\s*(.+)$" % re.escape(label), t, re.M | re.I)
         return m.group(1).strip() if m else ""
-    meta["caseNo"] = grab("Case No") or grab("Case Number") or grab("Docket No")
-    meta["court"] = grab("Court")
-    meta["caption"] = grab("Caption") or grab("Case Name")
+    meta["caseNo"] = clean_header_value(grab("Case No") or grab("Case Number") or grab("Docket No"))
+    meta["court"] = clean_header_value(grab("Court"))
+    meta["caption"] = clean_header_value(grab("Caption") or grab("Case Name"))
     return meta
 
 # ---------- main ----------
