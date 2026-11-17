@@ -70,12 +70,12 @@ First load the brief-type skill chosen in Step 1 with the Skill tool: `bartlebot
 
 Then read these shared brief-writing references in full. They are at `../../references/brief-writing/` from this skill's base directory (the plugin root is two levels up):
 - **`brief-writing-conventions.md`** — firm conventions; controlling for voice and citation form
-- **`gold-standard-exemplars.md`** — counsel-edited paragraphs the drafts must read like
+- **`gold-standard-exemplars.md`** — passages from government briefs the drafts must read like
 - **`_system/brief-style-exemplars.md`** in the BartleBot folder, if the firm keeps one — before-and-after pairs from the firm's own briefs; the "after" column is the target. Read the conventions' "Register and Reasoning" section twice.
 - **`brief-review-checklist.md`** — the review questions the critics apply to every section
 - **`basic_citation_formats.pdf`** — Bluebook / California Style Manual comparison (for California state-court filings)
 
-The **model brief** in the applicable skill's own `references/` directory (`motion_example.pdf`, `response_example.pdf`, or `reply_example.pdf`) is a fallback. Read it only when the firm has no `_system/brief-style-exemplars.md`, or when counsel asks for it. It is long, and the firm's own exemplars are the better guide to the firm's style.
+The **model brief** in the applicable skill's own `references/` directory (`motion_example.md`, `response_example.md`, or `reply_example.md`) is a fallback. Read it only when the firm has no `_system/brief-style-exemplars.md`, or when counsel asks for it. It is a short Markdown file of excerpts from a government brief; the firm's own exemplars come first and are the better guide to the firm's style. The model's citation forms ("Dkt. #", "Att.", hyphens in page ranges) follow the practice of the court where it was filed and are not house style; do not copy them into a draft.
 
 The per-section drafting patterns are in the skill file itself ("Section Patterns"); there is no separate patterns file.
 

@@ -265,10 +265,10 @@ Before presenting any draft section, perform the following editing pass:
 
 Shared brief-writing references live at the plugin root in `references/brief-writing/` (one copy for all three brief skills):
 - **`brief-writing-conventions.md`** — firm-wide voice, structure, and citation conventions; apply to every brief. Where this file and the conventions differ, the conventions control.
-- **`gold-standard-exemplars.md`** — counsel-edited paragraphs that exemplify the conventions
+- **`gold-standard-exemplars.md`** — passages from government briefs that exemplify the conventions
 - **`brief-review-checklist.md`** — the section-by-section review questions the critics and the QC pass apply
 - **`basic_citation_formats.pdf`** — Bluebook and California Style Manual comparison chart (for California state-court filings; other states' manuals are not covered)
 
-This skill's own `references/` directory holds the **model brief** (`response_example.pdf`) demonstrating proper defensive-with-offensive positioning.
+This skill's own `references/` directory holds the **model brief** (`response_example.md`) demonstrating proper defensive-with-offensive positioning.
 
 Read the conventions and the exemplars before drafting. Read the model brief only when the firm has no `_system/brief-style-exemplars.md` or counsel asks for it.
