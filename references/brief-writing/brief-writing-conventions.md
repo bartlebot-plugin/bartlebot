@@ -129,4 +129,4 @@ Authorities are a means to an end: a reason we win, stated in our words.
 
 ## Model Text
 
-See `gold-standard-exemplars.md` in this folder for paragraphs from counsel-edited final briefs, and the firm's `_system/brief-style-exemplars.md` where it exists.
+See `gold-standard-exemplars.md` in this folder for passages from government briefs, and the firm's `_system/brief-style-exemplars.md` where it exists.

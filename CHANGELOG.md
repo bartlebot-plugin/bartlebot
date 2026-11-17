@@ -2,6 +2,12 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v2.6.0 — 2026-11-17
+
+- **Model briefs and exemplars replaced with government briefs.** The three model briefs are now short Markdown excerpts from the Federal Trade Commission's summary judgment briefs in *FTC v. Amazon.com, Inc.*, No. 2:23-cv-00932-JHC (W.D. Wash. 2025): `motion_example.md`, `response_example.md`, and `reply_example.md` replace the three PDFs, which are removed. `gold-standard-exemplars.md` now draws on the same briefs. They are works of the United States Government (17 U.S.C. § 105). The brief skills and the conventions point to the new files, and draft-brief says the models' citation forms follow that court's practice and are not house style.
+- **License ships in the plugin.** `LICENSE.md` (Evaluation License, Version 1.1) is now part of the plugin, so every installed copy carries it. The contact address is hello@bartlebot.com.
+- **A local folder is enough for one user.** Getting Started no longer lists a synced Dropbox or OneDrive folder as required. One person on one computer can use any folder on that computer; a synced folder is needed only when more than one person or computer uses the case files (team mode always needs one).
+
 ## v2.5.2 — 2026-11-11
 
 - **Case view: header prints clean.** The court, case number, and caption in the Docket and Chronology page are taken from the master summary without their source citation: Markdown links and a trailing source parenthetical such as "(ECF 12 at 1 [docket/…pdf](docket/…pdf))" are removed. A parenthetical that is part of the value, such as "(Lead Case)", stays.

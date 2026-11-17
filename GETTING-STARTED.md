@@ -30,7 +30,7 @@ skill files, and points to the exact command.
 | Software | Why |
 |---|---|
 | **Claude desktop app**, on a plan that includes Cowork | BartleBot runs in Cowork. Team mode needs each lawyer on their own Claude account; a Team or Enterprise plan lets the firm share the Case Dashboard inside the organization. |
-| **A synced folder for the case files**: the Dropbox desktop app, or OneDrive syncing a SharePoint library | The BartleBot folder must be an ordinary folder on your computer. In team mode everyone syncs the same folder. With OneDrive, set the folder to **Always keep on this device** so Claude can read files that would otherwise be online-only. |
+| **A folder on your computer for the case files** | The BartleBot folder must be an ordinary folder on your computer. One person working on one computer needs nothing more. A synced folder (the Dropbox desktop app, or OneDrive syncing a SharePoint library) is needed only when more than one person or more than one computer will use the case files; team mode always needs one, and everyone syncs the same folder. With OneDrive, set the folder to **Always keep on this device** so Claude can read files that would otherwise be online-only. |
 | **Microsoft Word** (desktop) | Briefs, letters, and discovery come out as Word documents on the firm's templates, with content controls, line-numbered pleading paper where a court requires it, and Table of Authorities fields. |
 
 **Recommended**
@@ -78,7 +78,9 @@ silently clip a file that grew between versions.
 ### Step 1 — Connect the BartleBot folder
 
 Create (or locate, if your firm already has one) the folder that will hold all your
-cases, inside your synced Dropbox or SharePoint folder. Naming it `BartleBot` is
+cases. For one person on one computer, any folder on that computer works. If more than
+one person or more than one computer will use the case files, put it inside your synced
+Dropbox or SharePoint folder. Naming it `BartleBot` is
 suggested, but any name works; setup records the name you choose. This guide calls it
 the **BartleBot folder** whatever its name. In Cowork, connect that folder to your work
 session. Claude reads and writes the case files there, on your computer.

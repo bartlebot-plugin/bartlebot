@@ -52,4 +52,4 @@ TO THE FULLEST EXTENT PERMITTED BY LAW, LICENSOR WILL NOT BE LIABLE FOR ANY INDI
 1. **Ownership.** Licensor owns the Software. BartleBot™ is a trademark of Licensor. No rights are granted except those expressly stated.
 2. **Governing law and venue.** Texas law governs this license, without regard to conflict-of-laws rules. Any dispute will be brought only in the state or federal courts in Harris County, Texas.
 3. **Entire agreement.** This is the entire agreement about the evaluation and supersedes any prior understanding about it. A later commercial license, if any, will be a separate agreement.
-4. **Contact.** amyetabor@gmail.com
+4. **Contact.** hello@bartlebot.com
