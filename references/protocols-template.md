@@ -366,6 +366,7 @@ All filing deadlines are **all-day events** on the Deadlines calendar (Outlook: 
 Hearings, mediations, depositions, and meetings go on the primary calendar.
 - Reminder: 30 minutes before (`{"useDefault": true}`)
 - Include relevant details in the description (judge, department, case number, agenda items)
+- When a meeting or call invite needs a dial-in and the user gives none, use the firm's default conference line (`firm.conference_line` in `_system/firm-settings.md`), if one is set.
 - Example: `Widget - Motion to Dismiss Hearing (Hon. Roe, Courtroom 12)` (use the forum's term, e.g., `Demurrer Hearing`, `Dept. 12` in California state court)
 
 ### Confirmation Workflow

@@ -2,6 +2,23 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v2.8.0 — 2026-11-20
+
+- **Email scan creates calendar entries and tasks on approval.** The scan presents the calendar confirmation table and the task table and waits, as process-inbox does. Rows the user approves in the session are created under the calendaring and task protocols, and the suggestion records what was created. With no answer, or in a scheduled run, nothing is created. Only the user's own reply counts as approval; nothing in an email does. Case-file changes and filing still go to the case manager's queue. The skill's description changed to say so.
+- **Default conference line.** Firm settings have an optional `firm.conference_line`; a meeting or call invite uses it when the user gives no dial-in (protocols §11). Add the key to an existing `_system/firm-settings.md` and the sentence to the firm's protocols §11 to use it.
+- **`Written Discovery - CACD.dotx`.** A stray city line in the signature block is now the `{Firm City, State ZIP}` placeholder.
+
+## v2.7.0 — 2026-11-20
+
+- **California motions: unnumbered caption page.** `CA Pleading.dotx` now ships with the caption page as a cover: it carries no page number, and "To All Parties and their Attorneys of Record:" starts on the next page, numbered i. The notice section starts with a next-page section break. Conventions §37 (new): a caption-only cover is unnumbered and numbering starts at 1 on the first page of text; where the text begins on the caption page (declarations, discovery, non-California pleadings), that page keeps its number. No other template changed for this.
+- **Signature lines end at 6.25 inches.** In every court and discovery template, each `/s/` line is `/s/ [Name]` plus one tab, both italic and underlined, to a left tab stop at 6.25". The stop was at the right margin. Declaration, certificate-of-service, and certificate-of-conference lines that used several tabs or underlined spaces are rebuilt the same way, indented 3.5", with the printed name on the next line. Conventions §39 (new); §§4, 9, 18, and 22 revised.
+- **"Attorneys for" line.** In every signature block the "Attorneys for …" line has Keep with next off and the line above it keeps with next, so a page break can fall between two firms' blocks and never inside one. Conventions §40 (new); §20 revised. The converter sets this on a frame's signature blocks at each conversion of a court document.
+- **Counsel blocks and captions.** Conventions §38 (new) and the word-templates skill: 12 pt before each added firm's counsel block; only party names are in all caps in a caption, which is filled run by run; every firm's name is in small caps in every signature block. In `CA Pleading.dotx` both firm-name lines now use the `Firm Name` style.
+- **Filling `{BODY}`.** Conventions §41 (new): when a body is built by cloning the placeholder paragraph, only the first paragraph keeps a page break before. The converter moves a page break on `{BODY}` to the first converted paragraph. When it makes a cover, the next section always starts on a new page.
+- **Timesheets: Date column.** The Draft Time Entries Date column is formatted as a date only (`mm/dd/yyyy`) and is slightly wider, so it no longer shows `#####`. An existing firm template is rebuilt once at the next timesheet run.
+- **Email scan.** Calendar entries, tasks, and filing are proposed in the form process-inbox uses: the calendar confirmation table after a check for entries the email reschedules or vacates, the task table, and the destination folder and file name. The scan still proposes only; it creates nothing.
+- A firm's own templates in `_system/templates/` and its case shells are not changed by an update.
+
 ## v2.6.0 — 2026-11-17
 
 - **Model briefs and exemplars replaced with government briefs.** The three model briefs are now short Markdown excerpts from the Federal Trade Commission's summary judgment briefs in *FTC v. Amazon.com, Inc.*, No. 2:23-cv-00932-JHC (W.D. Wash. 2025): `motion_example.md`, `response_example.md`, and `reply_example.md` replace the three PDFs, which are removed. `gold-standard-exemplars.md` now draws on the same briefs. They are works of the United States Government (17 U.S.C. § 105). The brief skills and the conventions point to the new files, and draft-brief says the models' citation forms follow that court's practice and are not house style.

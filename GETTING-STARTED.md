@@ -432,8 +432,10 @@ invoke them by name. The major ones:
   also handles "I'm out until …" and "who manages this case?"
 - **email-scan** — reads your chosen email folders for court notices, deadlines,
   correspondence, and discovery, and turns each find into a suggestion in the case's
-  queue, citing the email. It never changes case files or the calendar itself; the case
-  manager reviews each suggestion with `/bartlebot:manage-cases`. Setup can schedule it.
+  queue, citing the email. It proposes calendar entries and tasks and creates them only
+  after you approve them in the session; a scheduled run creates nothing. It never changes
+  case files; the case manager reviews each suggestion with `/bartlebot:manage-cases`.
+  Setup can schedule it.
 - **daily-brief** — a short morning brief in chat for the cases you follow: today's
   events, deadlines in the next week, tasks due, and emails that need action. Writes
   nothing. Setup can schedule it.

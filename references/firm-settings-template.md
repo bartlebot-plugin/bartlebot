@@ -10,6 +10,7 @@ firm:
   address: "{verify}"                   # one line: street, city, state ZIP
   phone: "{verify}"                     # as it should print, e.g. (512) 555-0100
   fax: "{verify}"                       # or "" if none
+  conference_line: ""                   # default dial-in for meeting and call invites (optional), e.g. "555-010-0100, no PIN"
   website: "{verify}"                   # e.g. www.smithjones.com
   email: "{verify}"                     # general firm address, e.g. info@smithjones.com
   email_domain: "{verify}"
