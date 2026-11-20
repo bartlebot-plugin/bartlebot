@@ -812,9 +812,11 @@ def _text_width_twips(doc):
 
 def add_signature_line(doc, label):
     """Append a signature-line paragraph. No label: the line runs from a 3.5"
-    indent to the right margin (declarant / attorney line, conventions §4).
-    With a label ("Dated:"): label at the margin, line to 3.0" from the margin.
-    Exact 15 pt line spacing; the line is an underlined tab to a fixed stop."""
+    indent to a left tab stop at 6.25" (declarant / attorney line to be signed
+    by hand, conventions §§4, 39; the right margin where the text block is
+    narrower than 6.25"). With a label ("Dated:"): label at the margin, line
+    to 3.0" from the margin. Exact 15 pt line spacing; the line is an
+    underlined italic tab to a fixed stop."""
     try:
         para = doc.add_paragraph(style='Signature')
     except KeyError:
@@ -833,7 +835,7 @@ def add_signature_line(doc, label):
         _set_run_font(r.font)
         r.font.underline = False
     else:
-        stop = width
+        stop = min(width, 9000)          # 6.25" (conventions §39)
         pf.left_indent = Inches(3.5)
     pPr = para._p.get_or_add_pPr()
     tabs = pPr.find(qn('w:tabs'))
@@ -855,6 +857,7 @@ def add_signature_line(doc, label):
     tabs.append(tab)
     r = para.add_run()
     r.font.underline = True
+    r.font.italic = True
     _set_run_font(r.font)
     r._r.append(OxmlElement('w:tab'))
     return para
@@ -1698,12 +1701,81 @@ def apply_sections(doc, body_first_el, cover_break_el, prelim_break_el, memo_bre
         _point_first_header_at_default(sp)
         _end_section_before(cover_break_el, sp)
         _ensure_unnumbered_first_footer(doc, doc.sections[0])
-        # numbering begins on the first page after the cover
+        # numbering begins on the first page after the cover, which always
+        # starts with a nextPage break, never a continuous one (conventions §37)
         nxt = doc.sections[1]._sectPr
+        typ = nxt.find(qn('w:type'))
+        if typ is not None and typ.get(qn('w:val')) == 'continuous':
+            nxt.remove(typ)
         if memo_break_el is not None and has_prelim:
             _set_pgnumtype(nxt, fmt='lowerRoman', start=1)
         else:
             _set_pgnumtype(nxt, fmt=None, start=1)
+
+
+# ---------------------------------------------------------------------------
+# {BODY} page break and signature-block Keep with next (conventions §§40, 41)
+# ---------------------------------------------------------------------------
+
+def _set_ppr_flag(p_el, tag, val=None):
+    """Set an on/off paragraph property (w:keepNext, w:pageBreakBefore) on a
+    paragraph element in schema order; val='0' turns it off explicitly."""
+    pPr = p_el.find(qn('w:pPr'))
+    if pPr is None:
+        pPr = OxmlElement('w:pPr')
+        p_el.insert(0, pPr)
+    el = pPr.find(qn(tag))
+    if el is None:
+        el = OxmlElement(tag)
+        order = ['w:pStyle', 'w:keepNext', 'w:keepLines', 'w:pageBreakBefore']
+        idx = order.index(tag)
+        before = [pPr.find(qn(t)) for t in order[:idx + 1]]
+        before = [b for b in before if b is not None]
+        if before:
+            before[-1].addnext(el)
+        else:
+            pPr.insert(0, el)
+    if val is None:
+        if qn('w:val') in el.attrib:
+            del el.attrib[qn('w:val')]
+    else:
+        el.set(qn('w:val'), val)
+    return el
+
+
+def _has_page_break_before(p_el):
+    pPr = p_el.find(qn('w:pPr')) if p_el is not None else None
+    el = pPr.find(qn('w:pageBreakBefore')) if pPr is not None else None
+    return el is not None and el.get(qn('w:val')) not in ('0', 'false')
+
+
+_ATTORNEYS_FOR_RE = re.compile(r'^\s*(Attorneys|Counsel)\s+for\b')
+
+
+def conform_signature_blocks(body):
+    """Signature blocks kept from a court frame (conventions §40): the
+    "Attorneys for ..." / "Counsel for ..." line under a block has Keep with
+    next off, set on the paragraph, and the line above it keeps with next, so
+    a page break can fall between blocks but never inside one. Only blocks
+    after a "/s/" signature line are touched (not the cover-page counsel
+    block). Returns the number of lines set."""
+    paras = [p for p in body.iter(qn('w:p'))
+             if not any(a.tag in (qn('w:tbl'), qn('w:txbxContent'))
+                        for a in p.iterancestors())]
+    texts = [''.join(t.text or '' for t in p.iter(qn('w:t'))) for p in paras]
+    seen_sig, n = False, 0
+    for i, t in enumerate(texts):
+        if '/s/' in t:
+            seen_sig = True
+        elif seen_sig and _ATTORNEYS_FOR_RE.match(t):
+            _set_ppr_flag(paras[i], 'w:keepNext', '0')
+            j = i - 1
+            while j >= 0 and not texts[j].strip():
+                j -= 1
+            if j >= 0:
+                _set_ppr_flag(paras[j], 'w:keepNext')
+            n += 1
+    return n
 
 
 # ---------------------------------------------------------------------------
@@ -1912,7 +1984,15 @@ def build_docx(classified, output_path, reference_path=None, footnotes_dict=None
         if cover_page and cover_break is None:
             # the frame's caption becomes the cover; numbering starts with the body
             cover_break = first_el
+        # A page break on the {BODY} placeholder belongs to the first body
+        # paragraph and to no other (conventions §41).
+        if anchor.tag == qn('w:p') and _has_page_break_before(anchor) \
+                and first_el is not None and first_el.tag == qn('w:p'):
+            _set_ppr_flag(first_el, 'w:pageBreakBefore')
+            print("Page break before {BODY} kept on the first body paragraph.")
         anchor.getparent().remove(anchor)
+        if not outline and not correspondence:
+            conform_signature_blocks(body)
 
     # A frame that already carries its own sections (CA Pleading: caption /
     # notice / TOC-TOA / memorandum) is laid out by the template; the body

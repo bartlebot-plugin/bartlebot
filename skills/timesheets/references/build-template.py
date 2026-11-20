@@ -40,7 +40,16 @@ METADATA_LABELS = [
     "total_hours", "mode",
 ]
 
-SHEET1_WIDTHS = [11, 16, 28, 40, 7, 50, 9, 11, 28]
+SHEET1_WIDTHS = [12, 16, 28, 40, 7, 50, 9, 11, 28]
+
+# Draft sheet Date column: date only, no time. A date-and-time value in a
+# General cell takes a date-time format that overflows the column and shows
+# "#####"; a cell that already has a date format keeps it when filled.
+DATE_FORMAT = "mm/dd/yyyy"
+
+# Bump when the template's layout or formats change, so templates built by an
+# earlier version are rebuilt once even though the lookup data is unchanged.
+TEMPLATE_LAYOUT = 2
 SHEET2_WIDTHS = [22, 9, 11, 10, 10, 10, 50, 9]
 SHEET3_WIDTHS = [22, 45]
 SHEET4_WIDTHS = [18, 35, 11, 10, 6, 45, 11]
@@ -64,6 +73,7 @@ def _data_hash(data: dict) -> str:
         "projects": data.get("projects", []),
         "services": data.get("services", []),
         "people": data.get("people", []),
+        "layout": TEMPLATE_LAYOUT,
     }
     blob = json.dumps(relevant, sort_keys=True, separators=(",", ":"),
                       ensure_ascii=False)
@@ -179,6 +189,7 @@ def build(data: dict, out_path: Path) -> None:
                 ws1.cell(row=r, column=c).alignment = TOP_LEFT_WRAP
             else:
                 ws1.cell(row=r, column=c).alignment = TOP_LEFT
+        ws1.cell(row=r, column=1).number_format = DATE_FORMAT
 
     dv = DataValidation(type="list", formula1="=ServiceNames",
                         allow_blank=True, showDropDown=False)

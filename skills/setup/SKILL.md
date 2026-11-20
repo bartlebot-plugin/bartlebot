@@ -273,7 +273,7 @@ Offer these; the user picks which, the time, and the frequency. **Claude does no
 |---|---|---|
 | Daily brief | The daily-brief skill, delivered as a chat message. Writes nothing. | Only to read case files; it falls back to a connector for reading |
 | Time write-up | The timesheets skill for the day; saves the draft workbook for review; never posts it. | Yes |
-| Email scan | The email-scan skill: reads the profile's email folders (`email_scan_folders`, or `email_folders`) and writes suggestions to case queues, citing each email. Never calendars, never edits case files. | Yes |
+| Email scan | The email-scan skill: reads the profile's email folders (`email_scan_folders`, or `email_folders`) and writes suggestions to case queues, citing each email. A scheduled run never calendars and never creates a task (those need the user's approval in a live session); it never edits case files. | Yes |
 | Manager run | `/manage-cases` (team mode, managers only) on the profile's `run_cadence`. | Yes |
 | Dashboard refresh | Solo mode only: `/case-dashboard` refresh. | Yes |
 
