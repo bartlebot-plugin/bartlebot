@@ -25,12 +25,12 @@ BartleBot is installed from this repository, https://github.com/bartlebot-plugin
 **Before you start**
 
 1. **Get access to the repository.** Ask Amy E. Tabor to add your GitHub account as a collaborator, then accept the invitation GitHub emails you. Sign in to GitHub and open https://github.com/bartlebot-plugin/bartlebot to confirm you can see it.
-2. **Connect GitHub to Claude.** In the Claude desktop app, open **Customize > Connectors**, select **GitHub Integration**, and click **Connect**. Sign in to GitHub when asked.
+2. **Connect GitHub to Claude.** In Claude, select **Plugins** in the sidebar, open the **Connectors** tab, select **GitHub**, and click **Connect**. Sign in to GitHub when asked.
 3. **If GitHub shows the Claude app's installation page,** choose **bartlebot-plugin** and select **Request** access to the **bartlebot** repository. Amy E. Tabor approves the request.
 
 **Install**
 
-1. In the Claude desktop app, open **Customize > Plugins** and select **Add marketplace**.
+1. In Claude, select **Plugins** in the sidebar, then **Add**, then **Add marketplace**.
 2. Enter `bartlebot-plugin/bartlebot`.
 3. Install **BartleBot** from that marketplace.
 4. Follow **[GETTING-STARTED.md](GETTING-STARTED.md)**. It covers the software you need, how to connect your calendar, task, and email apps, and how to set the plugin up for your firm with `/bartlebot:setup`.

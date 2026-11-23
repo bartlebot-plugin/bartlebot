@@ -57,18 +57,14 @@ skills use come with Claude's workspace.
 
 ## 2. Install the plugin
 
-1. In the Claude desktop app, select **Customize** in the sidebar, then **Plugins**.
-2. Use the upload option and select the `bartlebot-vX.Y.Z.plugin` file. (If your firm
-   distributes BartleBot through a GitHub repository set up as a plugin marketplace,
-   select **Add marketplace**, enter the repository, and install BartleBot from it.
-   **Check for updates** on that marketplace then pulls new versions.)
+1. In Claude, select **Plugins** in the sidebar.
+2. Select **Add**, then **Upload plugin**, and select the `bartlebot-vX.Y.Z.plugin` file. (If your firm distributes BartleBot through a GitHub repository set up as a plugin marketplace, select **Add**, then **Add marketplace**, enter the repository, and install BartleBot from it. **Check for updates** on that marketplace then pulls new versions.)
 3. Confirm BartleBot appears under your installed plugins. Commands show up as
    `/bartlebot:<command>`, and skills start on their own when a request matches. The
    `bartlebot:` prefix is optional: `/open-case` works as long as no other installed
    plugin has a command of the same name.
 
-**Updating from a file:** remove the old version first (**Customize > Plugins**, open
-BartleBot, **Remove**), then install the new file. An in-place overwrite can
+**Updating from a file:** remove the old version first (on the **Plugins** page, open BartleBot and remove it), then install the new file. An in-place overwrite can
 silently clip a file that grew between versions.
 
 ---
@@ -90,7 +86,7 @@ session. Claude reads and writes the case files there, on your computer.
 A connector signs Claude in to one of your apps with your own account. For each app
 you use:
 
-1. Select **Customize** in the sidebar, then **Connectors**.
+1. Select **Plugins** in the sidebar, then the **Connectors** tab.
 2. Select **Discover**, search for the app, and open it.
 3. Select **Connect to Claude**, sign in to the app in your browser, and approve access.
 4. Confirm it shows **Connected** under **Your connectors**.
@@ -248,6 +244,7 @@ team mode later by re-running `/bartlebot:setup`.
 
 Setup offers to schedule a daily brief, a nightly time write-up, an email scan, a
 manager run (team mode), and a dashboard refresh (solo mode). You choose which, when, and how often.
+With the manager run, setup also offers the Decisions page (Section 6), where you answer what the run could not decide for you.
 Claude writes each task's instructions and saves them in `_system/scheduled-task-prompts/`;
 you create the task yourself in the Claude desktop app (Scheduled tasks), attach the
 BartleBot folder, turn on "Require this computer," and run it once, approving any folder
@@ -287,8 +284,18 @@ SharePoint library synced to each computer) without overwriting each other's wor
   (or attach it in chat), then run `/bartlebot:process-inbox`. Claude checks the document
   hasn't already been handled by someone else, then files it (if you manage the case) or
   queues it for the manager. Setup creates the shortcut with you.
-- **Manager runs.** `/bartlebot:manage-cases` applies routine suggestions, flags the ones
-  that need your judgment, and writes a run report. Run it by hand, or schedule it.
+- **Manager runs.** `/bartlebot:manage-cases` applies routine suggestions, puts the ones
+  that need your judgment on the Decisions page, and writes a run report. Run it by hand, or schedule it.
+- **The Decisions page.** A private page that lists each decision waiting for you in plain
+  words, with the full proposed text and, where text is replaced, the full current text.
+  Each item has four buttons. **Approve**: the next manager run does it, a scheduled run
+  included. **Modify**: you type what to do differently; a live session applies it, and a
+  scheduled run rewrites the proposal and shows it to you again. **Postpone**: it comes back
+  after every run until you decide. **Ignore**: nothing changes in the files, it is logged
+  with your initials and the date, and it is never raised again. The page changes no file.
+  The next run carries out your answers; to have that done now, tell Claude "apply my
+  decisions." The firm-wide manager builds the page once and shares it with case managers
+  and backups only, because it holds the full text of proposed changes.
 - **Away.** Tell Claude "I'm out until November 20." Your backups act for your cases
   until then. Nobody takes over a case without agreeing to.
 
@@ -374,8 +381,11 @@ Commands are run explicitly with `/bartlebot:<name>`.
 **Team mode**
 
 - `/bartlebot:manage-cases` — process the suggestion queues for the cases you manage or
-  back up: apply routine items, flag judgment items, verify notices, report problems.
-  `/bartlebot:manage-cases review flagged` walks through flagged items with you.
+  back up: carry out your recorded decisions, apply routine items, put judgment items on
+  the Decisions page, verify notices, report problems.
+  `/bartlebot:manage-cases review flagged` walks through the waiting decisions with you in chat.
+  "Apply my decisions" carries out what you answered on the Decisions page without waiting
+  for the next run; "show my decisions" gives the page link.
 
 **Status & dashboards**
 
@@ -430,6 +440,9 @@ invoke them by name. The major ones:
   either file changes, kept on your computer (not on claude.ai).
 - **team-mode** — the roles, queue, chat-intake, and coverage rules for team mode;
   also handles "I'm out until …" and "who manages this case?"
+- **manage-cases** — the manager run behind `/bartlebot:manage-cases`, and the builder of
+  the Decisions page: one card per pending decision, with Approve, Modify, Postpone, and
+  Ignore. Also answers "apply my decisions" and "show my decisions."
 - **email-scan** — reads your chosen email folders for court notices, deadlines,
   correspondence, and discovery, and turns each find into a suggestion in the case's
   queue, citing the email. It proposes calendar entries and tasks and creates them only
