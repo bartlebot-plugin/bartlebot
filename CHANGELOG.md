@@ -2,6 +2,12 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v2.9.2 — 2026-11-23
+
+- **Decisions page showed nothing to its owner.** The page matches a viewer to their cases by email address, and on some plans Claude gives a page no address. The page then hid every card. Now it says so at the top, and the page's owner sees and decides every card (recorded as `owner`, which the run accepts only from the page's owner acting for that case). Anyone else still sees none, with the reason. Republish an existing Decisions page from the new template to the same URL.
+- **Several approved cards for one file.** Applying one card changed the file, and the run then sent the other cards for that file back as changed. Now a card goes back only when the text it would replace is gone or what it would add is already there; after applying a card the run refreshes the stored hash on the other cards for that file.
+- **Publishing.** If the publisher refuses the page without a doctype, the build adds `<!DOCTYPE html>` and a charset line above the template.
+
 ## v2.9.1 — 2026-11-23
 
 - **A live manager run builds the Decisions page.** In v2.9.0 a run that found no "Decisions page URL" in protocols §11 reported the old way and never built the page. Now a live run by the firm-wide manager (or the user, in solo mode) builds it first; a scheduled run, or a run by anyone else, still falls back to the report.
