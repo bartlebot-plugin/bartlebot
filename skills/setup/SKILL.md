@@ -254,7 +254,7 @@ Ask: **solo** (one lawyer; today's behavior, no roles or queues) or **team** (se
 
 **Both modes:** create the user's profile `_system/users/<Initials>.md` from `skills/team-mode/references/profile-template.md` (name, initials, signed-in email, calendar and email providers, email folders, look-back, repeat control). In solo mode the profile holds only the daily-brief settings; leave the case table empty.
 
-**Team (9A, first user):** set `firm_role: firm-manager` unless the user names someone else, and ask who the firm-wide backup will be (that person sets `firm-backup` in their own profile when they join). List every case folder; for each, ask manager, backup, subscriber, or not followed (default not followed). Ask the run cadence for `/manage-cases` (manual, daily, or weekly; manual is the dependable choice today). Set up the user's private inbox (Step 13). Create `_system/users/`, `_system/_queue/` (with `_applied/` and `_flagged/`), `_system/intake-seen/`, and `_system/manager-runs/`. Rebuild the roster: `team.py roster --write`.
+**Team (9A, first user):** set `firm_role: firm-manager` unless the user names someone else, and ask who the firm-wide backup will be (that person sets `firm-backup` in their own profile when they join). List every case folder; for each, ask manager, backup, subscriber, or not followed (default not followed). Ask the run cadence for `/manage-cases` (manual, daily, or weekly; manual is the dependable choice today). Set up the user's private inbox (Step 13). Create `_system/users/`, `_system/_queue/` (with `_applied/`, `_flagged/`, and `_ignored/`), `_system/intake-seen/`, and `_system/manager-runs/`. Rebuild the roster: `team.py roster --write`.
 
 ### Step 9B: Switch a Solo Firm to Team Mode
 
@@ -274,16 +274,18 @@ Offer these; the user picks which, the time, and the frequency. **Claude does no
 | Daily brief | The daily-brief skill, delivered as a chat message. Writes nothing. | Only to read case files; it falls back to a connector for reading |
 | Time write-up | The timesheets skill for the day; saves the draft workbook for review; never posts it. | Yes |
 | Email scan | The email-scan skill: reads the profile's email folders (`email_scan_folders`, or `email_folders`) and writes suggestions to case queues, citing each email. A scheduled run never calendars and never creates a task (those need the user's approval in a live session); it never edits case files. | Yes |
-| Manager run | `/manage-cases` (team mode, managers only) on the profile's `run_cadence`. | Yes |
+| Manager run | `/manage-cases` (team mode, managers only) on the profile's `run_cadence`. It carries out the decisions recorded on the Decisions page, applies routine suggestions, puts new decisions on the page, writes its report file, and sends a chat message of at most three plain lines with the page link. | Yes |
 | Dashboard refresh | Solo mode only: `/case-dashboard` refresh. | Yes |
 
 Record the cadence in the profile (`run_cadence`).
+
+**Decisions page.** When the user takes the manager run, or runs `/manage-cases` by hand, offer the Decisions page: a private page that states each pending decision in plain words with Approve, Modify, Postpone, and Ignore buttons, so nothing waits in a report no one reads. The firm-wide manager (the user, in solo mode) builds it once, as the manage-cases skill's "The Decisions Page" says, and its URL goes in protocols §11 as "Decisions page URL." In team mode, the owner then shares it from the page's Share menu with case managers and backups only, each as Contributor. Say plainly, once, that the page holds the full text of proposed changes to case files on claude.ai and should be shared only with people who manage cases. Put the page URL in the manager-run prompt.
 
 ### Step 11: Join an Existing Team
 
 1. Create the user's profile (Step 9's profile fields; `firm_role: none`, or `firm-backup` if the firm-wide manager named this user).
 2. Show the roster (`team.py roster`). For each case, offer manager (unmanaged cases only), backup (where none is named), subscriber, or not followed (the default).
-3. Confirm the user's connectors (calendar, email, and Todoist if `tasks.app` is `todoist`) and the firm deadlines calendar's sharing. Ask the Case Dashboard's owner to share it with this user (Can edit for a case manager, Contributor otherwise); on a Task List firm (`tasklist`) the dashboard holds the tasks, so this is required. The user's followed cases reach the dashboard on the firm-wide manager's next `/manage-cases` run.
+3. Confirm the user's connectors (calendar, email, and Todoist if `tasks.app` is `todoist`) and the firm deadlines calendar's sharing. Ask the Case Dashboard's owner to share it with this user (Can edit for a case manager, Contributor otherwise), and, if the user will manage or back up a case and the firm has a Decisions page, to share that page with them as Contributor; on a Task List firm (`tasklist`) the dashboard holds the tasks, so this is required. The user's followed cases reach the dashboard on the firm-wide manager's next `/manage-cases` run.
 4. If the user manages any case, ask the run cadence.
 5. Set up the user's private inbox (Step 13).
 6. Rebuild the roster and run `team.py problems`; report a double claim at once. Nothing else is created: the firm's `CLAUDE.md`, protocols, templates, and firm settings are shared and stay as they are.

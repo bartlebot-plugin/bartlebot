@@ -28,6 +28,12 @@ header.top .title h1 { margin-bottom: 2px; }
 header.top .title .sub { color: #64748b; font-size: 12px; }
 header.top .meta { text-align: right; color: #475569; font-size: 12px; }
 header.top .meta .date { font-weight: 600; color: #1f2937; font-size: 13px; }
+.decisions-pointer {
+  display: block; margin: -4px 0 14px; padding: 8px 12px; border: 1px solid #f3d9a4; border-radius: 6px;
+  background: #fdf5e3; color: #7a4f00; font-size: 13px; font-weight: 600; text-decoration: none;
+}
+.decisions-pointer:hover { border-color: #7a4f00; }
+.decisions-pointer[hidden] { display: none; }
 
 .grid-top {
   display: grid;
@@ -351,6 +357,8 @@ header.top .meta .date { font-weight: 600; color: #1f2937; font-size: 13px; }
     <div>Updated live from case files &amp; <span class="cal-name">Google Calendar</span></div>
   </div>
 </header>
+
+<a id="decisions-pointer" class="decisions-pointer" target="_blank" rel="noopener" hidden></a>
 
 <section class="grid-top">
   <div class="panel">
@@ -1952,6 +1960,25 @@ async function sha256Hex(str) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
   return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
+// One line near the top for a viewer with decisions waiting on the Decisions
+// page (manage-cases skill). A manager run writes meta/decisions: the page URL,
+// the count waiting per viewer (keyed by email hash; "solo" in solo mode), and
+// the time. Read once; the line stays hidden when nothing is waiting.
+async function showDecisionsPointer(db, emailHash) {
+  try {
+    const snap = await db.doc("meta/decisions").get();
+    if (!snap.exists) return;
+    const d = snap.data() || {};
+    const counts = d.counts && typeof d.counts === "object" ? d.counts : {};
+    const n = Number(emailHash && counts[emailHash] != null ? counts[emailHash] : counts.solo);
+    const url = typeof d.url === "string" ? d.url : "";
+    if (!(n > 0) || url.indexOf("https://") !== 0) return;
+    const a = document.getElementById("decisions-pointer");
+    a.href = url;
+    a.textContent = n + (n === 1 ? " decision waiting" : " decisions waiting") + (d.when ? " (as of " + String(d.when) + ")" : "") + " →";
+    a.hidden = false;
+  } catch (e) {}
+}
 async function startSharedView() {
   loadLocalPrefs();
   refreshView(true);
@@ -1959,7 +1986,7 @@ async function startSharedView() {
     await new Promise(r => setTimeout(r, 100));
   }
   if (!(window.claude && typeof window.claude.use === "function")) return;
-  let db = null, user = null;
+  let db = null, user = null, emailHash = "";
   try { [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]); } catch (e) {}
   if (!db) return;
   if (user) {
@@ -1970,13 +1997,15 @@ async function startSharedView() {
     }
     if (me.email) {
       try {
-        const f = await db.doc("follows/" + await sha256Hex(me.email.trim().toLowerCase())).get();
+        emailHash = await sha256Hex(me.email.trim().toLowerCase());
+        const f = await db.doc("follows/" + emailHash).get();
         const cases = f.exists ? (f.data() || {}).cases : null;
         if (Array.isArray(cases)) VIEW.followed = cases;
       } catch (e) {}
     }
   }
   refreshView(true);
+  showDecisionsPointer(db, emailHash);
   db.collection("cases").onSnapshot(snap => {
     const docs = snap.docs.filter(d => d.exists).map(d => d.data()).filter(c => c && c.short_name);
     if (!docs.length) return; // database not filled yet: keep the snapshot

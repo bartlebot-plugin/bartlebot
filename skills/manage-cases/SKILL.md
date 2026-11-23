@@ -1,7 +1,7 @@
 ---
 name: manage-cases
-description: Team mode only. Process the suggestion queues for the cases you manage (or back up while the manager is away) — apply routine suggestions, flag the ones that need judgment, verify notices of calendar and task writes, report stale items, double claims, and sync conflicts — then write a run report. Firm-wide managers process the firm queue first. Run by hand, or on a schedule. Use "review flagged items" to decide flagged suggestions in a live session.
-argument-hint: '[optional: one case folder, or "review flagged"]'
+description: Process the suggestion queues for the cases you manage (or back up while the manager is away) and keep the Decisions page, a private page that states each pending decision in plain words with Approve, Modify, Postpone, and Ignore buttons. A run carries out the decisions recorded there, applies routine suggestions, puts the ones that need judgment on the page, verifies notices of calendar and task writes, reports stale items, double claims, and sync conflicts, and writes a run report. Firm-wide managers process the firm queue first. Run by hand or on a schedule. Triggers — manage cases, manager run, review flagged items, apply my decisions, carry out my decisions, show my decisions, decisions page. "Apply my decisions" carries out recorded decisions only; "review flagged items" decides them in a live session.
+argument-hint: '[optional: one case folder, "review flagged", or "apply my decisions"]'
 ---
 
 # Manage Cases
@@ -10,12 +10,34 @@ Invocation: `/bartlebot:manage-cases <instructions>`. The user's instructions fo
 
 The manager run is how suggestions from the team become case-file changes. Rules: the team-mode skill. Script: `python3 -I -B "<BartleBot folder>/_system/scripts/team.py" …`.
 
+A person decides anything that needs judgment, and decides it on the **Decisions page** ("The Decisions Page" below): each item is a card with the full proposed text and four buttons. The page records the answer in its own database and changes no file. The next run carries the answer out.
+
+- "Apply my decisions" or "carry out my decisions": run Step 0 and Step 0A, then the Step 4 report and chat message. Skip the queues.
+- "Show my decisions" or "decisions page": give the page link from protocols §11 and the number waiting. If there is no page yet, offer to build it (firm-wide manager, or the user in solo mode).
+
 ## Step 0: Preconditions
 
 1. **Folder.** Confirm the BartleBot folder is attached (the computer link, with `_system/firm-settings.md` readable). If it is not — a scheduled run that started without the folder — write nothing else, create `_system/manager-runs/YYYY-MM-DD_[Initials]_FAILED.md` (time, task name, reason) through the Dropbox or Microsoft 365 connector if one is available (it can create a new file; never use a connector to edit one), and stop.
 2. **Mode.** In team mode, continue below. In solo mode the user acts for every case: skip the firm queue and step 3, and process every case's `_queue/` (suggestions from the email scan, for example).
 3. **Who.** `team.py managed --email <signed-in email>` lists the cases the user acts for today and whether they process the firm queue. Exit 2: no profile; stop and run setup in join mode. An argument naming one case limits the run to it.
-4. **Unattended?** A scheduled run never applies a judgment item, never decides a flagged item, and never takes over a case.
+4. **Unattended?** A scheduled run never applies a judgment item on its own, never decides a flagged item, and never takes over a case. It does apply an item the acting manager approved on the Decisions page.
+5. **Decisions page.** Read "Decisions page URL" in protocols §11. The page's database is read and written with the `ArtifactData` tool against that URL (read a document before changing it and pin `if_version`; use `batch` for several). If there is no URL, or `ArtifactData` is unavailable in this run, follow "Fallback" below.
+
+## Step 0A: Carry Out Decisions
+
+List the `decisions` collection. Take each document whose `status` is not `waiting` and whose `case` the user acts for today (`_firm` items: only if the user processes the firm queue; solo mode: every document). Leave every other document alone.
+
+**Who decided.** In team mode run `team.py deciders --case <case>` (`--case _firm` for firm items). If the document's `decided_by` is not the `email_sha256` it returns, the decision was not made by the case's acting manager today: set `status` back to `waiting`, clear `note`, `decided_by`, and `decided_at`, carry nothing out, and report it. Solo mode has no check.
+
+Then, by `status`:
+
+- **`approved`.** Re-read the target file (`target_file`). If `team.py sha256` of it differs from `target_sha`, the file changed after the item was proposed: put the current text in `now`, set `why` to "The file changed after this was proposed," store the new hash in `target_sha`, clear the decision fields, and set `waiting`. Otherwise apply it exactly as Step 2 applies a routine item, move the queue file with `team.py queue-move … --to applied` (it finds the file in `_flagged/`), and delete the document. An item with no queue file (a folder problem, a notice that looks wrong) is approved as written: do what `proposed` says and nothing more, then delete the document. If this run lacks the tool the action needs (the calendar, the task app), leave the document as it is and report it.
+- **`modified`.** `note` holds the manager's instruction. In a live session, apply the item as the instruction changes it, show the manager the resulting text in chat, move the queue file to `_applied/`, and delete the document. In a scheduled run, apply nothing: rewrite `proposed` to follow the instruction, append the instruction to `instruction_history` (the card shows "Rewritten as you asked: …"), clear `note`, `decided_by`, and `decided_at`, and set `waiting`, so the manager sees the new text and can approve it.
+- **`postponed`.** Set `waiting`, clear the decision fields, and add one to `postponed_count`. There is no limit; the item comes back after every run until it is decided.
+- **`ignored`.** Change no case file. Move the queue file with `team.py queue-move --case <Case> --file <name> --to ignored --note "ignored by [Initials] on [date]"` (the decider's initials). For an item with no queue file, run `team.py ignore-problem --fingerprint <fingerprint> --initials <Initials>`, which logs it in `_system/manager-runs/ignored-problems.md`. Delete the document. The item is never raised again. The suggester's Claude reports an ignored suggestion the next time that person works on the case (team-mode skill).
+- **A coverage question** (a "Waiting too long" item asking a backup to cover a case): an approval is carried out only in a live session, because taking over a case is never automatic. A scheduled run leaves the document as it is and says so in the chat message.
+
+Before each write to a case file, the Step 2 rule applies: re-read the target immediately before writing.
 
 ## Step 1: Firm Queue (firm-wide manager, or backup while the manager is away)
 
@@ -35,27 +57,63 @@ For each case the user acts for, read every pending item oldest first (`team.py 
 Then:
 
 1. **Apply routine items.** Immediately before each write, re-read the target file; if it changed since this run read it, skip the item and flag it ("target changed during run"). Apply exactly the proposed text, following the case-analysis skill's conventions (tags, links, the link check). For `file-document`, move the queued document to its destination, make the listed updates, and update the intake marker (`team.py intake-done`). Then `team.py queue-move --case <Case> --file <name> --to applied`.
-2. **Flag judgment items:** `team.py queue-move … --to flagged --note "<why, and a recommendation>"`.
-3. **Notices.** For each `NOTICE`, confirm the event or task exists and follows protocols §11–§12 (title, nickname, color and reminders on Google, importance on Outlook). A task is checked in the app `tasks.app` names: Todoist by task ID; the Task List by document id (task-list skill, Find or `get`); if the tool is unavailable in this run, report the notice as unverified. Move it to `_applied/`; report any that look wrong, with the fix, and do not change another person's entry unattended.
-4. **Stale and backups.** For cases where the user is backup but not acting, apply nothing; report items more than 48 hours old (`team.py stale --case <Case> --hours 48`) and ask whether the user will cover (team-mode skill, "Backup and coverage"). Report any item more than 7 days old in any case.
+2. **Flag judgment items:** `team.py queue-move … --to flagged --note "<why, and a recommendation>"`, and write a decision document for each ("Decision Documents" below).
+3. **Notices.** For each `NOTICE`, confirm the event or task exists and follows protocols §11–§12 (title, nickname, color and reminders on Google, importance on Outlook). A task is checked in the app `tasks.app` names: Todoist by task ID; the Task List by document id (task-list skill, Find or `get`); if the tool is unavailable in this run, report the notice as unverified. Move it to `_applied/`. A notice that looks wrong becomes a decision document that states the fix; do not change another person's entry unattended.
+4. **Stale and backups.** For cases where the user is backup but not acting, apply nothing; items more than 48 hours old (`team.py stale --case <Case> --hours 48`) become one "Waiting too long" decision document per case, asking whether the user will cover (team-mode skill, "Backup and coverage"). Any item more than 7 days old in any case also becomes a decision document.
 5. **Rebuild views.** After applying chronology or procedural-history items, run the link check and the case's standing views as `/process-inbox` Step 3 says.
 
 ## Step 3: Problems
 
-Run `team.py problems` and report every line: double claims (apply nothing in those cases), unmanaged cases, profiles naming closed cases, sync conflicts (Dropbox "conflicted copy" or OneDrive's computer-name copies) in profiles, queues, or intake markers, and earlier `_FAILED.md` runs. Rebuild the roster (`team.py roster --write`).
+Run `team.py problems --json` and report every line: double claims (apply nothing in those cases), unmanaged cases, profiles naming closed cases, sync conflicts (Dropbox "conflicted copy" or OneDrive's computer-name copies) in profiles, queues, or intake markers, and earlier `_FAILED.md` runs. Each line carries a `fingerprint` and becomes a decision document for the firm-wide manager (case `_firm`; the user, in solo mode). The script already leaves out problems a manager ignored for good. Rebuild the roster (`team.py roster --write`).
+
+## Decision Documents
+
+Every item the run flags, every notice that looks wrong, every stale or coverage question, and every line from `team.py problems` becomes one document in the page's `decisions` collection. The document id is the item's **fingerprint**:
+
+- A queue item: its file name (`queue-list` returns it as `fingerprint`).
+- Anything with no queue file: what `team.py problems --json` returns, or, for a stale or coverage question, `team.py fingerprint "stale--<Case>"`. The same problem keeps one fingerprint from run to run.
+
+Skip an item whose fingerprint is already a document (the manager's answer and the postponed count stay as they are), or whose queue file is in an `_ignored/` folder, or that is listed in `ignored-problems.md`. Delete a `waiting` document whose queue file is no longer in the queue or in `_flagged/`.
+
+| Field | Holds |
+|---|---|
+| `case`, `case_title` | The case folder name (`_firm` for firm-wide items) and the case's short caption |
+| `kind` | What would happen, in plain words: "Add to the procedural history," "Change the master summary," "Calendar entry," "Deadline," "Move a document," "Folder problem," "Waiting too long" |
+| `why` | Why a person must decide: "Came from an email," "Replaces existing text," "No source cited," "Two suggestions disagree," "Moves a filed document," "Changes how everyone's BartleBot behaves," "The file changed after this was proposed," "Does not follow the firm's format" |
+| `title` | One sentence in the imperative: "Add the order denying the motion to the procedural history." |
+| `by`, `when`, `source` | Who suggested it, the date in short form, and the source it cites |
+| `now` | The full current text, where text is replaced; otherwise empty |
+| `proposed` | The full proposed text, exactly as it would be written |
+| `rec`, `rec_why` | Approve, Modify, Postpone, or Ignore, and one or two sentences of reason |
+| `queue_file` | The item's path under the case's `_queue/`; empty for an item with no queue file |
+| `fingerprint` | The document id |
+| `target_file`, `target_sha` | The file the item would change and `team.py sha256` of it now; both empty when no file is changed |
+| `deciders` | The `email_sha256` values from `team.py deciders --case <case>`; an empty list in solo mode |
+| `status` | `waiting` when written. The page sets `approved`, `modified`, `postponed`, or `ignored` |
+| `note`, `decided_by`, `decided_at` | Empty when written; the page fills them |
+| `instruction_history` | An empty list when written |
+| `postponed_count` | `0` when written |
+| `run` | The report file name of the run that raised it |
+
+Write the page's text for a lawyer who has never seen the queue: no queue jargon, file hashes, or script names in `kind`, `why`, `title`, or `rec_why`. Store no email address and no client confidence beyond the proposed text itself.
+
+After the run, write the user's summary document, `runs/<the user's email_sha256>` (solo mode: `runs/solo`): `when` (the run's date and time in words, "Monday, November 23, 2026, 7:02 a.m."), `applied` (items this run applied for the user), and `waiting` (their decisions now waiting).
 
 ## Step 4: Report
 
-Write `_system/manager-runs/YYYY-MM-DD_[Initials].md` (add `_2`, `_3` for a second run that day):
+Write `_system/manager-runs/YYYY-MM-DD_[Initials].md` (add `_2`, `_3` for a second run that day). It is the audit log:
 
 ```
 # Manager Run — [Initials], YYYY-MM-DD HH:MM ([manual | scheduled])
+
+## Decisions carried out
+- [Case] — [title]: approved | changed as instructed | postponed | ignored by [Initials] | sent back: [why]
 
 ## Applied
 - [Case] — [queue file] → [target file]: [one line]
 
 ## Flagged for review
-- [Case] — [queue file]: [why]. Recommendation: [apply / edit / reject].
+- [Case] — [queue file]: [why]. Recommendation: [approve / modify / postpone / ignore].
 
 ## Notices
 - [Case] — [event or task]: verified | problem: [what]
@@ -70,7 +128,7 @@ Write `_system/manager-runs/YYYY-MM-DD_[Initials].md` (add `_2`, `_3` for a seco
 - From team.py problems.
 ```
 
-Tell the user the totals and anything that needs them.
+Then send a chat message of at most three plain lines and the page link: what was applied, how many decisions are waiting, and any problem that stopped the run. No file names, no queue terms.
 
 ## Step 5: Dashboard
 
@@ -78,8 +136,42 @@ If `_system/protocols.md` §11 records a Case Dashboard URL and the user has Can
 
 1. For each case this run changed (and the user acts for), rebuild its entry from the case files per the case-dashboard skill's extraction schema and rules, and write `cases/<Case>` with `ArtifactData` (read it first; pin `if_version`). Keep its `tag_patterns` and `todoist_project_id`.
 2. Firm-wide manager only: run `team.py dashboard-follows` and write each `follows/<hash>` document it lists (replace changed ones; delete documents for people no longer in `_system/users/`).
-3. If the user lacks edit access, or the dashboard tool is unavailable (some scheduled runs), list the cases whose entries need updating in the report instead.
+3. **Decisions pointer.** Update `meta/decisions` in the Case Dashboard's database: `url` (the Decisions page URL), `when` (as in the run summary), and, under `counts`, the user's own entry — their `email_sha256` (solo mode: `solo`) with the number of decisions waiting for them. Use `update` so other managers' counts stay. The dashboard shows a viewer with a count above zero one line, "N decisions waiting (as of [time])," linking to the page.
+4. If the user lacks edit access, or the dashboard tool is unavailable (some scheduled runs), list the cases whose entries need updating in the report instead.
 
 ## Reviewing Flagged Items (live session only)
 
-`/manage-cases review flagged` walks through each case's `_queue/_flagged/` items not yet decided. For each, show the suggestion, the current text, and the recommendation; the manager approves, edits, or rejects. Approved: apply as in Step 2 (re-read first) and move to `_applied/`. Rejected: leave it in `_flagged/` with a one-line reason appended under "Manager decision," so the suggester's Claude can report it the next time that person works on the case.
+`/manage-cases review flagged` walks through the user's `waiting` decision documents, one at a time, in chat. For each, show the proposed text, the current text, and the recommendation; the manager chooses Approve, Modify, Postpone, or Ignore. Record the choice on the document and carry it out at once as Step 0A says (a live session applies a Modify). A decision made in chat and one made on the page are the same record, so nothing is asked twice. With no Decisions page, walk through each case's `_queue/_flagged/` items instead, with the same four choices.
+
+## The Decisions Page
+
+One page for the firm, separate from the Case Dashboard. Template: `decisions-template.html` in this skill's folder.
+
+**Who builds it.** The firm-wide manager (the user, in solo mode). Setup offers it when it offers the manager run, and a live manager run builds it when protocols §11 has no "Decisions page URL." A scheduled run never builds it.
+
+**Build.**
+
+1. Load the `artifact-capabilities` skill.
+2. Copy the template and replace its two tokens: `{{FIRM_SHORT_NAME}}` (`firm.short_name`) and `{{FIRM_NAME}}` (`firm.name`), each with `&` written as `&amp;`. Confirm no `{{` remains. Change nothing else.
+3. Publish with the `Artifact` tool: `icon: "checklist"`, the description "Pending decisions for the cases you manage," and
+
+   ```json
+   "capabilities": {
+     "db": { "rules": [ { "path": "", "read": "interact", "write": "interact" } ] },
+     "user": { "scopes": ["profile", "email"] }
+   }
+   ```
+
+4. Record the URL in protocols §11 as "Decisions page URL" and save the source copy as `_system/dashboard/decisions.html`.
+5. Verify once: list `decisions` with `as_level: "view"`; it must return nothing, because a view-only visitor may not read proposed text.
+6. Write the decision documents and the run summary.
+
+**Sharing (team mode).** The owner shares the page from its Share menu with case managers and backups only, each as **Contributor**. Tell the user plainly, once: the page holds the full text of proposed changes to case files, on claude.ai, and should be shared only with people who manage cases.
+
+**What the page does.** It shows a viewer the documents whose `deciders` include the SHA-256 of their lowercased email (every document, in solo mode), grouped by case with firm-wide items last. It writes only `status`, `note`, `decided_by`, and `decided_at`, and only on a document the viewer may decide. The database rules cannot name a case's manager, which is why Step 0A checks `decided_by` again before anything is carried out. Decided items stay on the page as one-line rows with Undo until a run carries them out.
+
+**A template change.** Republish to the recorded URL with `url`, `file_path`, and a short `label`, and omit `capabilities` and `icon` so the stored declaration carries forward.
+
+## Fallback
+
+If there is no Decisions page yet, or `ArtifactData` is unavailable in a scheduled run: skip Step 0A, list every flagged item, notice problem, stale question, and folder problem in the report as before, and say in the chat message that the Decisions page was not updated. Items flagged this way get their decision documents at the next run that can write the page.

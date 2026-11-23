@@ -14,13 +14,19 @@ argument. Runtime copy: <BartleBot folder>/_system/scripts/team.py.
   queue-name   ROOT --case CASE --initials I --type T --slug S
                                                  -> new queue file path + suggested_at
   queue-list   ROOT --case CASE                  -> pending queue items, oldest first (JSON)
-  queue-move   ROOT --case CASE --file NAME --to applied|flagged [--note TEXT]
+  queue-move   ROOT --case CASE --file NAME --to applied|flagged|ignored [--note TEXT]
+                                                    (finds NAME in the queue or in _flagged/)
   stale        ROOT --case CASE [--hours 48]     -> queue items older than N hours
   intake-mark  ROOT (--file PATH | --sha SHA --name NAME) --initials I [--case CASE] [--dest DEST]
                                                  -> CLAIMED, or SEEN (exit 3) with the marker
   intake-done  ROOT --sha SHA --dest DEST        -> record where the document was filed
   sha256       PATH
-  problems     ROOT                              -> sync conflicts, FAILED runs, roster issues
+  problems     ROOT [--json]                     -> sync conflicts, FAILED runs, roster issues; skips
+                                                    fingerprints in manager-runs/ignored-problems.md
+  ignore-problem ROOT --fingerprint F --initials I -> log a problem as ignored for good
+  deciders     ROOT --case CASE                  -> who decides the case's items today, with the
+                                                    SHA-256 of their email (JSON); solo: empty list
+  fingerprint  NAME                              -> NAME as a stable id safe for a database path
   dashboard-follows ROOT                         -> {"<sha256 of email>": {"cases": [...]}} for the
                                                     shared dashboard's follows/ documents (JSON)
 
@@ -300,6 +306,37 @@ def cmd_managed(a):
                       "firm_reason": why, "cases": out}, indent=2))
 
 
+def fingerprint(text):
+    """A stable id that is also a legal database path segment: letters, digits, _ - . only."""
+    f = re.sub(r"[^A-Za-z0-9_.-]+", "-", str(text)).strip("-.")
+    return f[:150] or "item"
+
+
+class Issue(str):
+    """A problem line that also carries a stable fingerprint (type plus what it concerns)."""
+
+    def __new__(cls, kind, subject, text):
+        o = super().__new__(cls, text)
+        o.fingerprint = fingerprint("problem-%s--%s" % (kind, subject))
+        return o
+
+
+def ignored_problems_path(root):
+    return os.path.join(root, "_system", "manager-runs", "ignored-problems.md")
+
+
+def ignored_problems(root):
+    """Fingerprints a manager chose to ignore for good (first cell of each table row)."""
+    p, out = ignored_problems_path(root), set()
+    if os.path.exists(p):
+        for line in read(p).splitlines():
+            if line.strip().startswith("|"):
+                cell = line.strip().strip("|").split("|")[0].strip().strip("`")
+                if cell and cell.lower() != "fingerprint" and not re.fullmatch(r"[\s:-]+", cell):
+                    out.add(cell)
+    return out
+
+
 def roster_data(root):
     profs = profiles(root)
     cases = case_folders(root)
@@ -312,28 +349,29 @@ def roster_data(root):
                      ", ".join(p["initials"] for p in ppl["backup"]),
                      ", ".join(p["initials"] for p in ppl["subscriber"]), away_until))
         if len(mgr) > 1:
-            issues.append("Double claim on %s: %s each list it as manager." % (c, ", ".join(p["initials"] for p in mgr)))
+            issues.append(Issue("double-claim", c, "Double claim on %s: %s each list it as manager." % (c, ", ".join(p["initials"] for p in mgr))))
         if not mgr:
-            issues.append("Unmanaged case: %s." % c)
+            issues.append(Issue("unmanaged-case", c, "Unmanaged case: %s." % c))
         if len(ppl["backup"]) > 1:
-            issues.append("Two backups on %s: %s." % (c, ", ".join(p["initials"] for p in ppl["backup"])))
+            issues.append(Issue("two-backups", c, "Two backups on %s: %s." % (c, ", ".join(p["initials"] for p in ppl["backup"]))))
     known = set(cases)
     for p in profs:
         for c in p["cases"]:
             if c not in known:
-                issues.append("%s's profile lists %s, which is not an active case folder." % (p["initials"], c))
+                issues.append(Issue("inactive-case-in-profile", "%s-%s" % (p["initials"], c),
+                                    "%s's profile lists %s, which is not an active case folder." % (p["initials"], c)))
     fm, fb = firm_people(profs)
     if len(fm) != 1:
-        issues.append("Firm-wide manager: %s." % ("none named" if not fm else "claimed by " + ", ".join(p["initials"] for p in fm)))
+        issues.append(Issue("firm-manager", FIRM, "Firm-wide manager: %s." % ("none named" if not fm else "claimed by " + ", ".join(p["initials"] for p in fm))))
     for p in profs:
         if not str(p.get("inbox_folder", "")).strip():
-            issues.append("%s has no private inbox set (inbox_folder); setup, Step 13." % p["initials"])
+            issues.append(Issue("no-private-inbox", p["initials"], "%s has no private inbox set (inbox_folder); setup, Step 13." % p["initials"]))
     emails = {}
     for p in profs:
         emails.setdefault(str(p.get("email", "")).lower(), []).append(p["initials"])
     for e, who in emails.items():
         if len(who) > 1:
-            issues.append("Profiles %s share the email %s." % (", ".join(who), e))
+            issues.append(Issue("shared-email", "-".join(who), "Profiles %s share the email %s." % (", ".join(who), e)))
     return profs, rows, issues, fm, fb
 
 
@@ -367,7 +405,7 @@ def queue_dir(root, case):
 
 def ensure_queue(root, case):
     q = queue_dir(root, case)
-    for sub in ("", "_applied", "_flagged"):
+    for sub in ("", "_applied", "_flagged", "_ignored"):
         os.makedirs(os.path.join(q, sub), exist_ok=True)
     return q
 
@@ -410,7 +448,7 @@ def pending(root, case):
         p = os.path.join(q, name)
         if os.path.isfile(p) and not name.startswith("."):
             fm = frontmatter(read(p))[0] if name.endswith(".md") else {}
-            out.append({"file": name, "time": item_time(name, p), "type": fm.get("type", ""),
+            out.append({"file": name, "fingerprint": fingerprint(name), "time": item_time(name, p), "type": fm.get("type", ""),
                         "suggested_by": fm.get("suggested_by", ""), "target_file": fm.get("target_file", ""),
                         "conflict": is_conflict_name(name, q)})
     return sorted(out, key=lambda x: (x["time"], x["file"]))
@@ -423,8 +461,10 @@ def cmd_queue_list(a):
 def cmd_queue_move(a):
     q = queue_dir(a.root, a.case)
     src = os.path.join(q, a.file)
+    if not os.path.isfile(src) and a.to != "flagged":
+        src = os.path.join(q, "_flagged", a.file)   # deciding an item flagged by an earlier run
     if not os.path.isfile(src):
-        print("not found: %s" % src)
+        print("not found: %s (looked in the queue and in _flagged/)" % os.path.join(q, a.file))
         sys.exit(4)
     dest_dir = os.path.join(q, "_" + a.to)
     os.makedirs(dest_dir, exist_ok=True)
@@ -507,32 +547,79 @@ def is_conflict_name(name, folder):
     return bool(m and os.path.exists(os.path.join(folder, m.group(1) + ext)))
 
 
-def cmd_problems(a):
+def all_problems(root):
     out = []
-    _, _, issues, _, _ = roster_data(a.root)
+    _, _, issues, _, _ = roster_data(root)
     out += issues
-    watch = [users_dir(a.root), os.path.join(a.root, "_system", "intake-seen"), queue_dir(a.root, FIRM)]
-    watch += [queue_dir(a.root, c) for c in case_folders(a.root)]
+    watch = [users_dir(root), os.path.join(root, "_system", "intake-seen"), queue_dir(root, FIRM)]
+    watch += [queue_dir(root, c) for c in case_folders(root)]
     for d in watch:
         if os.path.isdir(d):
             for n in sorted(os.listdir(d)):
                 if is_conflict_name(n, d):
-                    out.append("Sync conflict: %s" % os.path.relpath(os.path.join(d, n), a.root))
-    runs = os.path.join(a.root, "_system", "manager-runs")
+                    rel = os.path.relpath(os.path.join(d, n), root).replace(os.sep, "/")
+                    out.append(Issue("sync-conflict", rel, "Sync conflict: %s" % rel))
+    runs = os.path.join(root, "_system", "manager-runs")
     if os.path.isdir(runs):
         for n in sorted(os.listdir(runs)):
             if n.endswith("_FAILED.md"):
-                out.append("Failed scheduled run: _system/manager-runs/%s" % n)
+                out.append(Issue("failed-run", n, "Failed scheduled run: _system/manager-runs/%s" % n))
+    skip = ignored_problems(root)
+    return [o for o in out if o.fingerprint not in skip]
+
+
+def cmd_problems(a):
+    out = all_problems(a.root)
+    if a.json:
+        print(json.dumps([{"fingerprint": o.fingerprint, "problem": str(o)} for o in out], indent=2))
+        return
     print("\n".join("- " + o for o in out) if out else "- None.")
+
+
+def cmd_ignore_problem(a):
+    """Record a problem (an item with no queue file) as ignored for good."""
+    fp = fingerprint(a.fingerprint)
+    p = ignored_problems_path(a.root)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    if fp in ignored_problems(a.root):
+        print("already ignored: " + fp)
+        return
+    new = not os.path.exists(p)
+    with open(p, "a", encoding="utf-8") as f:
+        if new:
+            f.write("# Ignored Problems\n\n*Problems a manager chose to ignore for good on the Decisions page. "
+                    "`team.py problems` skips them. Delete a row to have the problem raised again.*\n\n"
+                    "| Fingerprint | Ignored by | Date |\n|---|---|---|\n")
+        f.write("| %s | %s | %s |\n" % (fp, a.initials.upper(), today().isoformat()))
+    print(p)
+
+
+def email_hash(p):
+    e = str(p.get("email", "")).strip().lower()
+    return hashlib.sha256(e.encode("utf-8")).hexdigest() if e and not e.startswith("{") else ""
+
+
+def cmd_deciders(a):
+    """Who may decide a case's items today (the acting manager; _firm: the firm-wide manager)."""
+    if mode(a.root) == "solo":
+        print(json.dumps({"mode": "solo", "case": a.case, "deciders": [], "reason": "solo mode: the user decides everything"}))
+        return
+    acting, why = acting_for(a.root, a.case)
+    ds = [{"initials": acting["initials"], "email_sha256": email_hash(acting)}] if acting and email_hash(acting) else []
+    print(json.dumps({"mode": "team", "case": a.case, "deciders": ds, "reason": why}, indent=2))
+
+
+def cmd_fingerprint(a):
+    print(fingerprint(a.name))
 
 
 def cmd_dashboard_follows(a):
     """Followed cases per user, keyed by the SHA-256 of the lowercased email (no emails stored)."""
     out = {}
     for p in profiles(a.root):
-        e = str(p.get("email", "")).strip().lower()
-        if e and not e.startswith("{"):
-            out[hashlib.sha256(e.encode("utf-8")).hexdigest()] = {"cases": sorted(p["cases"])}
+        h = email_hash(p)
+        if h:
+            out[h] = {"cases": sorted(p["cases"])}
     print(json.dumps(out, indent=2))
 
 
@@ -560,7 +647,7 @@ def main():
         lambda p: p.add_argument("--type", required=True), lambda p: p.add_argument("--slug", required=True))
     add("queue-list", cmd_queue_list, case)
     add("queue-move", cmd_queue_move, case, lambda p: p.add_argument("--file", required=True),
-        lambda p: p.add_argument("--to", required=True, choices=("applied", "flagged")),
+        lambda p: p.add_argument("--to", required=True, choices=("applied", "flagged", "ignored")),
         lambda p: p.add_argument("--note", default=""))
     add("stale", cmd_stale, case, lambda p: p.add_argument("--hours", type=float, default=48))
     add("intake-mark", cmd_intake_mark, lambda p: p.add_argument("--file", default=""),
@@ -569,11 +656,17 @@ def main():
         lambda p: p.add_argument("--dest", default=""))
     add("intake-done", cmd_intake_done, lambda p: p.add_argument("--sha", required=True),
         lambda p: p.add_argument("--dest", required=True))
-    add("problems", cmd_problems)
+    add("problems", cmd_problems, lambda p: p.add_argument("--json", action="store_true"))
+    add("ignore-problem", cmd_ignore_problem, lambda p: p.add_argument("--fingerprint", required=True),
+        lambda p: p.add_argument("--initials", required=True))
+    add("deciders", cmd_deciders, case)
     add("dashboard-follows", cmd_dashboard_follows)
     s = sp.add_parser("sha256")
     s.add_argument("path")
     s.set_defaults(fn=cmd_sha)
+    s = sp.add_parser("fingerprint")
+    s.add_argument("name")
+    s.set_defaults(fn=cmd_fingerprint)
     a = ap.parse_args()
     if hasattr(a, "root") and not os.path.isdir(a.root):
         print("not a folder: %s" % a.root)

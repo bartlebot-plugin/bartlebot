@@ -23,9 +23,9 @@ Several lawyers, each on their own Claude account, share one BartleBot folder. *
 | `followed --email E` | Cases the user follows (solo mode: every active case). |
 | `managed --email E` | Cases the user acts for today, and whether they process the firm queue. |
 | `queue-name --case C --initials I --type T --slug S` | Path and timestamp for a new queue file. |
-| `queue-list`, `queue-move`, `stale` | Used by `/manage-cases`. |
+| `queue-list`, `queue-move`, `stale`, `deciders`, `ignore-problem`, `fingerprint` | Used by `/manage-cases`. `queue-move --to applied`, `flagged`, or `ignored`. |
 | `intake-mark --sha D --name N --initials I [--case C]`, `intake-done --sha D --dest P` | Intake duplicate markers. |
-| `roster [--write]`, `problems` | Generated roster; double claims, unmanaged cases, sync conflicts, failed runs. |
+| `roster [--write]`, `problems [--json]` | Generated roster; double claims, unmanaged cases, sync conflicts, failed runs. `problems` leaves out any problem a manager ignored for good (`_system/manager-runs/ignored-problems.md`). |
 | `dashboard-follows` | Each user's followed cases, keyed by the SHA-256 of their email, for the shared dashboard's `follows/` documents. |
 
 ## Roles
@@ -80,6 +80,12 @@ source: docket/2026-10-20_Defs-Rog-Responses.pdf, p. 4
 - **`file-document`:** copy the document into the queue folder beside the suggestion, named as it should be filed; `target_file` is the proposed destination (`docket/2026-10-20_Order_Granting-Leave.pdf`), and the body lists every case-file update the filing would make, each written out as for any other suggestion.
 - **`NOTICE`:** after a direct calendar or task write. Record what was added, the calendar or task list (Todoist project, or the Task List), the date, and the event or task ID (Todoist task ID or Task List document id). A notice needs no action unless the manager disagrees.
 - **Source:** cite a document in the case folder (or the queued document) for every fact. An unsourced item will be flagged, not applied.
+
+**Queue folders.** Each queue (`[Case]/_queue/`, and `_system/_queue/` for firm-wide files) has three subfolders, written only by the manager run: `_applied/` (done), `_flagged/` (waiting for the manager's decision), and `_ignored/` (the manager chose Ignore; nothing was changed, and the item is never raised again).
+
+**Who decides.** A flagged item is decided by the case's acting manager (a firm-wide item, by the firm-wide manager), on the Decisions page or in a live `/manage-cases review flagged` session: Approve, Modify, Postpone, or Ignore (manage-cases skill). An approval recorded on the page by the acting manager is the manager's decision, and the next manager run carries it out, a scheduled run included. No one else's answer is carried out.
+
+**Your own suggestions.** When a user starts work on a case, look in its `_queue/_flagged/` and `_queue/_ignored/` for suggestions that user made. Report once, in a line each, any that carries a "Manager decision" the user has not been told about: ignored (with the date and the manager's initials) or still waiting.
 
 ## Calendar and Task Duplicate Check (everyone)
 
