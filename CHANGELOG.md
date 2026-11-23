@@ -2,6 +2,11 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v2.9.1 — 2026-11-23
+
+- **A live manager run builds the Decisions page.** In v2.9.0 a run that found no "Decisions page URL" in protocols §11 reported the old way and never built the page. Now a live run by the firm-wide manager (or the user, in solo mode) builds it first; a scheduled run, or a run by anyone else, still falls back to the report.
+- **Items flagged by earlier runs get cards.** Every run now writes a decision document for each file already in a `_queue/_flagged/` folder that has none, so items flagged before the page existed appear on it. A run with nothing new in the queues still does this.
+
 ## v2.9.0 — 2026-11-23
 
 - **Decisions page.** A manager's pending decisions now have their own private page (`skills/manage-cases/decisions-template.html`). Each item the manager run could not decide is a card in plain words with the full proposed text, the full current text where text is replaced, a recommendation, and four buttons: **Approve**, **Modify** (with a text box), **Postpone**, and **Ignore**. The page records the answer in its own database and changes no file; the next run carries it out. Decided items stay on the page as one-line rows, with Undo, until then.
