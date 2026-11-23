@@ -143,7 +143,8 @@ const AFTER = {
 };
 const FIRM_CASE = "_firm";
 let db = null;
-let ME = { hash: "", name: "" };
+let ME = { hash: "", name: "", owner: false };
+let idNote = "";        // shown while the page cannot tell who the viewer is
 let ITEMS = [];          // decision documents this viewer may decide
 let RUN = null;          // the viewer's last-run summary
 let open = {};           // id -> "modify" | "ignore"
@@ -159,7 +160,15 @@ function str(v) { return v == null ? "" : String(v); }
 function isDecided(it) { return Object.prototype.hasOwnProperty.call(LABEL, it.status); }
 function caseKey(it) { return str(it.case) || FIRM_CASE; }
 function caseTitle(it) { return caseKey(it) === FIRM_CASE ? "Firm-wide" : (str(it.case_title) || str(it.case)); }
-function mine(it) { return !Array.isArray(it.deciders) || it.deciders.length === 0 || (ME.hash && it.deciders.indexOf(ME.hash) >= 0); }
+// Whose decision is it? The viewer named in `deciders` (by email hash). When the
+// platform gives the page no email address, the page's owner still sees and
+// decides everything, recorded as "owner"; the manager run checks that again.
+function mine(it) {
+  if (!Array.isArray(it.deciders) || it.deciders.length === 0) return true;
+  if (ME.hash) return it.deciders.indexOf(ME.hash) >= 0;
+  return ME.owner;
+}
+function whoAmI() { return ME.hash || (ME.owner ? "owner" : ""); }
 
 async function sha256Hex(s) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
@@ -176,7 +185,7 @@ async function decide(id, status, note) {
     await db.doc("decisions/" + id).update({
       status: status,
       note: note || "",
-      decided_by: waiting ? "" : ME.hash,
+      decided_by: waiting ? "" : whoAmI(),
       decided_at: waiting ? "" : new Date().toISOString()
     });
   } catch (e) {
@@ -255,7 +264,7 @@ function doneRow(it) {
 
 function render() {
   const notice = document.getElementById("notice");
-  notice.hidden = !problem; notice.textContent = problem;
+  notice.hidden = !(problem || idNote); notice.textContent = problem || idNote;
 
   const keys = [], titles = {};
   ITEMS.forEach(function (i) { const k = caseKey(i); if (keys.indexOf(k) < 0) { keys.push(k); titles[k] = caseTitle(i); } });
@@ -311,12 +320,23 @@ async function start() {
       if (me && me.name) { ME.name = String(me.name); document.getElementById("who-me").textContent = " · You are " + ME.name; }
       if (me && me.email) ME.hash = await sha256Hex(String(me.email).trim().toLowerCase());
     } catch (e) {}
+    try { ME.owner = !!(await user.isOwner()); } catch (e) {}
+  }
+  if (!ME.hash) {
+    idNote = ME.owner
+      ? "Claude did not give this page your email address, so it cannot match you to your cases. Because you own this page, it shows every decision."
+      : "Claude did not give this page your email address, so it cannot tell which decisions are yours. Ask the page's owner to check how it is shared with you.";
   }
   // The viewer's run summary: their own in team mode, runs/solo otherwise. Read once.
   try {
     let snap = ME.hash ? await db.doc("runs/" + ME.hash).get() : null;
     if (!snap || !snap.exists) snap = await db.doc("runs/solo").get();
     if (snap && snap.exists) RUN = snap.data();
+    else if (!ME.hash && ME.owner) {
+      const all = await db.collection("runs").get();   // owner without an email: the only summary there is
+      const docs = all.docs.filter(function (d) { return d.exists; });
+      if (docs.length === 1) RUN = docs[0].data();
+    }
   } catch (e) {}
   render();
 
