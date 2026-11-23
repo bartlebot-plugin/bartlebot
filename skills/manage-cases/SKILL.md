@@ -21,7 +21,10 @@ A person decides anything that needs judgment, and decides it on the **Decisions
 2. **Mode.** In team mode, continue below. In solo mode the user acts for every case: skip the firm queue and step 3, and process every case's `_queue/` (suggestions from the email scan, for example).
 3. **Who.** `team.py managed --email <signed-in email>` lists the cases the user acts for today and whether they process the firm queue. Exit 2: no profile; stop and run setup in join mode. An argument naming one case limits the run to it.
 4. **Unattended?** A scheduled run never applies a judgment item on its own, never decides a flagged item, and never takes over a case. It does apply an item the acting manager approved on the Decisions page.
-5. **Decisions page.** Read "Decisions page URL" in protocols §11. The page's database is read and written with the `ArtifactData` tool against that URL (read a document before changing it and pin `if_version`; use `batch` for several). If there is no URL, or `ArtifactData` is unavailable in this run, follow "Fallback" below.
+5. **Decisions page.** Read "Decisions page URL" in protocols §11. The page's database is read and written with the `ArtifactData` tool against that URL (read a document before changing it and pin `if_version`; use `batch` for several).
+   - **No URL, live session:** build the page now, before anything else, as "The Decisions Page" below says, if the user is the firm-wide manager (or the firm is solo). Tell the user in one line that the page is being built. If the user is not the firm-wide manager, say the firm-wide manager has to build it once, and follow "Fallback" for this run.
+   - **No URL, scheduled run:** follow "Fallback."
+   - **`ArtifactData` unavailable in this run:** follow "Fallback."
 
 ## Step 0A: Carry Out Decisions
 
@@ -74,6 +77,8 @@ Every item the run flags, every notice that looks wrong, every stale or coverage
 - Anything with no queue file: what `team.py problems --json` returns, or, for a stale or coverage question, `team.py fingerprint "stale--<Case>"`. The same problem keeps one fingerprint from run to run.
 
 Skip an item whose fingerprint is already a document (the manager's answer and the postponed count stay as they are), or whose queue file is in an `_ignored/` folder, or that is listed in `ignored-problems.md`. Delete a `waiting` document whose queue file is no longer in the queue or in `_flagged/`.
+
+**Items flagged by earlier runs.** Every run, after Step 2, list `_queue/_flagged/` in each case the user acts for (and `_system/_queue/_flagged/`, if the user processes the firm queue). Each file there with no decision document gets one now, written from the suggestion, its "Manager decision" note, and the target file as it stands today. This covers items flagged before the page existed, and items flagged by a run that could not write the page. A run with nothing new in the queues still does this, so the page always holds every item waiting in `_flagged/`.
 
 | Field | Holds |
 |---|---|
@@ -164,7 +169,8 @@ One page for the firm, separate from the Case Dashboard. Template: `decisions-te
 
 4. Record the URL in protocols §11 as "Decisions page URL" and save the source copy as `_system/dashboard/decisions.html`.
 5. Verify once: list `decisions` with `as_level: "view"`; it must return nothing, because a view-only visitor may not read proposed text.
-6. Write the decision documents and the run summary.
+6. Write the decision documents, including one for every item already in a `_flagged/` folder ("Items flagged by earlier runs"), and the run summary.
+7. Give the user the page link and say how many decisions are waiting on it.
 
 **Sharing (team mode).** The owner shares the page from its Share menu with case managers and backups only, each as **Contributor**. Tell the user plainly, once: the page holds the full text of proposed changes to case files, on claude.ai, and should be shared only with people who manage cases.
 
@@ -174,4 +180,4 @@ One page for the firm, separate from the Case Dashboard. Template: `decisions-te
 
 ## Fallback
 
-If there is no Decisions page yet, or `ArtifactData` is unavailable in a scheduled run: skip Step 0A, list every flagged item, notice problem, stale question, and folder problem in the report as before, and say in the chat message that the Decisions page was not updated. Items flagged this way get their decision documents at the next run that can write the page.
+If there is no Decisions page yet, or `ArtifactData` is unavailable in a scheduled run: skip Step 0A, list every flagged item, notice problem, stale question, and folder problem in the report as before, and say in the chat message that the Decisions page was not updated. Items flagged this way stay in `_flagged/` and get their decision documents at the next run that can write the page ("Items flagged by earlier runs").
