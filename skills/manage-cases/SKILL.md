@@ -32,6 +32,8 @@ List the `decisions` collection. Take each document whose `status` is not `waiti
 
 **Who decided.** In team mode run `team.py deciders --case <case>` (`--case _firm` for firm items). If the document's `decided_by` is not the `email_sha256` it returns, the decision was not made by the case's acting manager today: set `status` back to `waiting`, clear `note`, `decided_by`, and `decided_at`, carry nothing out, and report it. Solo mode has no check. One exception: `decided_by` is `owner` when Claude gave the page no email address for its owner (some plans withhold it). Accept `owner` only if the user running this run owns the page (reading the page with the `Artifact` tool says "owned by you") and `team.py deciders` names that user for the case.
 
+A card may cover several changes (`parts`) and several queue files (`queue_files`). One decision covers all of them: carry out each part in order, and move every queue file together. Where a rule below speaks of the target file or the queue file, apply it to each part. If one part of an approved card must go back (its text no longer fits the file), apply the other parts, and keep the card with only the parts that were not applied.
+
 Then, by `status`:
 
 - **`approved`.** Re-read the target file (`target_file`). If `team.py sha256` of it differs from `target_sha`, look at what changed before sending anything back. Several cards often change the same file, and applying one changes the hash for the rest. The approval still stands, and the item is applied, when the change does not touch it: the text it would replace (`now`) is still there word for word, or, for an addition, the heading or row it goes under is still there and the proposed text is not already in the file. The item goes back only when the text it would replace is gone or different, or what it would add is already there: put the current text in `now`, set `why` to "The file changed after this was proposed," store the new hash in `target_sha`, clear the decision fields, and set `waiting`. After applying an item, store the file's new hash in `target_sha` on every other decision document with the same `target_file`. Otherwise apply it exactly as Step 2 applies a routine item, move the queue file with `team.py queue-move … --to applied` (it finds the file in `_flagged/`), and delete the document. An item with no queue file (a folder problem, a notice that looks wrong) is approved as written: do what `proposed` says and nothing more, then delete the document. If this run lacks the tool the action needs (the calendar, the task app), leave the document as it is and report it.
@@ -71,12 +73,23 @@ Run `team.py problems --json` and report every line: double claims (apply nothin
 
 ## Decision Documents
 
-Every item the run flags, every notice that looks wrong, every stale or coverage question, and every line from `team.py problems` becomes one document in the page's `decisions` collection. The document id is the item's **fingerprint**:
+Every item the run flags, every notice that looks wrong, every stale or coverage question, and every line from `team.py problems` goes on the page as a document in its `decisions` collection.
 
-- A queue item: its file name (`queue-list` returns it as `fingerprint`).
+**Keep it short.** The manager reads a card in a few seconds and decides. A card that takes study gets ignored. So:
+
+- **One card per event.** Suggestions in one case that come from the same email or the same filed document (file the document, add the docket row, update the deadline, log the update) are one card with one decision. Each change is a part of that card (`parts`). Never one card per file changed.
+- **`title`:** one imperative sentence, 15 words at most, saying what happened and what the card does about it: "Record the order denying the petition for review." No file names, section names, or lists of what will be touched.
+- **`rec_why`:** one sentence, 25 words at most, giving the single reason that matters. If nothing needs explaining, "It matches the filed order." is enough. Never restate the proposal, list caveats, or tell the manager what order to click things in; when one card must wait for another, make them one card.
+- **`kind` and `why`:** the short phrases in the table below, nothing longer.
+- **The detail goes in the parts,** which the page keeps folded until the manager asks for the full text.
+- **Minor items.** Mark a card `minor: true` when every part only adds text (it replaces and deletes nothing), the addition is to the contacts, the update log, or the discovery status, or files a document under protocols §1 and §4, and the recommendation is Approve. The page lists minor cards under one heading per case with a single "Approve all" button. Never mark minor: a deadline or calendar entry, the master summary, claims, legal issues, anything that replaces text, a firm-wide item, or a problem.
+
+The document id is the card's **fingerprint**:
+
+- A queue item: its file name (`queue-list` returns it as `fingerprint`). For a card that covers several queue files, the earliest file's name; all of them are listed in `queue_files`.
 - Anything with no queue file: what `team.py problems --json` returns, or, for a stale or coverage question, `team.py fingerprint "stale--<Case>"`. The same problem keeps one fingerprint from run to run.
 
-Skip an item whose fingerprint is already a document (the manager's answer and the postponed count stay as they are), or whose queue file is in an `_ignored/` folder, or that is listed in `ignored-problems.md`. Delete a `waiting` document whose queue file is no longer in the queue or in `_flagged/`.
+Skip an item whose fingerprint is already a document or whose queue file is listed in a document's `queue_files` (the manager's answer and the postponed count stay as they are), or whose queue file is in an `_ignored/` folder, or that is listed in `ignored-problems.md`. Delete a `waiting` document whose queue file is no longer in the queue or in `_flagged/`.
 
 **Items flagged by earlier runs.** Every run, after Step 2, list `_queue/_flagged/` in each case the user acts for (and `_system/_queue/_flagged/`, if the user processes the firm queue). Each file there with no decision document gets one now, written from the suggestion, its "Manager decision" note, and the target file as it stands today. This covers items flagged before the page existed, and items flagged by a run that could not write the page. A run with nothing new in the queues still does this, so the page always holds every item waiting in `_flagged/`.
 
@@ -85,14 +98,13 @@ Skip an item whose fingerprint is already a document (the manager's answer and t
 | `case`, `case_title` | The case folder name (`_firm` for firm-wide items) and the case's short caption |
 | `kind` | What would happen, in plain words: "Add to the procedural history," "Change the master summary," "Calendar entry," "Deadline," "Move a document," "Folder problem," "Waiting too long" |
 | `why` | Why a person must decide: "Came from an email," "Replaces existing text," "No source cited," "Two suggestions disagree," "Moves a filed document," "Changes how everyone's BartleBot behaves," "The file changed after this was proposed," "Does not follow the firm's format" |
-| `title` | One sentence in the imperative: "Add the order denying the motion to the procedural history." |
+| `title` | One imperative sentence, 15 words at most: "Record the order denying the motion." |
 | `by`, `when`, `source` | Who suggested it, the date in short form, and the source it cites |
-| `now` | The full current text, where text is replaced; otherwise empty |
-| `proposed` | The full proposed text, exactly as it would be written |
-| `rec`, `rec_why` | Approve, Modify, Postpone, or Ignore, and one or two sentences of reason |
-| `queue_file` | The item's path under the case's `_queue/`; empty for an item with no queue file |
+| `rec`, `rec_why` | Approve, Modify, Postpone, or Ignore, and one sentence of reason, 25 words at most |
+| `parts` | A list, one entry per change the card makes. Each entry: `label` (plain words: "File the document," "Procedural history," "Deadlines file," "Calendar entry"), `now` (the full current text, where text is replaced; otherwise empty), `proposed` (the full proposed text, exactly as it would be written), `queue_file` (its path under the case's `_queue/`; empty when there is none), `target_file` and `target_sha` (the file it would change and `team.py sha256` of it now; both empty when no file is changed). A card with one change has one entry |
+| `queue_files` | Every queue file the card covers (file names); an empty list for an item with no queue file |
+| `minor` | `true` for a minor card ("Keep it short"); otherwise `false` |
 | `fingerprint` | The document id |
-| `target_file`, `target_sha` | The file the item would change and `team.py sha256` of it now; both empty when no file is changed |
 | `deciders` | The `email_sha256` values from `team.py deciders --case <case>`; an empty list in solo mode |
 | `status` | `waiting` when written. The page sets `approved`, `modified`, `postponed`, or `ignored` |
 | `note`, `decided_by`, `decided_at` | Empty when written; the page fills them |
@@ -100,7 +112,7 @@ Skip an item whose fingerprint is already a document (the manager's answer and t
 | `postponed_count` | `0` when written |
 | `run` | The report file name of the run that raised it |
 
-Write the page's text for a lawyer who has never seen the queue: no queue jargon, file hashes, or script names in `kind`, `why`, `title`, or `rec_why`. Store no email address and no client confidence beyond the proposed text itself.
+Write the page's text for a lawyer who has never seen the queue: no queue jargon, file hashes, file paths, calendar or task IDs, or script names in `kind`, `why`, `title`, or `rec_why`. In a part's `proposed`, give only the text that goes into the file, with one plain line above it saying where it goes; leave out commentary and notes to the manager. A document written by an earlier version may carry `now`, `proposed`, `queue_file`, `target_file`, and `target_sha` at the top level instead of `parts`; treat it as a card with one part. Store no email address and no client confidence beyond the proposed text itself.
 
 After the run, write the user's summary document, `runs/<the user's email_sha256>` (solo mode: `runs/solo`): `when` (the run's date and time in words, "Monday, November 23, 2026, 7:02 a.m."), `applied` (items this run applied for the user), and `waiting` (their decisions now waiting).
 
