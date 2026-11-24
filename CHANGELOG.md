@@ -2,6 +2,13 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v2.9.3 — 2026-11-23
+
+- **Shorter decision cards.** A card now reads in a few lines: what it does, who suggested it, and a one-sentence recommendation. The full current and proposed text is behind a "Show full text" button.
+- **One card per event.** Suggestions that come from the same email or filing are one card with one decision; each change is a labeled part of the card (`parts`, `queue_files`). The manage-cases skill sets word limits for the title (15) and the recommendation (25) and bars file paths and IDs from both.
+- **Approve all for minor items.** Minor additions that replace nothing (contacts, update log, discovery status, filing a document) are listed under one "Minor updates" heading per case with a single Approve all button, confirmed once. Each can still be opened and decided alone. Deadlines, the master summary, claims, legal issues, replacements, firm-wide items, and problems are never minor.
+- Cards written by an earlier version still display and are carried out. Republish an existing Decisions page from the new template to the same URL.
+
 ## v2.9.2 — 2026-11-23
 
 - **Decisions page showed nothing to its owner.** The page matches a viewer to their cases by email address, and on some plans Claude gives a page no address. The page then hid every card. Now it says so at the top, and the page's owner sees and decides every card (recorded as `owner`, which the run accepts only from the page's owner acting for that case). Anyone else still sees none, with the reason. Republish an existing Decisions page from the new template to the same URL.
