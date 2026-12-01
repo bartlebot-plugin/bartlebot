@@ -7,7 +7,8 @@ _system/templates/ folder:
 
   - every court, discovery, correspondence, and internal template that carries
     firm placeholders ({Firm Name}, {Counsel}, {Signing Attorney}, ...), under
-    the same file name;
+    the same file name (in "Answer - Texas.dotx" each attorney's name is followed
+    by "State Bar No." and the Texas number from the People table);
   - one letterhead per attorney: "<Initials> Letterhead.dotx";
   - the three fee agreements (class: POA and Contingent Fee Agreement.dotx;
     Individual Contingent Fee Agreement.dotx; Hourly Fee Agreement.dotx, whose
@@ -105,6 +106,10 @@ def is_california(name):
     return name.startswith('CA ') or ' - CAND' in name or ' - CACD' in name
 
 
+def is_texas(name):
+    return ' - Texas' in name
+
+
 def values_for(cfg, people, signer, owner, fee_signer):
     f = cfg.get('firm', {}) or {}
     t = cfg.get('templates', {}) or {}
@@ -130,7 +135,9 @@ def values_for(cfg, people, signer, owner, fee_signer):
     return {k: x for k, x in v.items() if not unknown(x)}
 
 
-def counsel_lines(cfg, people, california):
+def counsel_lines(cfg, people, california, texas=False):
+    """Counsel block lines. California templates put the bar number beside the name;
+    Texas state-court templates put "State Bar No. <number>" on the line below it."""
     order = (cfg.get('templates', {}) or {}).get('counsel_block') or []
     by_init = {p.get('initials'): p for p in people}
     lines = []
@@ -141,6 +148,9 @@ def counsel_lines(cfg, people, california):
         name = p.get('name')
         ca = bars(p).get('CA')
         lines.append(f'{name} (State Bar No. {ca})' if california and ca else name)
+        tx = bars(p).get('TX')
+        if texas and tx:
+            lines.append(f'State Bar No. {tx}')
         if not unknown(p.get('email')):
             lines.append(p.get('email'))
     return lines
@@ -148,6 +158,7 @@ def counsel_lines(cfg, people, california):
 
 RUN_COUNSEL = re.compile(r'(<w:r\b[^>]*>)((?:(?!</w:r>).)*?)<w:t(?: [^>]*)?>\{Counsel\}</w:t></w:r>', re.S)
 PH = re.compile(r'\{([^{}<>]+)\}')
+BAR_LINE = re.compile(r'<w:r\b[^>]*>(?:(?!</w:r>).)*?<w:t(?: [^>]*)?>State Bar No\. \{number\}</w:t></w:r>', re.S)
 
 
 RATE_P = re.compile(r'<w:p\b(?:(?!</w:p>).)*?\{Timekeeper\}(?:(?!</w:p>).)*?</w:p>', re.S)
@@ -190,6 +201,10 @@ def fill_xml(xml, vals, counsel, poa=False, rates=None):
             out.append(f'{rstart}{rpr}{"<w:br/>" if i else ""}<w:t xml:space="preserve">{escape(line)}</w:t></w:r>')
         return ''.join(out)
     xml = RUN_COUNSEL.sub(expand, xml)
+    if counsel:
+        # A Texas template shows "State Bar No. {number}" under {Counsel}; the filled
+        # block carries each attorney's number, so the placeholder line is dropped.
+        xml = BAR_LINE.sub('', xml)
 
     def in_t(m):
         body = m.group(2)
@@ -277,7 +292,7 @@ def main():
             print(f'{name}: kept the firm\'s existing file')
             continue
         vals = values_for(cfg, people, signer, owner, fee_signer)
-        counsel = counsel_lines(cfg, people, is_california(name))
+        counsel = counsel_lines(cfg, people, is_california(name), is_texas(name))
         if a.dry_run:
             print(f'{name}: would write'); summary['written'].append(name); continue
         left = fill_file(src, dst, vals, counsel, poa='Fee Agreement' in name, rates=rate_rows(people))

@@ -52,7 +52,7 @@ A plain-language guide for new users. Commands are typed as `/bartlebot:<name>` 
 - Scan your email for court notices, deadlines, and correspondence, turned into suggestions for the case manager to review — the email-scan skill ("scan my email"); setup can schedule it.
 
 **Improving the system**
-- Teach the plugin a correction or a better way of doing something — `/bartlebot:learn` at the end of a session queues it for the next version.
+- Teach the plugin a correction or a better way of doing something — `/bartlebot:learn` at the end of a session. It changes your firm's own protocols and settings where that fixes the problem; where the plugin itself would have to change, it offers to draft an email with the suggestion to hello@bartlebot.com (a firm that maintains its own copy of the plugin queues the change for its next build instead).
 
 ## The Firm's Systems
 
@@ -101,7 +101,7 @@ Court deadlines go on the firm's deadlines calendar, in Google Calendar or Outlo
 - **Who drafts my time?** Everyone drafts their own by default. Assistants who draft time for an attorney are listed in `_system/timesheet-assistants.md`.
 - **Is my work stored on claude.ai?** Case views and case files stay in your folder. The Case Dashboard is a private claude.ai page with case summaries; case views of chronologies and dockets are local files and are never published. On a Task List firm, task titles and short notes live in the Case Dashboard's database, so keep them factual and free of privileged detail.
 - **Do I need Todoist?** No. Setup asks where tasks should live. Todoist needs an account and the Todoist connector, and it sends reminders to your phone. The built-in Task List needs no new account: the tasks live in the Case Dashboard (shared with the team in team mode), where you add, edit, check off, and reschedule them; it sends no reminders, and the daily brief lists what is due. You can also choose no task app. To switch later, rerun `/bartlebot:setup`; open tasks are not moved automatically, so Claude lists them and adds them to the new app after you confirm.
-- **How do I suggest an improvement?** Say what should change, then run `/bartlebot:learn` at the end of the session; the change is queued for review and the next version.
+- **How do I suggest an improvement?** Say what should change, then run `/bartlebot:learn` at the end of the session. If your firm's protocols or settings can make the change, Claude proposes it there; if the plugin has to change, Claude offers to draft an email to hello@bartlebot.com for you to send.
 
 ## Troubleshooting
 
