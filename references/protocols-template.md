@@ -535,6 +535,8 @@ Two failure modes have corrupted plugin builds in the past. First, Cowork's inst
 
 ### Queueing changes between builds
 
+This section applies only to a firm that maintains its own copy of the plugin (`plugin.updates: developer` in `_system/firm-settings.md`). A firm that installs BartleBot from GitHub builds nothing and has no queue: the learn skill changes the firm's own protocols and settings, and offers to draft an email to hello@bartlebot.com when the plugin itself would have to change.
+
 Plugin changes are queued in `_system/plugin-builds/pending-plugin-edits.md` (the `/bartlebot:learn` command writes there) and applied in batches. A build session applies every queued entry, then moves the consumed queue file to `plugin-builds/Archive/`. Firm Word-formatting rules that must apply before the next build go in `_system/word-conventions-pending.md`, which the Word skills read at runtime.
 
 ### Before building

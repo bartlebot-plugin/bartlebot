@@ -64,7 +64,7 @@ Firm-specific information (names, addresses, bar numbers, calendars, billing) is
 
 ## Help
 
-Ask Claude in your BartleBot folder: "how do I …," "what can you do," "is there a command for …." The help skill answers from the plugin's own documentation. To suggest an improvement, describe it and run `/bartlebot:learn` at the end of the session.
+Ask Claude in your BartleBot folder: "how do I …," "what can you do," "is there a command for …." The help skill answers from the plugin's own documentation. To suggest an improvement, describe it and run `/bartlebot:learn` at the end of the session; where the plugin itself would have to change, Claude offers to draft an email to hello@bartlebot.com for you to send.
 
 ## Author
 

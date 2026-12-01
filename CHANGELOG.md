@@ -2,6 +2,13 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v2.10.0 — 2026-12-01
+
+- **Answer templates.** Two new Word templates in `references/templates/`, built from `Pleading.dotx` and edited in place: `Answer.dotx` (paragraph-by-paragraph responses; federal and most other courts) and `Answer - Texas.dotx` (Texas state-court original answer: general denial, verified denials, affirmative defenses, Rule 21a certificate). Answer paragraphs are numbered continuously under headings in a new **Answer Heading** style. Each defense has a heading in a new **Affirmative Defense** style that prints "FIRST AFFIRMATIVE DEFENSE," "SECOND AFFIRMATIVE DEFENSE," and so on by itself; the text beneath is unnumbered. Conventions §42 (new). `fill_firm_templates.py` puts each attorney's Texas bar number under the name in the Texas template. A firm that keeps a runtime copy of the script in `_system/scripts/` replaces it.
+- **Pleading template spacing.** The "Dated: … Respectfully submitted," line keeps with the signature block (`Pleading.dotx`, `CA Pleading.dotx`). The Signature Block style has Keep lines together in the pleading, declaration, and proposed-order templates, California and unlined. The Title style is exactly 15 pt in `Pleading.dotx`, `Declaration.dotx`, and `Proposed Order.dotx`; the California templates keep their title spacing. Body Text is exactly 24 pt in every court template (already so; now a stated rule and part of the shell audit). Conventions §§22 and 40 revised. The discovery templates are unchanged. Firm copies already in `_system/templates/` are not overwritten; delete a copy and rerun the fill script to take the new one.
+- **Learn works differently for firms on GitHub updates.** A new firm setting, `plugin.updates` (`github`, the default, or `developer`), tells the learn skill who maintains the plugin. At a `github` firm, learn fixes the problem in the firm's own protocols, settings, Word conventions, or templates whenever that will solve it. When a plugin file would have to change, it offers to draft an email with the suggestion to hello@bartlebot.com; the email is saved as a draft for the user to send, is never sent by Claude, and names no client or case. At a `developer` firm, learn queues plugin changes for the firm's next build, as before. Setup asks once; a firm settings file with no `plugin:` block is treated as `github`.
+- Setup, help, the README, Getting Started, and the protocols template describe the change.
+
 ## v2.9.3 — 2026-11-23
 
 - **Shorter decision cards.** A card now reads in a few lines: what it does, who suggested it, and a one-sentence recommendation. The full current and proposed text is behind a "Show full text" button.

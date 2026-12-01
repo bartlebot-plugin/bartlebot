@@ -556,8 +556,10 @@ drafts.
 ## 12. Keeping the system current
 
 As you and Claude work, use `/bartlebot:learn` at the end of a session to capture
-corrections and improvements into the skills, commands, or protocols. Over time the
-system gets more accurate to how your practice actually runs.
+corrections and improvements. Claude changes your firm's own protocols and settings
+where that fixes the problem. Where the plugin itself would have to change, Claude offers
+to draft an email with the suggestion to hello@bartlebot.com for you to send. Over time
+the system gets more accurate to how your practice actually runs.
 
 For questions about a specific command or skill, open its file inside the installed
 plugin (`skills/<name>/SKILL.md`) — each documents its own

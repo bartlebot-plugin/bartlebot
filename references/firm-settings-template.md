@@ -60,6 +60,9 @@ templates:
   default_signer: "{verify}"            # initials of the attorney who signs filings, notices, and letters by default
   fee_agreement_signer: "{verify}"      # initials of the attorney who signs fee agreements (often the managing partner)
   typist_initials: ""                   # optional; letters end "{Attorney Initials}/{Typist Initials}"
+plugin:
+  updates: github                       # github | developer. github: BartleBot is installed from GitHub and updates itself (most firms).
+                                        # developer: the firm maintains its own copy of the plugin and builds it. The learn skill reads this.
 ---
 
 # People
