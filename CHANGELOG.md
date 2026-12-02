@@ -2,6 +2,16 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v2.11.0 — 2026-12-02
+
+- **Letterhead headings.** `Letterhead.dotx` and `Termination of Engagement Letter.dotx` no longer carry the two "Letter Headings" numbering styles, which sat in Word's style list beside the paragraph styles and were easy to apply to a heading by mistake. Their list definitions are removed with them; the Heading 1 and Heading 2 lettering is unchanged. Headings 1 and 2 are now left-aligned instead of justified, so a heading that wraps is not stretched. Firm copies of the letterheads in `_system/templates/` are not changed by the update.
+- **Client update letters check their headings.** The client-update skill writes each section heading as a Markdown `##` heading with no typed letter or number, checks capitalization against conventions §27 before presenting the draft (a full-sentence heading takes sentence case and a period; a topic label takes headline style), and after conversion confirms that every heading came through in a Heading style and prints flush left.
+
+## v2.10.1 — 2026-12-02
+
+- **Memorandum template headings.** Heading 1–4 now all use the Memo Headings list (I., A., 1., a.); Heading 3 had been on a separate list instance, so its numbers did not restart under a new Heading 2. Headings and heading numbers are bold and 12 pt (Heading 2 and 3 were 13 pt; Heading 4 and the level 2–4 numbers were not bold). Levels 2–4 hang their text at the number's tab stop, so a two-line heading lines up under its first line: level 2 at the margin with text at 0.3", level 3 at 0.3" with text at 0.6", level 4 at 0.6" with text at 0.9". Each level restarts after the level above.
+- **Memorandum first page and header.** The extra space and second tab after "RE:" are gone, so the subject lines up with the TO, FROM, and DATE text. The header on the second and later pages is 11 pt. Conventions §15 describes the layout. A firm copy of `Memorandum.dotx` in `_system/templates/` is not changed.
+
 ## v2.10.0 — 2026-12-01
 
 - **Answer templates.** Two new Word templates in `references/templates/`, built from `Pleading.dotx` and edited in place: `Answer.dotx` (paragraph-by-paragraph responses; federal and most other courts) and `Answer - Texas.dotx` (Texas state-court original answer: general denial, verified denials, affirmative defenses, Rule 21a certificate). Answer paragraphs are numbered continuously under headings in a new **Answer Heading** style. Each defense has a heading in a new **Affirmative Defense** style that prints "FIRST AFFIRMATIVE DEFENSE," "SECOND AFFIRMATIVE DEFENSE," and so on by itself; the text beneath is unnumbered. Conventions §42 (new). `fill_firm_templates.py` puts each attorney's Texas bar number under the name in the Texas template. A firm that keeps a runtime copy of the script in `_system/scripts/` replaces it.
