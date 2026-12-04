@@ -32,6 +32,7 @@ A plain-language guide for new users. Commands are typed as `/bartlebot:<name>` 
 **Hearings, filings, and trial**
 - Assemble a print-ready hearing notebook (documents and authorities binders, indexes, tabbed slipsheets, cover and spine inserts) — `/bartlebot:hearing-notebook`.
 - Run a multi-document filing with the filing checklist system — the filing-checklist skill ("set up the filing checklist for our preliminary approval motion").
+- Build a proof outline for either side of an individual or class trial (the legal test for each element, the evidence for it, and the discovery still needed) and a deposition plan from it — `/bartlebot:proof-outline`.
 - Plan trial preparation and assemble trial and deposition notebooks — `/bartlebot:trial-prep`.
 
 **Keeping clients and the team informed**

@@ -22,11 +22,12 @@ When `_system/firm-settings.md` sets `team.mode: team`, run the team-mode skill'
 
 1. Read `_system/protocols.md` and the case's `00-master-summary.md`.
 2. Load `01-claims-and-elements.md`, `02-chronology.md`, `03-witness-summaries.md`, `04-legal-issues.md`, `06-deadlines-and-tasks.md`, and `07-procedural-history.md`.
-3. Identify the trial date and determine which phase applies:
+3. Check `work-product/` for a proof outline (`*_Proof-Outline.md`). If there is one, use it to build the witness list, the exhibit list, and the jury charge tasks. If there is none, offer to build one with the **proof-outline** skill before the task list.
+4. Identify the trial date and determine which phase applies:
    - **Phase 1** — Trial is more than two weeks away, or the user asks for early trial prep or a task list.
    - **Phase 2** — Trial is within two weeks, or the user asks for trial notebooks or assembly.
    - If the user does not specify, ask which phase they need.
-4. **Output folder (Phase 2).** Create `[Case]/work-product/trial-notebooks/YYYY-MM-DD_Trial/` (the trial date). Every Phase 2 output goes there: indexes, assembled PDFs, covers, and spines. Never create a folder at the case folder's top level.
+5. **Output folder (Phase 2).** Create `[Case]/work-product/trial-notebooks/YYYY-MM-DD_Trial/` (the trial date). Every Phase 2 output goes there: indexes, assembled PDFs, covers, and spines. Never create a folder at the case folder's top level.
 
 ---
 
@@ -192,7 +193,7 @@ Follow the same assembly rules as the hearing-notebook command:
 4. **Exhibit list format:** The exhibit list should include tracking columns (Offered, Admitted, Objection, Ruling) with enough space for handwritten notes during trial.
 5. **Document order:** Follow the approved index.
 
-Save assembled PDFs in the output folder (Before You Begin, item 4):
+Save assembled PDFs in the output folder (Before You Begin, item 5):
 - `YYYY-MM-DD_Trial_Notebook_Vol1.pdf`
 - `YYYY-MM-DD_Trial_Notebook_Vol2.pdf` (if needed)
 
@@ -257,7 +258,7 @@ Follow the standard assembly rules:
 3. **Odd-page starts** for each new tab.
 4. **Designations and objections** — include all designation and objection documents from both sides after the transcripts.
 
-Save assembled PDFs in the output folder (Before You Begin, item 4):
+Save assembled PDFs in the output folder (Before You Begin, item 5):
 - `YYYY-MM-DD_Deposition_Notebook_Vol1.pdf`
 - `YYYY-MM-DD_Deposition_Notebook_Vol2.pdf` (if needed)
 
