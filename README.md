@@ -20,13 +20,7 @@ It works for one lawyer (**solo mode**) or for several lawyers who share one cas
 
 ## Install
 
-BartleBot is installed from this repository, https://github.com/bartlebot-plugin/bartlebot, which is private. The repository owner is Amy E. Tabor.
-
-**Before you start**
-
-1. **Get access to the repository.** Ask Amy E. Tabor to add your GitHub account as a collaborator, then accept the invitation GitHub emails you. Sign in to GitHub and open https://github.com/bartlebot-plugin/bartlebot to confirm you can see it.
-2. **Connect GitHub to Claude.** In Claude, select **Plugins** in the sidebar, open the **Connectors** tab, select **GitHub**, and click **Connect**. Sign in to GitHub when asked.
-3. **If GitHub shows the Claude app's installation page,** choose **bartlebot-plugin** and select **Request** access to the **bartlebot** repository. Amy E. Tabor approves the request.
+BartleBot is installed from this repository, https://github.com/bartlebot-plugin/bartlebot, which is public. No invitation is needed. By installing BartleBot, you accept the [BartleBot License](LICENSE.md).
 
 **Install**
 
@@ -43,7 +37,7 @@ On the **Plugins** page, open the **bartlebot-plugin/bartlebot** marketplace and
 
 | Message | Fix |
 |---|---|
-| "Repository not accessible. If it's private, the Claude GitHub App needs access to this repository." | Finish the three steps under "Before you start." Your GitHub account must be able to see the repository, and the Claude GitHub App must have access to it. |
+| "Repository not accessible. If it's private, the Claude GitHub App needs access to this repository." | Connect GitHub to Claude: select **Plugins** in the sidebar, open the **Connectors** tab, select **GitHub**, and click **Connect**. Then add the marketplace again. If it still fails, write to hello@bartlebot.com. |
 | "This repository isn't a marketplace — no manifest found at .claude-plugin/marketplace.json." | Tell Amy E. Tabor; the repository needs a fix. |
 
 **Using it**
