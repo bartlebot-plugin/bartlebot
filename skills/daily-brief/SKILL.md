@@ -11,8 +11,10 @@ One message the user can read in two minutes. **It writes nothing**: no case fil
 
 1. Identify the user from the signed-in account email. Read their profile (`team.py whoami --email <email>`; team-mode skill). No profile in solo mode: use every active case, the Inbox, a 7-day look-back, and the user's default calendar, and say so in one line at the end.
 2. **Cases:** `team.py followed --email <email>` (solo mode: every active case). Leave every other case out entirely.
-3. **Calendars:** the firm deadlines calendar (`calendars.deadlines_calendar` in `_system/firm-settings.md`) and the user's own calendar (`calendar_provider` in the profile, else `calendars.provider`). Read them with the matching connector per protocols §11, "Calendar Tools by Provider" (Outlook: `calendars.deadlines_calendar_name`, times converted from the zone each event names).
-4. **Email:** `email_provider`, `email_folders`, `email_lookback_days` (inbox users), and `email_repeat_control` from the profile.
+3. **Calendars:** the firm deadlines calendar (`calendars.deadlines_calendar` in `_system/firm-settings.md`) and the user's own calendar (`calendar_provider` in the profile, else `calendars.provider`). Read them with the matching connector per protocols §11, "Calendar Tools by Provider" (Outlook: `calendars.deadlines_calendar_name`, times converted from the zone each event names), or in the browser when the profile sets `calendar_access: web` (protocols §11, "Calendar and email on the web").
+4. **Email:** `email_provider`, `email_folders`, `email_lookback_days` (inbox users), and `email_repeat_control` from the profile; with `email_access: web`, read the folders in the browser (email-scan skill, Step 1).
+
+A user who takes the morning run gets this brief as part of its one report (morning-run skill); the brief on its own is for any other time of day.
 5. **Folder.** If the BartleBot folder is not attached (a scheduled run that started without it), read the settings, profile, and case files through the Dropbox or Microsoft 365 connector if available; this skill only reads, so that is allowed. If neither works, build the brief from calendar, tasks, and email alone, and say the case files could not be read.
 
 ## Step 2: Gather

@@ -352,6 +352,14 @@ Each bold or italic span is smart-quoted by itself, so a mark that began the tex
 
 Bulleted List, Numbered List, and ABC List get a list definition when the reference's style has none, so bullets, numbers, and letters always print. A numbered or lettered list that starts again at 1 or a. in the markdown restarts in Word; a list resumed at a later number, after a block quote or a table, continues. In court papers `1.` is a Numbered Paragraph, which numbers continuously through the document and never restarts; write `1)` for a short list that should restart (conventions §31, §45).
 
+### Footnote markers
+
+A space typed after a footnote marker (`count.[^1] The next sentence`) is kept (12/4/2026); earlier versions closed it up.
+
+### Signature blocks and missing letter styles
+
+In a court frame, the last converted paragraph is set Keep with next when the signature section follows it, so the block never starts a page alone (conventions §47). In a letter, fax, or memo, a style the template lacks is built from the template's own Normal or Body Text, never from the pleading values (conventions §48).
+
 ### `--reference` templates without Heading 3 / Heading 4 styles
 
 If a `--reference` template (e.g., the firm's older Settlement Agreement templates) does not define Heading 3 or Heading 4 styles, the converter falls back to "Normal" for those headings and logs a warning. Either run without `--reference` so the script creates default heading styles, or use a template that defines all heading levels.

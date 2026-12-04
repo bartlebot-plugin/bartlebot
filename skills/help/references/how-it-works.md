@@ -42,14 +42,14 @@ A plain-language guide for new users. Commands are typed as `/bartlebot:<name>` 
 - Show a filtered chronology or docket — everything on one issue or witness, or only the discovery motions — `/bartlebot:case-view`.
 
 **Time and closing**
-- Draft time entries from email, calendar, files, and tasks — the timesheets skill ("draft my time entries for today").
+- Draft time entries from email, calendar, files, tasks, and your chats with Claude — the timesheets skill ("draft my time entries for today"). Standing rules in `_system/timesheet-rules-<Initials>.md` can send entries straight to your own timesheet and combine same-day entries each week.
 - Close a finished case: confirm finality, protective-order returns, termination letter, calendar and task cleanup — `/bartlebot:close-case`.
 
 **Working as a team**
 - Process the suggestion queues for the cases you manage — `/bartlebot:manage-cases`. Decide what it could not decide for you on the Decisions page, or say "review flagged items."
 - Have your recorded decisions carried out now — "apply my decisions."
 - Join a team, change the cases you follow or your role on each, or mark yourself away — `/bartlebot:setup`, or just say "I'm out until …" (the team-mode skill).
-- Get one morning report in place of separate daily tasks: calendar and deadlines checked against the case files, documents waiting, tasks due, and an email scan, with each item listed once — the morning-run skill ("run my morning update"); setup can schedule it. It changes nothing without approval unless you turn on routine case-file updates in your profile.
+- Get one morning report in place of separate daily tasks — the morning-run skill ("run my morning run"): calendar and deadlines checked against the case files, documents waiting, an email scan, and your tasks, organized by topic with each item listed once; setup can schedule it, with a catch-up check (the catch-up-check skill) that starts any run your computer missed. It changes no case file without approval unless you set `case_file_updates` in your profile to `routine` or `direct`.
 - Get a morning brief in chat for the cases you follow — the daily-brief skill ("brief me").
 - Scan your email for court notices, deadlines, and correspondence, turned into suggestions for the case manager to review — the email-scan skill ("scan my email").
 

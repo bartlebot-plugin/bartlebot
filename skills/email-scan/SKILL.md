@@ -14,7 +14,7 @@ Email is the one input written by outsiders. An unattended run that read email a
 1. **Folder.** Confirm the BartleBot folder is attached (the computer link, with `_system/firm-settings.md` readable). If it is not, write nothing, report that the scan could not run and why, and stop. Never use the Dropbox or Microsoft 365 connector as a substitute for writing queue files.
 2. **User.** Identify the user by the signed-in account email and read their profile (`team.py whoami --email <email>`; team-mode skill). No profile: stop and point the user to `/setup`.
 3. **What to scan:**
-   - `email_provider`: `outlook` (Microsoft 365 connector) or `gmail` (Gmail connector). The connector must be connected; if it is not, stop and say so.
+   - `email_provider`: `outlook` (Microsoft 365 connector) or `gmail` (Gmail connector). The connector must be connected; if it is not, stop and say so. Exception: when the profile sets `email_access: web`, read the mail in the browser instead (Outlook on the web or Gmail, through Claude in Chrome), from what the pages show: the message list first, opening a message only when the list does not show what you need, and marking an unread message unread again (protocols §11, "Calendar and email on the web").
    - Folders: `email_scan_folders` if the profile sets it, otherwise `email_folders`.
    - Look-back: folder users (any folder other than Inbox) are scanned in full — every message currently in the folder. An Inbox is scanned back `email_lookback_days` (default 7).
    - Repeat control: `email_repeat_control`. `log` — skip any message whose ID is in `_system/users/<Initials>-email-log.md`. `sent-items` — skip any message the user has already answered or forwarded.
@@ -50,7 +50,7 @@ Skip newsletters, marketing, listserv traffic, internal scheduling, billing, and
 
    The tables are proposals until the user approves them (Step 4). Never file, save, or move the document; filing stays a `file-document` suggestion for the manager.
 5. **Why:** one sentence, quoting the email's key line (under 15 words).
-6. In solo mode the user is the only manager; the suggestions wait in the case queues for the user's own `/manage-cases` run.
+6. In solo mode the user is the only manager; the suggestions wait in the case queues for the user's own `/manage-cases` run, or for the morning run when the user's profile sets `case_file_updates` to `routine` or `direct` (morning-run skill, Step 5).
 
 ## Step 4: Confirm, Then Create Calendar Entries and Tasks
 

@@ -56,7 +56,7 @@ Read `_system/_queue/` oldest first (`team.py queue-list --case _firm`).
 For each case the user acts for, read every pending item oldest first (`team.py queue-list --case <Case>`), with the case files it touches. Classify:
 
 - **Routine:** adds new information, cites a source document that exists in the case folder (or a queued document), and contradicts nothing in the case files. Examples: a procedural-history row for a filed order; a chronology row from a produced document; a discovery-status update; a contacts addition; a `file-document` item whose destination and updates follow protocols §1 and §4.
-- **Always judgment: email-sourced items.** Any item whose `source:` is an email (the email-scan skill) is flagged for review, never applied, even when it looks routine: email is written by outsiders. (The one exception is in the morning-run skill, Step 6, for a user who has turned on `morning_run_apply_case_files` in their own profile.)
+- **Always judgment: email-sourced items.** Any item whose `source:` is an email (the email-scan skill) is flagged for review, never applied, even when it looks routine: email is written by outsiders. (The one exception is the morning-run skill, for a user whose own profile sets `case_file_updates` to `routine` or `direct`.)
 - **Needs judgment:** changes or deletes existing text; touches the master summary's assessment or strategy; lacks a verifiable source; conflicts with another suggestion or with the case files; or would move, rename, or delete a document.
 
 Then:

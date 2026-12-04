@@ -797,6 +797,30 @@ def ensure_styles(doc, fonts_only=False, keep_fonts=False):
                 style.base_style = styles['Normal']
             except (ValueError, KeyError):
                 continue
+        if (fonts_only or keep_fonts) and not existed and name == 'Body Text':
+            # A Body Text the reference lacks (Fax.dotx defines none) follows
+            # the reference's Normal style, never the pleading's exactly-24 pt,
+            # indented, justified values (12/4/2026).
+            props = {k: v for k, v in props.items()
+                     if k not in ('line_spacing', 'line_rule', 'space_before',
+                                  'space_after', 'first_indent', 'alignment')}
+        if (fonts_only or keep_fonts) and not existed and name in (
+                'Flush Body Text', 'Bulleted List', 'Numbered List', 'ABC List'):
+            # A body-level style the reference lacks follows the reference's
+            # own Body Text spacing (a letter is 1.2-line), not the pleading
+            # grid; lists get 6 pt after (12/4/2026).
+            try:
+                style.base_style = styles['Body Text']
+            except KeyError:
+                pass
+            props = {k: v for k, v in props.items()
+                     if k not in ('line_spacing', 'line_rule', 'space_before',
+                                  'space_after')}
+            if name == 'Flush Body Text':
+                props.pop('alignment', None)
+                props['first_indent'] = Inches(0)
+            else:
+                props['space_after'] = 6
         if existed and name in ('Heading 3', 'Heading 4', 'Heading 5') \
                 and _style_sets_indent(style):
             # The reference template gives this heading its own indent (a
@@ -2017,6 +2041,31 @@ def _has_page_break_before(p_el):
 _ATTORNEYS_FOR_RE = re.compile(r'^\s*(Attorneys|Counsel)\s+for\b')
 
 
+_SIGNATURE_START_RE = re.compile(
+    r'^\s*(Dated\b|DATED\b|Respectfully submitted|I declare under penalty|/s/|By:)')
+
+
+def _keep_last_body_with_signature(last_el):
+    """Keep with next on the last converted body paragraph when the frame's
+    signature section (or a declaration's jurat) follows it, so the signature
+    block never starts a page alone (conventions §47, 12/4/2026)."""
+    if last_el is None or last_el.tag != qn('w:p'):
+        return False
+    nxt = last_el.getnext()
+    while nxt is not None:
+        if nxt.tag == qn('w:p'):
+            text = ''.join(t.text or '' for t in nxt.iter(qn('w:t'))).strip()
+            if text:
+                if _SIGNATURE_START_RE.match(text):
+                    _set_ppr_flag(last_el, 'w:keepNext')
+                    return True
+                return False
+        elif nxt.tag == qn('w:tbl'):
+            return False
+        nxt = nxt.getnext()
+    return False
+
+
 def conform_signature_blocks(body):
     """Signature blocks kept from a court frame (conventions §40): the
     "Attorneys for ..." / "Counsel for ..." line under a block has Keep with
@@ -2055,6 +2104,13 @@ def _add_runs_with_fns(para, content):
             runs = parse_inline(part)
             if not runs and part:
                 runs = [(postprocess(smart_quotes(part)), False, False)]
+            # The inline parser strips a segment's leading whitespace, so the
+            # space between a footnote marker and the next word was lost
+            # ("count.[^1] The" came out "count.1The"). Restore it as its own
+            # plain run, so it is never italic or bold (12/4/2026).
+            if idx > 0 and part[:1].isspace() and runs \
+                    and not runs[0][0][:1].isspace():
+                runs.insert(0, (' ', False, False))
             for text, is_bold, is_italic in runs:
                 if not text:
                     continue
@@ -2204,6 +2260,7 @@ def build_docx(classified, output_path, reference_path=None, footnotes_dict=None
     list_nums = {}         # style -> (numId, ilvl) of its current list
     missing_styles = set()
     first_el = None
+    last_el = None
     cover_break = prelim_break = memo_break = None
     pending_marker = None
 
@@ -2277,6 +2334,7 @@ def build_docx(classified, output_path, reference_path=None, footnotes_dict=None
 
         if first_el is None:
             first_el = el
+        last_el = el
         if pending_marker == 'cover' and cover_break is None:
             cover_break = el
         elif pending_marker == 'preliminary' and prelim_break is None:
@@ -2298,6 +2356,9 @@ def build_docx(classified, output_path, reference_path=None, footnotes_dict=None
         anchor.getparent().remove(anchor)
         if not outline and not correspondence:
             conform_signature_blocks(body)
+            if _keep_last_body_with_signature(last_el):
+                print("Last body paragraph kept with the signature section "
+                      "(conventions §47).")
 
     # A frame that already carries its own sections (CA Pleading: caption /
     # notice / TOC-TOA / memorandum) is laid out by the template; the body

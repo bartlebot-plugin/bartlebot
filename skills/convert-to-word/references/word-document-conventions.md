@@ -10,12 +10,12 @@ Section numbers are permanent IDs in order of adoption, not a reading order. Oth
 |---|---|
 | Any Word document | §1 headings as true Heading paragraphs · §2 fonts · §14 Subject and Title properties · §15 frames, fills, and the template set · §30 fill-in blanks · §32 no links · §33 style hierarchy · §34 template fonts · Operational notes |
 | Pleadings, motions, and briefs | §3 footers · §5 Numbered Paragraph indents · §6 footer title line · §7 brief footer layout · §8 list styles · §13 recycled-shell footer audit · §16 pagination with preliminary matter · §17 Table of Authorities · §19 caption tables · §22 heading, list, block, and table spacing · §27 heading capitalization · §31 numbered paragraphs vs. numbered lists · §35 court title line · §36 footer color and rule · §37 cover page unnumbered, text numbered from 1 · §38 counsel blocks and caption capitals · §41 filling `{BODY}` · §42 answers · §43 line spacing is a firm setting · §45 lists · §46 page-by-page check |
-| Signature blocks | §4 declarations · §9 motions · §10 firm names in small caps · §11 bar numbers · §18 signature lines · §20 attorney blocks · §38 space between firms, firm names · §39 the `/s/` line · §40 "Attorneys for" line, "Respectfully submitted" line, Keep lines together |
+| Signature blocks | §4 declarations · §9 motions · §10 firm names in small caps · §11 bar numbers · §18 signature lines · §20 attorney blocks · §38 space between firms, firm names · §39 the `/s/` line · §40 "Attorneys for" line, "Respectfully submitted" line, Keep lines together · §47 last paragraph kept with the signature block |
 | Declarations, proofs of service, and certificates | §4 · §5 · §18 · §39 · §41 |
 | Tables | §21 · §22 · §26 |
 | Discovery requests, notices, and proposed orders outside California | §23 · §43 · §46 |
-| Letters on letterhead | §12 second-page header · §24 date control · §25 bottom margin and signature images · §28 continuation header · Part B letterhead templates · §44 cc: lines · §45 lists |
-| Memos and deposition outlines | §2 (font exception) · §15 · §44 cc: lines · §45 lists |
+| Letters on letterhead | §12 second-page header · §24 date control · §25 bottom margin and signature images · §28 continuation header · Part B letterhead templates · §44 cc: lines · §45 lists · §48 styles the template lacks |
+| Memos and deposition outlines | §2 (font exception) · §15 · §44 cc: lines · §45 lists · §48 |
 | Redlines and tracked changes | §29 · Part C |
 
 ## Part A — Formatting conventions
@@ -407,3 +407,11 @@ Before producing a letter or memo, ask who gets a copy, unless the user has said
 ## 46. Court papers are checked page by page before delivery (12/4/2026)
 
 Before a pleading, motion, brief, declaration, proposed order, discovery paper, or notice is delivered, every page is looked at as a page (a PDF rendering), not sampled and not judged from the XML alone. The check covers headings, signature blocks and certificates, tables, lists, stray spaces and marks, and page breaks; Step 3A of the convert-to-word skill has the list. What the rendering cannot show (line-numbered pleading paper in LibreOffice) is checked in the XML and reported to the user as not checked on the page.
+
+## 47. The last paragraph stays with the signature block (12/4/2026)
+
+A signature block never starts a page alone. When a court paper is converted into a frame whose signature section follows the body ("Dated: … Respectfully submitted," a declaration's "I declare under penalty of perjury," a `/s/` or "By:" line), the converter sets Keep with next on the last body paragraph, so at least that paragraph moves to the next page with the block. When filling a shell by hand, set Keep with next on the last paragraph of text the same way. Letters, faxes, memos, and outlines are not changed.
+
+## 48. Letters, faxes, and memos: styles the template lacks (12/4/2026)
+
+A correspondence template keeps its own spacing (§15). When it lacks a style the converted text needs, the new style follows the template, never the pleading values: a missing Body Text takes the template's Normal style, and a missing Flush Body Text, Bulleted List, Numbered List, or ABC List is based on the template's Body Text, with 6 pt after each list item. (`Fax.dotx` defines no Body Text; before this rule its text came out at the pleading's exactly 24 pt.)

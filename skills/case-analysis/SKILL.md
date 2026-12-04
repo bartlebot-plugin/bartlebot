@@ -33,6 +33,7 @@ Protocols, templates, and the case index live at:
 3. ALWAYS read `[Case]/00-master-summary.md`.
 4. Load additional specialized files per the context-loading protocol for the task type (see protocols.md Section 3).
 5. Check `[Case]/06-deadlines-and-tasks.md` and flag anything due within 14 days.
+6. **Look before asking.** Before asking the user a case fact (what a hearing was about, who filed a motion, when something was served), check the case files, then the firm's document system (`dms` in firm settings), then the user's email. Ask only what those sources do not answer, and say where you looked.
 
 ## When to Use This Skill
 
@@ -148,6 +149,7 @@ Summarize what was updated and flag any new deadlines, action items, or strategi
 - **After strategy discussions**: Revise themes in 00, update 01 and 04
 - **Before major deadlines**: Review relevant files for completeness
 - **Periodically**: Review 06 for stale deadlines and unresolved open questions; review the case's task list for stale tasks
+- **After looking into an issue in a case**: When the user asks Claude to look into something in a case (a subpoena's status, a discovery dispute, what a filing says), update that case's files with what was found, as part of the same job, without being asked separately: the facts in the files they belong in (protocols §4 intake matrix), each with its source, and a dated update-log line in each file changed. Calendar entries and tasks the findings call for are proposed under protocols §§11–12, never created unasked. With the user's profile set to `case_file_updates: queue` in team mode, a change to a case the user does not manage goes to that case's queue instead.
 
 ### Update Discipline
 - Add date-stamped entries to every file's Update Log (for the master summary, to `09-update-log.md`)

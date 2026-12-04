@@ -5,6 +5,13 @@ initials: "{Initials}"
 email: "{Claude account email}"        # how Claude knows who is signed in
 calendar_provider: google               # google | outlook
 email_provider: gmail                   # gmail | outlook
+calendar_access: connector              # connector | web. web: no calendar connector; Claude reads and writes the calendar in its web page through Claude in Chrome (protocols §11, "Calendar and email on the web")
+email_access: connector                 # connector | web. web: no email connector; Claude reads email in its web page through Claude in Chrome
+case_file_updates: queue                # queue | routine | direct (morning-run skill, "What the Run May Change"). queue: no case file changes without approval.
+                                        # routine: the morning run applies routine additions for cases this user acts for. direct: it writes every update without review,
+                                        # email finds included. Calendar entries and tasks are only ever proposed. Only the user sets this.
+daily_cases: ""                         # file listing the cases the morning run audits on the calendar and checks in the document system each day, e.g. _system/users/<Initials>-daily-cases.md; empty: none
+downloads_folder: ""                    # where this user's browser saves downloads (full path on their computer); the morning run files and deletes what it downloads there
 firm_role: none                         # firm-manager | firm-backup | none
 away_until: ""                          # YYYY-MM-DD while away; the backup acts until then
 run_cadence: manual                     # manual | daily | weekly (day)
@@ -12,8 +19,6 @@ email_folders: [Inbox]                  # e.g. [Action, Tomorrow, Next Week, Pen
 email_lookback_days: 7                  # inbox users; folder users are scanned in full
 email_repeat_control: log               # log | sent-items
 email_scan_folders: []                  # optional: folders for the email scan only; empty means email_folders
-morning_run_apply_case_files: false     # true: the scheduled morning run applies routine case-file updates, email finds included, for cases this user
-                                        # acts for (morning-run skill, Step 6). Calendar entries and tasks always wait for approval. Only the user sets this.
 inbox_folder: ""                        # team mode: this user's private inbox, full path on their computer (setup, "Private inbox")
 ---
 

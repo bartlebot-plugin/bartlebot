@@ -24,6 +24,22 @@ Read `_system/firm-settings.md` first. Its `billing:` block says how this firm b
 
 Where this skill says "the general project," "the lookup sheet," "the sync workflow," or "the confirmation sender," use these values. A value left `{verify}` is a question for the user, never a guess. A firm with no billing system still gets the draft sheet and the description rules.
 
+## Timekeeper Rules and Master Timesheets
+
+A timekeeper can keep standing rules for their own entries in `_system/timesheet-rules-<Initials>.md` (template: `references/timekeeper-rules-template.md`). **Read that file first on every run for that timekeeper, scheduled or by hand; where it differs from this skill, it controls.** The rules can turn on any of these behaviors, which this skill supports:
+
+| Rule | What it changes |
+|---|---|
+| **Since the last run** | The period starts where the tracking log's latest entry for the timekeeper stops ("Covered through") and ends at midnight at the start of the run's day; the current day is never included. Each entry is dated to the day the work happened, and a matter's work is combined only within one day. |
+| **Chats as a source** | The period's chats with Claude are a work source (Step 2): list them with the past-chats tools (`recent_chats` for the period, `conversation_search` inside a long chat), and count what the timekeeper asked for, reviewed, decided, or revised, and for which matter. Skip unattended scheduled runs and work already written up; leave out work that only set up or maintained BartleBot. |
+| **Master timesheet** | Supported entries go straight into the timekeeper's own workbook (named in the rules), in the columns the rules name, with Claude's proposed hours in a separate column so the timekeeper's own hours column stays theirs; no draft workbook is built (Step 5). Received-only entries (supported only by email the timekeeper received) are never inserted: they go in a separate table in the report. Formula columns are never typed in. |
+| **Duplicate check** | Before inserting, read every master-timesheet row from the day of the work through the day of the run, across all matters. A clear duplicate is listed and not inserted; a possible duplicate is flagged under "Needs your resolution" beside the row it may repeat. |
+| **No internal narratives** | A description never narrates communications solely with the firm's own people or co-counsel; it describes the work on the underlying subject matter ("Work on draft opposition to motion to dismiss."). This overrides the "Correspond with" and "Teleconference with" examples in Step 4 for that timekeeper. |
+| **Web editor** | When the workbook is open on the timekeeper's computer, or its modified time keeps changing, make the change in the spreadsheet's web editor through the browser instead of stopping, one cell at a time, checking each row after entry. |
+| **Weekly consolidation** | On the day the rules name, combine each matter's same-day rows into one (sum the hours, join the descriptions), proposing the merges first and making them only after the timekeeper agrees in the session ("Weekly Consolidation," below). |
+
+A firm with `billing.system: none` and a timekeeper with a master timesheet uses no lookup data and no template workbook. The rules file is the firm's own; Claude edits it only when the timekeeper gives a new standing instruction, dating the change.
+
 ## Two Operating Modes
 
 ### Mode 1: Timekeeper Writeup
@@ -60,7 +76,7 @@ First identify the user by the signed-in account email and read `_system/timeshe
 Identify from the user's request:
 - **Mode**: Timekeeper Writeup or Assistant Summary (default per the paragraph above)
 - **Attorney**: Who is the timekeeper? Match against the People tab of the Google Sheet (fetched in Step 4).
-- **Date range**: What period to cover? Default to "today" for Timekeeper Writeup, or ask if not specified for Assistant Summary
+- **Date range**: What period to cover? Default to "today" for Timekeeper Writeup (or, when the timekeeper's rules say so, everything since the last run through the end of yesterday), or ask if not specified for Assistant Summary
 - **Continuation check**: Before gathering data, check the tracking log (see Step 6) to determine what period was last covered for this attorney. Alert the user if there's overlap or a gap. Start from where the last run ended unless the user specifies otherwise.
 
 ### Step 1.5: Posting-Gap Check
@@ -94,13 +110,13 @@ Run this before gathering any data.
 ### Step 2: Gather Raw Data
 
 **For Timekeeper Writeup:**
-- Use the Microsoft 365 connector to search the user's Outlook sent and received emails for the date range
+- Use the Microsoft 365 connector to search the user's Outlook sent and received emails for the date range (or, when the profile sets `email_access: web`, read the message lists in Outlook on the web through the browser: protocols §11, "Calendar and email on the web")
 - Pull the user's calendar events for the date range with the calendar connector for `calendar_provider` in the user's profile (or `calendars.provider` in firm settings): Google Calendar, or Microsoft 365 for Outlook (protocols §11, "Calendar Tools by Provider")
 - Sweep the share for the period's work product. This is the highest-priority data source — it is what shows drafting and research that never generated an email. Run, against the connected BartleBot folder:
   `find "$R" -newermt "<start date> 00:00" -not -newermt "<end date +1> 00:00" -type f \( -name "*.md" -o -name "*.docx" -o -name "*.pdf" -o -name "*.xlsx" \) -printf '%TY-%Tm-%Td %TH:%TM  %p\n' | sort`
   Read any work-product or draft file the sweep returns that bears on the period, and log the case/matter, the write time and the nature of the work before turning to email. Exclude `_system/` maintenance writes, `_references/timesheets/` (this skill's own output) and plugin-build artifacts per the standing not-billed convention.
 - Check task completions for the period as a second artifact proxy, per `tasks.app` in `_system/firm-settings.md`. Todoist: `find-activity` with `objectType: "task"`, `eventType: "completed"`, the timekeeper's `initiatorId` from `user-info`, and `dateFrom`/`dateTo` set to the period. Task List: query `tasks` (task-list skill) for `status` done with `completed_at` in the period; the page does not record who checked a task off, so attribute it only where `assignee` is the timekeeper or other sources confirm the work. `none`: skip. A completed per-case task with no file write and no email is work the sweep would otherwise miss.
-- There is no tool in this environment that reads prior Cowork session transcripts. Do not attempt one, and do not emit a per-run flag about their absence — see the standing caveat in Step 6.
+- **Chats with Claude.** When the timekeeper's rules make chats a source and the past-chats tools are available, review the period's chats as the rules say ("Timekeeper Rules and Master Timesheets"), and name the chats reviewed in the tracking log's Sources line. Otherwise do not look for earlier sessions, and do not emit a per-run flag about their absence — see the standing caveat in Step 6.
 
 **For Assistant Summary:**
 - Use the Microsoft 365 connector to search the attorney's copy mailbox named in `_system/timesheet-assistants.md` → Inbox
@@ -174,6 +190,8 @@ When in doubt, ask: "Would this description help an opposing party or a fee obje
 - "Correspond with potential class member re: case status and participation."
 
 ### Step 5: Read lookup data, build the template, fill in the entries
+
+**Master timesheet.** When the timekeeper's rules name a master timesheet, skip this step's template workbook: insert the supported entries into the master timesheet as the rules say (duplicate check first), give the received-only entries as a separate table, and go to Step 6.
 
 ⚠️ CRITICAL — TEMPLATE-COPY WORKFLOW. The structural skeleton lives at `_system/templates/timesheet-template.xlsx` — a four-sheet workbook with Lookup Reference populated from the firm's lookup spreadsheet (via the sync workflow into the local lookup file). On each timesheet run, the skill refreshes the template only if the underlying JSON has changed, then copies the template to the working file and fills in entries. Do NOT inspect prior timesheet files in `_references/timesheets/` for structural cues — older files there may have been generated under earlier broken versions of this skill. The canonical template and the build script are the only sources of truth for structure.
 
@@ -259,6 +277,15 @@ In Timekeeper Writeup mode, `submitted_by` and `timekeeper` are the same person.
    Do NOT state in the run summary that the file was not posted, and do not remind the reviewer to submit it. This is the standing process and needs no restatement.
 6. Update the tracking log (see below).
 
+### Weekly Consolidation
+
+Triggers: "consolidate my timesheet," "combine same-day entries," or the "Weekly time consolidation" scheduled task. Only for a timekeeper whose rules name a master timesheet and a consolidation rule.
+
+1. **Window.** From the last "Consolidated through" line in the tracking log to the end of yesterday.
+2. **Work out the merges, reading only.** Group each matter's rows by day. Bracket-labeled entries the rules keep separate stay separate. For each group, the combined row has the summed hours (Claude's column is the sum of that column; the timekeeper's own hours column is the sum of their values, where a row with none adds its Claude hours) and the descriptions joined in time order.
+3. **Ask and stop.** Report each proposed merge (date, matter, rows, combined hours, combined description), anything flagged instead of merged and why, and a daily-total check, and ask the timekeeper to reply in the session. Log "Consolidation proposed, awaiting <Initials>." Do not write the workbook. With nothing to merge, log "Consolidated through: <date>" with "no merges" and end quietly.
+4. **When the timekeeper agrees,** re-read the rows (they may have changed), make the merges as the rules' write method says (the web editor when the file is open), never typing in formula columns, then log "Consolidated through: <date>" and report the totals check.
+
 ### Tracking Log for Deduplication
 
 Maintain a tracking log at `_references/timesheets/tracking-log.md` (or create it if it doesn't exist). After each successful run, append an entry:
@@ -289,6 +316,7 @@ Read these files when the skill triggers:
 - **`_system/templates/timesheet-template.xlsx`** — Canonical empty timesheet workbook. Refreshed from cm-lookup-data.json by `build-template.py` when stale; copied to the working file at the start of each timesheet run.
 - **`references/build-template.py`** — Python script that refreshes `_system/templates/timesheet-template.xlsx` from cm-lookup-data.json. Invoked at the start of Step 5; self-skips when the template is already up to date.
 - **`_references/timesheets/tracking-log.md`** — Append-only log of past runs. Created automatically on first run if it doesn't exist.
+- **`_system/timesheet-rules-<Initials>.md`** — A timekeeper's standing rules, read first when it exists (template: **`references/timekeeper-rules-template.md`**).
 
 The single source of truth for lookup data is the firm's lookup spreadsheet, which `/bartlebot:open-case` and any manual edits write into. The sync workflow copies it to the lookup file; this skill never fetches it over the network.
 
