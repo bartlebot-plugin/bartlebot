@@ -2,6 +2,21 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v2.14.0 — 2026-12-04
+
+Merges a user firm's local build of v2.12.0 with v2.13.0.
+
+- **Morning run, merged.** The report follows the user firm's format: Today, Deadlines, Action items, Case updates, Check, each item once. Two optional parts run only for a user who names daily cases in their profile (`daily_cases`): a daily calendar audit of those cases, and, when the firm settings name a document system (`dms.search_url`), a pass that finds new filings there. New profile keys `daily_cases` and `downloads_folder`; new firm settings `dms.name` and `dms.search_url`. Special modes for a document-system rerun and for changing the daily list.
+- **Case-file updates: one setting, three levels.** `case_file_updates` in the user's profile replaces v2.13.0's `morning_run_apply_case_files`. `queue` (the default): no case file changes without approval. `routine`: the morning run applies routine additions for the cases the user acts for. `direct`: it writes every non-duplicate update without review, email finds included, and applies waiting queue items. Calendar entries and tasks are only ever proposed.
+- **New skill: catch-up-check.** Starts any scheduled task listed in `_system/scheduled-task-prompts/README.md` that missed its time while the computer was off, and reruns a skipped document pass. Replaces v2.13.0's setup paragraph.
+- **Calendar and email on the web.** Profile settings `calendar_access` and `email_access` (and firm `calendars.access`) let the skills work in Outlook on the web, Google Calendar, or Gmail through Claude in Chrome when no connector is connected: read only what the page shows, create calendar entries only after confirmation and never with attendees, and never type a password (protocols template §11). A firm may record its own calendar title separator and deadline marker in §11.
+- **Timesheets: timekeeper rules.** A timekeeper's `_system/timesheet-rules-<Initials>.md` (template `references/timekeeper-rules-template.md`) is read first and controls: everything since the last run, chats with Claude as a source, a master timesheet with Claude's hours in their own column, a duplicate check, no narratives about internal communications, the spreadsheet's web editor, and a Weekly Consolidation that merges same-day entries after approval.
+- **Case work.** The case-analysis skill updates a case's files after the user has Claude look into an issue in that case, and checks the case files, the document system, and email before asking the user a case fact; setup's CLAUDE.md template gains a CASE WORK section.
+- **Fee agreements.** A fill guide beside a firm's own template controls its placeholders.
+- **Word conversion fixes.** The space after a footnote marker is kept. A letter, fax, or memo template that lacks a body or list style no longer gets the pleading's exactly-24 pt spacing (conventions §48). The last body paragraph is kept with the signature block (conventions §47).
+- **Firm builds.** The protocols template says how a firm that builds its own copy numbers it (`2.14.0-local.1`) and merges a new release.
+- Not taken from the user firm's build: double spacing as the default for papers without line numbers and the respaced templates (use `word.court_line_spacing` and the firm's own templates), and the memo template's privilege legend (a firm's own `Memorandum.dotx`).
+
 ## v2.13.0 — 2026-12-04
 
 - **One morning run.** A new morning-run skill replaces separate scheduled tasks for the daily brief and the email scan. One run checks the calendar and deadlines against the case files, lists documents waiting in the inbox, reads the tasks due, and scans email last; one report, organized by topic, lists each item once. Setup offers it in place of the two tasks, which a user turns off after creating it. The daily-brief and email-scan skills remain for use by hand.

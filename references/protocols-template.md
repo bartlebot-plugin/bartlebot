@@ -327,7 +327,7 @@ The firm's calendar provider is `calendars.provider` in `_system/firm-settings.m
 
 ### Case Nicknames
 
-Every calendar event title begins with a **one-word case nickname** followed by a space, a dash, a space, making it easy to search the calendar for all events in a case.
+Every calendar event title begins with a **one-word case nickname** followed by a space, a dash, a space, making it easy to search the calendar for all events in a case. A firm whose calendar already uses another separator (a space, a vertical bar, a space) or a marker word for deadlines (for example, descriptions that start with "DDLN") records its own format here, and every skill follows it; where titles vary, search by the nickname alone.
 
 | Case Short Name | Calendar Nickname |
 |-----------------|-------------------|
@@ -432,6 +432,16 @@ Resolve each tool's exact name from the live tool list; never copy a connector i
 
 **Google date shape.** The Google Calendar connector returns all-day event dates as full ISO strings at UTC midnight (`start: { date: "2026-04-27T00:00:00Z" }`), not the plain `YYYY-MM-DD` form of the native API. Parsing that value with `new Date(...)` renders the **previous calendar day** anywhere west of UTC. In any code that consumes these events (the Case Dashboard included), detect `start.date`, extract the `YYYY-MM-DD` portion, and construct the date in local time. Timed events arrive on `start.dateTime` with an offset and are unaffected.
 
+**Calendar and email on the web (no connector).** A user whose profile sets `calendar_access: web` or `email_access: web` has no working connector for that service (`calendars.access: web` in firm settings makes the web the default for every profile that does not say otherwise). Claude then works in the service's web page (Outlook on the web, Google Calendar, or Gmail) through Claude in Chrome, in a tab of its own:
+
+- **Read only what the page shows.** Take each event's title, date, all-day or start and end time, and organizer, or each message's sender, subject, time, and preview, from the page's accessible labels. Never call the service's internal APIs, and never read, copy, or reuse sign-in tokens, cookies, or request headers.
+- **Search** can fail in a web calendar. Read the week view instead, moving week by week, and keep the events whose titles start with a case nickname.
+- **Create, update, delete** only after the user confirms the protocols table, in the web event form, one event at a time. Never add attendees or send an invitation, a reply, or a "propose new time." The web form allows all-day events and reminders, so the connector's 15-minute-event rule above does not apply: deadlines are all-day events in the firm's title format.
+- **Invitations from others** cannot be changed by an attendee. When one needs a change, tell the user and suggest asking the organizer; never edit the attendee's copy.
+- **Email** is read, never changed: the message list first, a message opened only when the list does not show what is needed, an opened unread message marked unread again, and never a link or an attachment opened. Single-key shortcuts may be on: click into a field and confirm it has focus before typing, and discard any compose window that opens by accident.
+- **Sign-ins.** Click through sign-in steps that need no password (an account picker, "Continue" on a single-sign-on page, "Stay signed in?"). Never type or submit a password, a code, or a CAPTCHA; stop, skip that source, and tell the user.
+- If the browser or the service cannot be reached, say so and work from the case files. Never guess a calendar date.
+
 ### The Calendar Is the System of Record for Dates
 
 The user works from the calendar (Google or Outlook) directly, including when not working in Cowork, adding, moving, and annotating entries there. The calendar is therefore the authoritative record of **dates, times, and settings** — hearing dates, filing deadlines, continuances, and vacaturs — and it is frequently ahead of the case-analysis files.
@@ -450,7 +460,7 @@ The user works from the calendar (Google or Outlook) directly, including when no
 
 ### Weekly Calendar Audit
 
-The weekly dashboard refresh audits the calendar against the case files. Modification-time scanning alone is not sufficient — it misses cases whose calendar entries have moved while their files sat untouched.
+The weekly dashboard refresh audits the calendar against the case files; a user who takes the morning run (morning-run skill) also gets the audit every morning for their daily cases. Modification-time scanning alone is not sufficient — it misses cases whose calendar entries have moved while their files sat untouched.
 
 Every weekly pass must:
 
@@ -541,7 +551,7 @@ Plugin changes are queued in `_system/plugin-builds/pending-plugin-edits.md` (th
 
 ### Before building
 
-1. Read the installed `plugin.json` version from the active plugin directory and bump from that number, never from memory. Confirm work from other sessions is present in the source before building on it.
+1. Read the installed `plugin.json` version from the active plugin directory and bump from that number, never from memory. Confirm work from other sessions is present in the source before building on it. A firm build of an upstream release takes that release's number with a `-local.N` suffix (2.12.0-local.1, then 2.12.0-local.2), so it never collides with the plugin author's numbers. Keep each upstream release the firm merged in `_system/plugin-builds/upstream/`: the next merge is three-way, from that release (the base) to the firm's build and to the new release. Firm Word-convention sections are numbered from §101 for the same reason.
 2. Build from the installed plugin files or the most recent verified archive in `_system/plugin-builds/`. Never source skill files from the standalone `.claude/skills` copies — they lag the plugin.
 3. Compare every file's size in the new source against the same file in the two most recent archived builds. Any file smaller than a prior version must be explained by an intended change; otherwise the source has inherited a clip or a stale copy. Reconstruct from the prior fuller version before building.
 

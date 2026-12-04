@@ -455,18 +455,25 @@ invoke them by name. The major ones:
 - **daily-brief** — a short morning brief in chat for the cases you follow: today's
   events, deadlines in the next week, tasks due, and emails that need action. Writes
   nothing.
-- **morning-run** — one scheduled run and one report in place of separate daily brief and
-  email scan tasks. It checks the calendar and deadlines against the case files, lists
-  documents waiting, reads the tasks due, and scans email last; each item appears once.
-  It changes nothing without approval. You can let it apply routine case-file updates
-  for the cases you manage (`morning_run_apply_case_files: true` in your profile);
-  calendar entries and tasks always wait for you. Setup can schedule it.
+- **morning-run** — one scheduled run and one report in place of separate daily brief,
+  email scan, and daily case-file update tasks. It checks the calendar and deadlines
+  against the case files, lists documents waiting, scans email last, and reads your
+  tasks; the report is organized by topic and each item appears once. For cases you
+  name as daily cases it also audits the calendar every morning and, if the firm
+  settings name a document system, pulls new filings from it. It changes no case file
+  without approval unless you set `case_file_updates` in your profile to `routine` or
+  `direct`; calendar entries and tasks always wait for you. Setup can schedule it.
+- **catch-up-check** — starts any scheduled task your computer missed while it was off
+  or asleep, from the table in `_system/scheduled-task-prompts/README.md`. Setup can
+  schedule it a few times a day.
 - **task-list** — the built-in Task List for firms that chose it instead of Todoist: the
   case tasks live in the Case Dashboard's own database. Other skills add, find,
   complete, and delete tasks there; you add, edit, check off, and reschedule them on
   the dashboard, with arrows to hide or show subtasks.
 - **timesheets** — draft time entries from email, calendar, and daily
-  activity, your own or (for a listed assistant) an attorney's (see Section 10).
+  activity, your own or (for a listed assistant) an attorney's (see Section 10). A
+  timekeeper's rules file can cover everything since the last run, read your chats
+  with Claude, write to your own timesheet, and combine same-day entries each week.
 
 ---
 

@@ -34,9 +34,13 @@ practice:
 calendars:
   provider: google                      # google | outlook (setup asks; protocols §11 "Calendar Tools by Provider")
   time_zone: "{verify}"                 # IANA name, e.g. America/Chicago; Outlook event times use it
+  access: connector                     # connector | web. web: no calendar connector; Claude works in the calendar's web page through Claude in Chrome (protocols §11, "Calendar and email on the web"); a user's profile can override it
   deadlines_calendar: "{verify}"        # calendar ID for court deadlines (Google calendar ID, or the Outlook calendar's id)
   deadlines_calendar_name: "{verify}"   # its display name (Outlook searches calendars by name)
   firm_calendar: "{verify}"             # calendar ID for firm events (optional)
+dms:
+  name: ""                              # the firm's document management system, if any (e.g. NetDocuments, iManage, SharePoint); empty: none
+  search_url: ""                        # browser address that lists one matter's documents, newest first, with {matter} for the matter number; empty: the morning run skips its document pass
 tasks:
   app: todoist                          # todoist | tasklist | none (setup asks)
   page_url: ""                          # tasklist: the Case Dashboard URL (setup writes it)
