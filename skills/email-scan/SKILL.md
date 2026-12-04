@@ -1,6 +1,6 @@
 ---
 name: email-scan
-description: Scan the user's recent email for case information — court filing notices, new deadlines and hearing settings, correspondence with opposing counsel, discovery served or produced — and turn each find into a suggestion in that case's queue, citing the email. Proposes calendar entries and tasks and creates them only after the user approves them in the session, the way process-inbox does; with no answer, or in a scheduled run, it creates nothing. Never edits case files. MANDATORY TRIGGERS — email scan, scan my email, check my email for case updates, scan the Action folder, anything in my email for the cases. Also the prompt for the optional "Email scan" scheduled task that setup offers.
+description: Scan the user's recent email for case information — court filing notices, new deadlines and hearing settings, correspondence with opposing counsel, discovery served or produced — and turn each find into a suggestion in that case's queue, citing the email. Proposes calendar entries and tasks and creates them only after the user approves them in the session, the way process-inbox does; with no answer, or in a scheduled run, it creates nothing. Never edits case files. MANDATORY TRIGGERS — email scan, scan my email, check my email for case updates, scan the Action folder, anything in my email for the cases. The morning-run skill follows these steps in the scheduled morning run.
 ---
 
 # Email Scan

@@ -110,9 +110,10 @@ def postprocess(text):
 
 def smart_quotes(text):
     """Convert straight quotes to curly (smart) quotes."""
-    text = re.sub(r'(^|(?<=[\s(\[{]))"', '“', text)
+    # An opening mark follows a space, an opening bracket, or a dash.
+    text = re.sub(r'(^|(?<=[\s(\[{—–]))"', '“', text)
     text = text.replace('"', '”')
-    text = re.sub(r"(^|(?<=[\s(\[{]))'", '‘', text)
+    text = re.sub(r"(^|(?<=[\s(\[{—–]))'", '‘', text)
     text = text.replace("'", '’')
     # Section signs and pilcrows are followed by a non-breaking space so a
     # line break never separates the sign from its number (conventions §22,
@@ -388,6 +389,18 @@ def _split_table_row(line):
     return [c.strip() for c in s.split('|')]
 
 
+class _Item(str):
+    """List-item text that remembers the number or letter typed in the
+    markdown, so a list that starts again at 1 or a. restarts in Word."""
+    num = None
+
+
+def _item(text, num):
+    item = _Item(text)
+    item.num = num
+    return item
+
+
 def classify_lines(text, strip_outline_numbers=True, outline=False):
     """Split text into lines and classify each as a (style, content) pair."""
     lines = text.split('\n')
@@ -466,17 +479,18 @@ def classify_lines(text, strip_outline_numbers=True, outline=False):
         # Numbered List elsewhere (resolved in build_docx). "1)" is always a
         # Numbered List -- the escape for a short list inside a brief
         # (11/3/2026).
-        nm = re.match(r'^\d{1,3}([\.\)])\s+(.*)', stripped)
+        nm = re.match(r'^(\d{1,3})([\.\)])\s+(.*)', stripped)
         if nm:
-            kind = 'Numbered Item' if nm.group(1) == '.' else 'Numbered List'
-            result.append((kind, nm.group(2).strip()))
+            kind = 'Numbered Item' if nm.group(2) == '.' else 'Numbered List'
+            result.append((kind, _item(nm.group(3).strip(), int(nm.group(1)))))
             i += 1
             continue
 
         # --- Lettered lists ---
-        lm = re.match(r'^[a-zA-Z][\.\)]\s+(.*)', stripped)
+        lm = re.match(r'^([a-zA-Z])[\.\)]\s+(.*)', stripped)
         if lm:
-            result.append(('ABC List', lm.group(1).strip()))
+            result.append(('ABC List', _item(lm.group(2).strip(),
+                                             ord(lm.group(1).lower()) - 96)))
             i += 1
             continue
 
@@ -503,7 +517,31 @@ def parse_inline(content):
     runs = []
     for token in tokens:
         _extract_runs(token, runs, bold=False, italic=False)
-    return runs
+    return _fix_cross_run_quotes(runs)
+
+
+# What may come before an opening quotation mark.
+_OPEN_QUOTE_CONTEXT = set(' \t\n\u00a0([{\u2018\u201c\u2014\u2013/-')
+
+
+def _fix_cross_run_quotes(runs):
+    """Pair a quotation mark that begins a run by what precedes it in the
+    line, not by the run boundary. Each run is smart-quoted alone, so a mark
+    that follows an italic or bold span ("*Smith*'s", "*clear*\"") began its
+    run and came out as an opening mark. After a word it is a closing mark
+    or an apostrophe (12/4/2026)."""
+    out = []
+    tail = ''
+    for text, bold, italic in runs:
+        if text and tail and tail not in _OPEN_QUOTE_CONTEXT:
+            if text[0] == '\u2018':
+                text = '\u2019' + text[1:]
+            elif text[0] == '\u201c':
+                text = '\u201d' + text[1:]
+        out.append((text, bold, italic))
+        if text:
+            tail = text[-1]
+    return out
 
 
 def _extract_runs(node, runs, bold, italic):
@@ -802,6 +840,217 @@ def ensure_styles(doc, fonts_only=False, keep_fonts=False):
 
 
 # ---------------------------------------------------------------------------
+# Lists: every list style has a list definition, and a new list restarts
+# ---------------------------------------------------------------------------
+
+_LIST_FORMATS = {
+    'Bulleted List': ('bullet', '\u2022'),
+    'Numbered List': ('decimal', '%1.'),
+    'ABC List': ('lowerLetter', '%1.'),
+}
+_RESTARTING_LISTS = ('Numbered List', 'ABC List')
+
+
+def _style_numpr(style):
+    """(has_numbering, numId, ilvl) for a paragraph style, looking through
+    its base styles. numId is None when numbering is present but carries no
+    usable id (linked through the list definition, or switched off)."""
+    s = style
+    while s is not None:
+        pPr = s.element.find(qn('w:pPr'))
+        numPr = pPr.find(qn('w:numPr')) if pPr is not None else None
+        if numPr is not None:
+            nid = numPr.find(qn('w:numId'))
+            lvl = numPr.find(qn('w:ilvl'))
+            ilvl = int(lvl.get(qn('w:val'))) if lvl is not None else 0
+            val = nid.get(qn('w:val')) if nid is not None else None
+            if val == '0':
+                return (False, None, ilvl)
+            return (True, int(val) if val is not None else None, ilvl)
+        s = s.base_style
+    return (False, None, 0)
+
+
+def _numbering_root(doc):
+    """The document's numbering part, created when the reference has none
+    (a template with no lists carries no numbering.xml)."""
+    try:
+        return doc.part.numbering_part.element
+    except (NotImplementedError, KeyError):
+        from docx.opc.constants import RELATIONSHIP_TYPE as RT
+        from docx.opc.packuri import PackURI
+        from docx.oxml import parse_xml
+        from docx.parts.numbering import NumberingPart
+        xml = ('<w:numbering xmlns:w="http://schemas.openxmlformats.org/'
+               'wordprocessingml/2006/main"/>')
+        part = NumberingPart(
+            PackURI('/word/numbering.xml'),
+            'application/vnd.openxmlformats-officedocument.'
+            'wordprocessingml.numbering+xml',
+            parse_xml(xml), doc.part.package)
+        doc.part.relate_to(part, RT.NUMBERING)
+        return part.element
+
+
+def _next_numbering_id(root, tag, attr):
+    ids = [int(e.get(qn(attr))) for e in root.findall(qn(tag))
+           if e.get(qn(attr)) is not None]
+    return max(ids, default=0) + 1
+
+
+def _append_num(root, abstract_id, restart_ilvl=None):
+    """Add a w:num for an abstract list; with restart_ilvl, one that starts
+    that level again at 1. Returns the new numId."""
+    num_id = _next_numbering_id(root, 'w:num', 'w:numId')
+    num = OxmlElement('w:num')
+    num.set(qn('w:numId'), str(num_id))
+    a = OxmlElement('w:abstractNumId')
+    a.set(qn('w:val'), str(abstract_id))
+    num.append(a)
+    if restart_ilvl is not None:
+        ov = OxmlElement('w:lvlOverride')
+        ov.set(qn('w:ilvl'), str(restart_ilvl))
+        so = OxmlElement('w:startOverride')
+        so.set(qn('w:val'), '1')
+        ov.append(so)
+        num.append(ov)
+    cleanup = root.find(qn('w:numIdMacAtCleanup'))
+    if cleanup is not None:
+        cleanup.addprevious(num)
+    else:
+        root.append(num)
+    return num_id
+
+
+def ensure_list_numbering(doc):
+    """Give Bulleted List, Numbered List, and ABC List a list definition when
+    the reference's style has none, so bullets, numbers, and letters print.
+    A style that already has numbering is left as the template defines it
+    (12/4/2026)."""
+    added = []
+    root = None
+    for name, (fmt, text) in _LIST_FORMATS.items():
+        try:
+            style = doc.styles[name]
+        except KeyError:
+            continue
+        if _style_numpr(style)[0]:
+            continue
+        if root is None:
+            root = _numbering_root(doc)
+        pf = style.paragraph_format
+        left = int(pf.left_indent.twips) if pf.left_indent is not None else 1080
+        hang = 360
+        if pf.first_line_indent is not None and pf.first_line_indent < 0:
+            hang = int(-pf.first_line_indent.twips)
+        abs_id = _next_numbering_id(root, 'w:abstractNum', 'w:abstractNumId')
+        absn = OxmlElement('w:abstractNum')
+        absn.set(qn('w:abstractNumId'), str(abs_id))
+        mlt = OxmlElement('w:multiLevelType')
+        mlt.set(qn('w:val'), 'singleLevel')
+        absn.append(mlt)
+        lvl = OxmlElement('w:lvl')
+        lvl.set(qn('w:ilvl'), '0')
+        for tag, val in (('w:start', '1'), ('w:numFmt', fmt),
+                         ('w:lvlText', text), ('w:lvlJc', 'left')):
+            el = OxmlElement(tag)
+            el.set(qn('w:val'), val)
+            lvl.append(el)
+        lpPr = OxmlElement('w:pPr')
+        ind = OxmlElement('w:ind')
+        ind.set(qn('w:left'), str(left))
+        ind.set(qn('w:hanging'), str(hang))
+        lpPr.append(ind)
+        lvl.append(lpPr)
+        absn.append(lvl)
+        first_num = root.find(qn('w:num'))
+        if first_num is not None:
+            first_num.addprevious(absn)
+        else:
+            cleanup = root.find(qn('w:numIdMacAtCleanup'))
+            if cleanup is not None:
+                cleanup.addprevious(absn)
+            else:
+                root.append(absn)
+        num_id = _append_num(root, abs_id)
+        numPr = style.element.get_or_add_pPr().get_or_add_numPr()
+        numPr.get_or_add_ilvl().val = 0
+        numPr.get_or_add_numId().val = num_id
+        added.append(name)
+    if added:
+        print("List definitions added (the reference's style had none): "
+              + ", ".join(added))
+    return added
+
+
+def _restart_list(doc, style_name):
+    """A numbering instance that starts style_name's list again at 1 (or a.).
+    Returns (numId, ilvl), or None when the style has no usable numbering."""
+    try:
+        style = doc.styles[style_name]
+    except KeyError:
+        return None
+    has, num_id, ilvl = _style_numpr(style)
+    if not has or num_id is None:
+        return None
+    root = _numbering_root(doc)
+    abstract = None
+    for num in root.findall(qn('w:num')):
+        if num.get(qn('w:numId')) == str(num_id):
+            a = num.find(qn('w:abstractNumId'))
+            abstract = a.get(qn('w:val')) if a is not None else None
+            break
+    if abstract is None:
+        return None
+    return (_append_num(root, abstract, restart_ilvl=ilvl), ilvl)
+
+
+def _set_paragraph_list(para, num_id, ilvl):
+    numPr = para._p.get_or_add_pPr().get_or_add_numPr()
+    numPr.get_or_add_ilvl().val = ilvl
+    numPr.get_or_add_numId().val = num_id
+
+
+# ---------------------------------------------------------------------------
+# Court-paper line spacing: a firm setting (word.court_line_spacing)
+# ---------------------------------------------------------------------------
+
+_LINED_NAME_RE = re.compile(r'^(CA|CAND|CACD)[ _-]|[ _-](CAND|CACD)\b', re.I)
+
+
+def _is_lined_reference(doc, reference_path):
+    """Line-numbered pleading paper (California). Its text must stay at
+    exactly 24 pt so each line sits beside its number."""
+    if reference_path and _LINED_NAME_RE.search(os.path.basename(reference_path)):
+        return True
+    try:
+        for section in doc.sections:
+            for hdr in (section.header, section.first_page_header):
+                xml = hdr._element.xml
+                if re.search(r'>\s*27\s*<', xml) and re.search(r'>\s*28\s*<', xml):
+                    return True
+    except Exception:
+        pass
+    return False
+
+
+def _double_space_styles(doc):
+    """Turn every paragraph style set to exactly 24 pt into Word's "Double"
+    (line 480, rule auto). Styles at other spacings are left alone."""
+    n = 0
+    for st in doc.styles.element.findall(qn('w:style')):
+        if st.get(qn('w:type')) != 'paragraph':
+            continue
+        pPr = st.find(qn('w:pPr'))
+        sp = pPr.find(qn('w:spacing')) if pPr is not None else None
+        if sp is not None and sp.get(qn('w:line')) == '480' \
+                and sp.get(qn('w:lineRule')) == 'exact':
+            sp.set(qn('w:lineRule'), 'auto')
+            n += 1
+    return n
+
+
+# ---------------------------------------------------------------------------
 # Signature lines: exact 15 pt, underlined tab to a fixed stop (never underscores)
 # ---------------------------------------------------------------------------
 
@@ -943,9 +1192,25 @@ def fill_placeholders(docx_path, fills):
             data = zin.read(item.filename)
             if re.match(r'word/(document|header\d*|footer\d*)\.xml$', item.filename):
                 root = etree.fromstring(data)
-                for p in root.iter(f'{{{_W}}}p'):
+                for p in list(root.iter(f'{{{_W}}}p')):
                     ts = list(p.iter(f'{{{_W}}}t'))
                     if not ts:
+                        continue
+                    # No one gets a copy: --fill "{cc}=" removes the cc: line
+                    # instead of leaving an empty label (conventions §44).
+                    whole = ''.join(t.text or '' for t in ts)
+                    gone = [k for k, v in fills.items()
+                            if v == '' and k.lower() == '{cc}' and k in whole]
+                    if gone:
+                        parent = p.getparent()
+                        if parent is not None and not (
+                                parent.tag == f'{{{_W}}}tc'
+                                and len(parent.findall(f'{{{_W}}}p')) == 1):
+                            parent.remove(p)
+                        else:
+                            for t in ts:
+                                t.text = ''
+                        counts[gone[0]] += 1
                         continue
                     for key, val in fills.items():
                         # single-run hits
@@ -1808,7 +2073,7 @@ def _add_runs_with_fns(para, content):
 
 def build_docx(classified, output_path, reference_path=None, footnotes_dict=None,
                single_section=False, cover_page=False, correspondence=None,
-               outline=False, memo=None):
+               outline=False, memo=None, court_spacing='exact'):
     """Build a Word document from classified lines.
 
     outline: a deposition outline (Depo Outline.dotx). The reference's styles,
@@ -1892,8 +2157,28 @@ def build_docx(classified, output_path, reference_path=None, footnotes_dict=None
     if not outline and not correspondence:
         classified = apply_title_and_caption_logic(classified)
 
+    # Court-paper line spacing is a firm setting (firm-settings.md,
+    # word.court_line_spacing; conventions §43): exact (default) keeps
+    # the house spacing below; double sets every exactly-24-pt style to Word's
+    # "Double" on papers without line numbers; template leaves the paragraph
+    # spacing of the firm's own court templates as found.
+    court_doc = not outline and not correspondence and not memo
     if not outline:
-        ensure_styles(doc, fonts_only=correspondence, keep_fonts=bool(memo))
+        keep_template = court_doc and court_spacing == 'template'
+        ensure_styles(doc, fonts_only=bool(correspondence) or keep_template,
+                      keep_fonts=bool(memo))
+        if keep_template:
+            print("Court spacing: template (the reference's own paragraph "
+                  "spacing kept; fonts swept).")
+        elif court_doc and court_spacing == 'double':
+            if _is_lined_reference(doc, reference_path):
+                print("Court spacing: double is not applied to line-numbered "
+                      "pleading paper; exactly 24 pt kept.")
+            else:
+                n = _double_space_styles(doc)
+                print(f'Court spacing: double ({n} style(s) changed from '
+                      'exactly 24 pt to Word "Double").')
+        ensure_list_numbering(doc)
     if not outline and not correspondence and not _template_has_page_numbers(doc):
         apply_footer_page_numbers(doc)
 
@@ -1915,6 +2200,8 @@ def build_docx(classified, output_path, reference_path=None, footnotes_dict=None
 
     prev_was_blockquote = False
     prev_was_table = False
+    list_prev = None       # style of the list block in progress
+    list_nums = {}         # style -> (numId, ilvl) of its current list
     missing_styles = set()
     first_el = None
     cover_break = prelim_break = memo_break = None
@@ -1938,7 +2225,9 @@ def build_docx(classified, output_path, reference_path=None, footnotes_dict=None
             table = build_table(doc, content)
             el = _place(table._tbl)
             prev_was_table = True
+            list_prev = None
         elif style_name == 'Signature Line':
+            list_prev = None
             para = add_signature_line(doc, content)
             if prev_was_table:
                 _space_before_after_table(para)
@@ -1965,6 +2254,22 @@ def build_docx(classified, output_path, reference_path=None, footnotes_dict=None
                 prev_was_table = False
             _add_runs_with_fns(para, content)
             el = _place(para._p)
+
+            # A numbered or lettered list that starts again at 1 or a. gets
+            # its own numbering instance, so Word restarts it instead of
+            # continuing the list before it. A list resumed at a later number
+            # (after a block quote or table) continues. Numbered Paragraph
+            # numbers continuously and is never restarted (12/4/2026).
+            if actual_style in _RESTARTING_LISTS and not outline:
+                typed = getattr(content, 'num', None)
+                if list_prev != actual_style or typed == 1:
+                    if typed in (None, 1):
+                        list_nums[actual_style] = _restart_list(doc, actual_style)
+                if list_nums.get(actual_style):
+                    _set_paragraph_list(para, *list_nums[actual_style])
+                list_prev = actual_style
+            else:
+                list_prev = None
 
             if style_name in ('Title', 'Heading 1') and memo_break is None \
                     and _MEMORANDUM_TITLE_RE.match(content or ''):
@@ -2103,7 +2408,8 @@ def apply_shell_properties(output_path, case_no=None, title=None):
 def convert(input_path, output_path, reference_path=None,
             strip_outline_numbers=True, case_no=None, title=None,
             fills=None, single_section=False, cover_page=False,
-            correspondence=None, outline=None, recipient=None):
+            correspondence=None, outline=None, recipient=None,
+            court_spacing='exact'):
     """Full conversion pipeline: read markdown, process, write docx."""
     if outline is None:
         outline = _is_outline_reference(reference_path)
@@ -2130,7 +2436,8 @@ def convert(input_path, output_path, reference_path=None,
     build_docx(classified, output_path, reference_path,
                footnotes_dict=footnotes_dict if footnotes_dict else None,
                single_section=single_section, cover_page=cover_page,
-               correspondence=correspondence, outline=outline, memo=memo)
+               correspondence=correspondence, outline=outline, memo=memo,
+               court_spacing=court_spacing)
 
     # Shell properties: set Subject/Title and refuse to leave a bound control
     # pointing at an empty or bracketed property.
@@ -2229,6 +2536,15 @@ def main():
                              'control and the core Category property with the '
                              'addressee, e.g. --recipient "Mr. James Reed" '
                              '(conventions §28).')
+    parser.add_argument('--court-spacing', default='exact',
+                        choices=('exact', 'double', 'template'),
+                        help='Court papers only; pass the firm setting '
+                             'word.court_line_spacing. exact (default): '
+                             'house spacing, text at exactly 24 pt. double: '
+                             'every exactly-24-pt style becomes Word "Double" '
+                             '(never on line-numbered pleading paper). '
+                             'template: keep the paragraph spacing of the '
+                             "firm's own template as found (conventions §43).")
     args = parser.parse_args()
 
     if not os.path.exists(args.input):
@@ -2250,6 +2566,7 @@ def main():
         fills=fills or None, single_section=args.single_section,
         cover_page=args.cover_page, correspondence=args.correspondence,
         outline=args.outline, recipient=args.recipient,
+        court_spacing=args.court_spacing,
     )
 
 

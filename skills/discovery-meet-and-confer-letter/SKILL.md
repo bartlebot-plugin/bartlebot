@@ -72,7 +72,7 @@ Follow the firm's pattern:
 6. **Privilege and confidentiality** — blanket privilege objections without a log (demand a log by the cure date); confidentiality and privacy objections answered by the protective order.
 7. **Issue sections** by subject, each naming the requests by number, stating the response accurately, explaining the deficiency with authority, and ending with the cure and the consequence: "Please [amend the response / state whether documents are being withheld / produce …] by [date]. If [Party] will not, [our client] will move to compel [the order sought]." Common sections: undefined terms; custody or control; relevant time period; specific subject-matter requests; interrogatories; ESI and production format.
 8. **Conclusion** — what the responding party must be prepared to discuss at the conference, the cure date, and the motion that follows if the issues are not resolved (to compel, to strike objections, and for sanctions where warranted); close with "I hope that this will not be necessary."
-9. Signature, `{Attorney Initials}/{Typist Initials}`, and `cc:` co-counsel.
+9. Signature, `{Attorney Initials}/{Typist Initials}`, and `cc:` co-counsel. Ask who gets a copy; if no one does, the letter carries no cc: line (conventions §44).
 
 ## Step 6: Drafting Rules
 

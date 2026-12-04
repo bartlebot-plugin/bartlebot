@@ -1,6 +1,6 @@
 ---
 name: daily-brief
-description: A short morning brief, delivered in chat, for the cases the user follows — today's meetings and hearings, deadlines in the next seven days, tasks due or overdue (Todoist or the task list), and high-priority emails that need a response or follow-up today. Reads only; it proposes nothing and writes nothing. MANDATORY TRIGGERS — daily brief, morning brief, my day, what's on today, what do I have today, today's deadlines, what's due, brief me. Also the prompt for the optional "Daily brief" scheduled task that setup offers.
+description: A short morning brief, delivered in chat, for the cases the user follows — today's meetings and hearings, deadlines in the next seven days, tasks due or overdue (Todoist or the task list), and high-priority emails that need a response or follow-up today. Reads only; it proposes nothing and writes nothing. MANDATORY TRIGGERS — daily brief, morning brief, my day, what's on today, what do I have today, today's deadlines, what's due, brief me. The morning-run skill follows these steps in the scheduled morning run.
 ---
 
 # Daily Brief

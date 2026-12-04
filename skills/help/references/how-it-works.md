@@ -49,8 +49,9 @@ A plain-language guide for new users. Commands are typed as `/bartlebot:<name>` 
 - Process the suggestion queues for the cases you manage — `/bartlebot:manage-cases`. Decide what it could not decide for you on the Decisions page, or say "review flagged items."
 - Have your recorded decisions carried out now — "apply my decisions."
 - Join a team, change the cases you follow or your role on each, or mark yourself away — `/bartlebot:setup`, or just say "I'm out until …" (the team-mode skill).
-- Get a morning brief in chat for the cases you follow — the daily-brief skill ("brief me"); setup can schedule it.
-- Scan your email for court notices, deadlines, and correspondence, turned into suggestions for the case manager to review — the email-scan skill ("scan my email"); setup can schedule it.
+- Get one morning report in place of separate daily tasks: calendar and deadlines checked against the case files, documents waiting, tasks due, and an email scan, with each item listed once — the morning-run skill ("run my morning update"); setup can schedule it. It changes nothing without approval unless you turn on routine case-file updates in your profile.
+- Get a morning brief in chat for the cases you follow — the daily-brief skill ("brief me").
+- Scan your email for court notices, deadlines, and correspondence, turned into suggestions for the case manager to review — the email-scan skill ("scan my email").
 
 **Improving the system**
 - Teach the plugin a correction or a better way of doing something — `/bartlebot:learn` at the end of a session. It changes your firm's own protocols and settings where that fixes the problem; where the plugin itself would have to change, it offers to draft an email with the suggestion to hello@bartlebot.com (a firm that maintains its own copy of the plugin queues the change for its next build instead).

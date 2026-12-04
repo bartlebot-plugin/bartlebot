@@ -52,6 +52,21 @@ python {SKILL_DIR}/scripts/md2docx.py input.md document.docx
 
 Replace `{SKILL_DIR}` with the path of **this plugin's** copy of the skill (the directory the skill invocation reports). Do not `find` for `md2docx.py` and take the first hit — stale standalone duplicates of this script have existed outside the plugin and produce wrong styles.
 
+**Court papers: pass the firm's line-spacing setting.** When the reference is a court template or case shell, read `word.court_line_spacing` in `_system/firm-settings.md` and pass it as `--court-spacing exact`, `--court-spacing double`, or `--court-spacing template` (conventions §43). With no key or no firm settings file, the value is `exact`, the script's default, and the flag can be left off.
+
+### Step 3A: Court papers — look at every page before delivering
+
+For a pleading, motion, brief, declaration, proposed order, discovery paper, or notice, check the layout by eye before delivering it (conventions §46). Convert the `.docx` to PDF (`soffice --headless --convert-to pdf --outdir <tmpdir> document.docx`), turn the pages into images (`pdftoppm -r 60 -png`) or read the PDF's pages directly, and look at every page. A long paper is still checked page by page, not sampled. Check:
+
+- **Headings:** none alone at the foot of a page; even space before and after; no typed number beside an automatic one.
+- **Signature blocks and certificates:** not split across pages; not alone on a page with no text above them; signature lines are rules, not underscores.
+- **Tables:** borders complete; the header row repeats on a second page; no row cut off; even space above and below.
+- **Lists:** bullets, numbers, and letters print; a new list starts at 1 or a.; numbered paragraphs run continuously.
+- **Stray spaces and marks:** no double spaces, empty paragraphs, literal asterisks or pound signs, or open `{…}` placeholders.
+- **Page breaks:** no blank page; no page holding only a line or two; each section starts where the template puts it.
+
+Fix what is wrong, in the `.docx` or in the markdown followed by a new conversion, and look again. Say in the reply that the pages were checked, and name anything that could not be fixed. LibreOffice cannot lay out the line-numbered California templates faithfully: for those, check what the rendering does show (lists, tables, stray marks, placeholders), check spacing and page breaks in the XML, and tell the user the layout was not checked on pleading paper and should be looked at in Word. If no PDF converter is available, say the page check was not run. A letter or memo longer than one page gets the same look.
+
 ### Step 4: Deliver the file
 
 Deliver the `.docx` with the session's file-delivery tool and, when a case folder is connected, save it beside its source in the case folder.
@@ -123,6 +138,8 @@ python {SKILL_DIR}/scripts/md2docx.py letter.md "2026-09-15_Client-Update.docx" 
 The letter date is not a `--fill`: the letterheads carry a bound "Publish Date" content control in the body and the continuation header (no `{Date}` token). After conversion, fill the control — custom XML `CoverPageProperties/PublishDate` plus the cached text of every "Publish Date" `w:sdt` in the document and header parts — exactly as conventions §24 describes, never by replacing the control with plain text. Then run the §24 finalization check: extract the text of every page, body and headers, and confirm one date appears throughout before delivering.
 
 Fill the continuation header's Recipient control with `--recipient "<addressee>"` (conventions §28): the script sets the core Category property and the cached text of every "Recipient" control and clears the placeholder state, keeping the control. Use the name on the first line of the addressee block (or a short collective name such as "Counsel of Record"). If a letterhead conversion runs without `--recipient`, the script warns that the control still reads `[Recipient]`. The §24 finalization check also confirms no `[Recipient]` remains.
+
+**Copies (cc:).** Before converting a letter or memo, ask who gets a copy, unless the user has said or the template names its copy recipients (a firm's own closing letter, for example). Fill the template's `{cc}` with the names: `--fill "{cc}=Jane Roe; John Smith"`. If no one gets a copy, pass an empty fill, `--fill "{cc}="`: the script removes the cc: line instead of leaving an empty label (conventions §44).
 
 Section titles in a letter or memo are `## ` headings, never bold body text — `**1. Title**` renders as literal asterisks in the frame, and Heading 2 in the letterheads is auto-numbered "1., 2., …" (see Firm Style Requirements § 5).
 
@@ -307,6 +324,8 @@ Every run, every paragraph, every style — Times New Roman, 12 point, black. Th
 
 Block Quote and list styles use the same 24 pt exact line spacing for consistency. Correspondence references (letterheads, fax, memo) keep their own Body Text, heading, and list definitions — the pleading spacing above is not applied to them.
 
+Exactly 24 pt is the default, not a rule for every firm. A firm sets `word.court_line_spacing` in its firm settings to `double` (every style at exactly 24 pt becomes Word's "Double," on papers without line numbers) or to `template` (the converter keeps the paragraph spacing of the firm's own court templates). Pass the setting with `--court-spacing` (Step 3; conventions §43).
+
 ### 4. Footer: centered page number
 
 A document generated without a reference, or from a reference whose footers carry no page number, gets a centered page number in the footer of each section. The script writes a `PAGE` field (so Word renders the actual page number, not a static "1"). Footer font is Times New Roman 12 pt black to match the body.
@@ -325,9 +344,13 @@ This applies even when mimicking the format of a prior draft. Some older client-
 
 ## Known Behaviors
 
-### Smart-quote pairing in `"**bold**"` 
+### Quotation marks beside bold and italic text
 
-The mistune parser processes bold spans before smart-quote inference can pair the surrounding quotes. For markdown like `"**Defined Term**"`, both quotes may render as left-double-quotes. The script handles common cases; if quote pairing looks off after conversion, post-process with a simple open/close-state walker over each paragraph's runs.
+Each bold or italic span is smart-quoted by itself, so a mark that began the text after a span once came out as an opening mark (`*Smith*'s`, `"*clear*"`, `"**Defined Term**"`). The script now pairs a mark that begins a run by the character before it in the line (12/4/2026). If a quotation mark still curls the wrong way after conversion, fix it in the `.docx` and report the markdown that produced it.
+
+### Lists
+
+Bulleted List, Numbered List, and ABC List get a list definition when the reference's style has none, so bullets, numbers, and letters always print. A numbered or lettered list that starts again at 1 or a. in the markdown restarts in Word; a list resumed at a later number, after a block quote or a table, continues. In court papers `1.` is a Numbered Paragraph, which numbers continuously through the document and never restarts; write `1)` for a short list that should restart (conventions §31, §45).
 
 ### `--reference` templates without Heading 3 / Heading 4 styles
 
@@ -340,6 +363,8 @@ Sample a few paragraphs from different sections of the output `.docx` to confirm
 - Style applied matches intent (Title, Heading 1-5, Body Text, ABC List, etc.)
 - Font is Times New Roman 12pt black; `grep -c Equity` over every part of the package is 0
 - Quote pairs read correctly (left/right curly quotes)
+- Lists print their bullets, numbers, and letters, and each new list starts at 1 or a.
+- Court papers: every page looked at (Step 3A)
 - For multi-level outline numbering, open the file in Word and confirm numbering renders as expected
 - No `{…}` placeholder left open (the script lists them); Subject and Title populated when the reference has bound controls
 - Page numbers in the exported PDF follow conventions §16 (cover unnumbered if any, preliminary matter i, ii, …, memorandum from 1; otherwise numbered from page 1)

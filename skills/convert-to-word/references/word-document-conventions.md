@@ -9,13 +9,13 @@ Section numbers are permanent IDs in order of adoption, not a reading order. Oth
 | Working on | Read |
 |---|---|
 | Any Word document | §1 headings as true Heading paragraphs · §2 fonts · §14 Subject and Title properties · §15 frames, fills, and the template set · §30 fill-in blanks · §32 no links · §33 style hierarchy · §34 template fonts · Operational notes |
-| Pleadings, motions, and briefs | §3 footers · §5 Numbered Paragraph indents · §6 footer title line · §7 brief footer layout · §8 list styles · §13 recycled-shell footer audit · §16 pagination with preliminary matter · §17 Table of Authorities · §19 caption tables · §22 heading, list, block, and table spacing · §27 heading capitalization · §31 numbered paragraphs vs. numbered lists · §35 court title line · §36 footer color and rule · §37 cover page unnumbered, text numbered from 1 · §38 counsel blocks and caption capitals · §41 filling `{BODY}` · §42 answers |
+| Pleadings, motions, and briefs | §3 footers · §5 Numbered Paragraph indents · §6 footer title line · §7 brief footer layout · §8 list styles · §13 recycled-shell footer audit · §16 pagination with preliminary matter · §17 Table of Authorities · §19 caption tables · §22 heading, list, block, and table spacing · §27 heading capitalization · §31 numbered paragraphs vs. numbered lists · §35 court title line · §36 footer color and rule · §37 cover page unnumbered, text numbered from 1 · §38 counsel blocks and caption capitals · §41 filling `{BODY}` · §42 answers · §43 line spacing is a firm setting · §45 lists · §46 page-by-page check |
 | Signature blocks | §4 declarations · §9 motions · §10 firm names in small caps · §11 bar numbers · §18 signature lines · §20 attorney blocks · §38 space between firms, firm names · §39 the `/s/` line · §40 "Attorneys for" line, "Respectfully submitted" line, Keep lines together |
 | Declarations, proofs of service, and certificates | §4 · §5 · §18 · §39 · §41 |
 | Tables | §21 · §22 · §26 |
-| Discovery requests, notices, and proposed orders outside California | §23 |
-| Letters on letterhead | §12 second-page header · §24 date control · §25 bottom margin and signature images · §28 continuation header · Part B letterhead templates |
-| Memos and deposition outlines | §2 (font exception) · §15 |
+| Discovery requests, notices, and proposed orders outside California | §23 · §43 · §46 |
+| Letters on letterhead | §12 second-page header · §24 date control · §25 bottom margin and signature images · §28 continuation header · Part B letterhead templates · §44 cc: lines · §45 lists |
+| Memos and deposition outlines | §2 (font exception) · §15 · §44 cc: lines · §45 lists |
 | Redlines and tracked changes | §29 · Part C |
 
 ## Part A — Formatting conventions
@@ -184,7 +184,7 @@ Announced in `plugin-builds/Claude Template Updates.md` (9/18) and resolved agai
 - **Block Text** style (block quotations): line spacing exactly 18 pt; 6 pt after.
 - **Table Text** (every paragraph inside a content table): line spacing **exactly 15 pt; 3 pt before and 3 pt after**; left-aligned, never justified. **Supersedes the 18 pt / 6 pt after figures in §21**; §21's scope (body tables only, not the caption table of §19) and the left-alignment rule stand. `build_table()` applies these values to every cell paragraph it creates.
 - **Claim for Relief** style (the prayer): line spacing exactly 15 pt; **indented 1" left and 1" right**.
-- **Body Text** (11/24/2026): in every court-filing template and case shell, line spacing is exactly 24 pt (`w:line="480" w:lineRule="exact"`), never "double" (`w:lineRule="auto"`). A shell built from an older shell can carry double spacing; check it.
+- **Body Text** (11/24/2026): in every court-filing template and case shell, line spacing is exactly 24 pt (`w:line="480" w:lineRule="exact"`), never "double" (`w:lineRule="auto"`). A shell built from an older shell can carry double spacing; check it. Exactly 24 pt is the default; a firm may choose Word's "Double" or its own templates' spacing instead, and then the check is against the firm's setting (§43).
 - **Title** in pleadings outside California (11/24/2026): line spacing exactly 15 pt (`w:line="300" w:lineRule="exact"`) in `Pleading.dotx`, `Declaration.dotx`, `Proposed Order.dotx`, the answer templates, and case shells built from them. The California (`CA`) templates keep their own title spacing.
 - **Signature blocks on pleadings**: the "Respectfully submitted," line and the "By:" line each carry a **tab stop at 3.25"** (4680 twips) so "Respectfully," and "By:" align exactly; the attorney signature-block lines and the "Attorneys for …" line are **indented 3.5"** (5040 twips) so they line up with the `/s/` signature that follows "By:". The signature line itself is still an underlined tab to a fixed stop at exactly 15 pt (§§4, 18); since 11/18/2026 that stop is a left tab at 6.25" (9000 twips), not the right margin (§39). **Supersedes §4's "By:" at 3.5" / signature at 4.0" stops** for pleading signature blocks; the declarant block of §4 (3.5" indent, single-spaced) is unchanged.
 
@@ -382,3 +382,28 @@ An answer is built from `Answer.dotx` (paragraph-by-paragraph responses) or `Ans
 - **Neither template is a `{BODY}` frame.** Every optional sentence or section is in curly braces (§30): delete it or replace it. An answer is drafted in the template, not converted from markdown; `md2docx.py` has no marker for a defense heading.
 - **`Answer.dotx`**: opening sentence; a drafting note to delete; a heading repeated from the complaint; four Numbered Paragraph model responses (admitted; denied; admitted in part; lacks knowledge); response to the prayer for relief; "Affirmative Defenses" with a lead-in sentence and three defense headings, each followed by a Body Text paragraph; "Prayer"; jury demand. The Title property is "Defendant {Name}’s Answer and Affirmative Defenses." The signature block reads "Attorneys for Defendant{s}."
 - **`Answer - Texas.dotx`**: caption "In the District Court of {County} County, Texas / {Number} Judicial District," with no class language after the plaintiff's name; "General Denial" (Rule 92); verified denials (Rule 93); specific denial of conditions precedent (Rule 54); "Affirmative Defenses" (Rule 94) with the same three headings; "Prayer"; a certificate of service under Rule 21a with braces for the person served and the method. The Title property is "Defendant {Name}’s Original Answer and Affirmative Defenses." In the counsel block each attorney's name is followed by "State Bar No." and the number; `fill_firm_templates.py` fills it from the People table's `TX` admission.
+
+## 43. Court-paper line spacing is a firm setting (12/4/2026)
+
+Text in court papers is exactly 24 pt by default (§22). Line spacing varies by firm and by lawyer, so the firm chooses it once, in `_system/firm-settings.md` under `word.court_line_spacing`, and every conversion passes it to the script as `--court-spacing`.
+
+- **`exact`** (the default, and the value when the key is missing). The converter applies the house spacing: Body Text and the other 24-pt styles at exactly 24 pt (`w:line="480" w:lineRule="exact"`).
+- **`double`**. The same, except that on papers without line numbers every paragraph style set to exactly 24 pt becomes Word's "Double" (`w:line="480" w:lineRule="auto"`). Styles at other spacings (18-pt headings, block quotes, signature lines) are unchanged.
+- **`template`**. The converter leaves the paragraph spacing, indents, and alignment of the firm's own court templates as it finds them, and still applies the font rule (§2). A firm that wants its own heading, title, or signature-block spacing sets this and edits its templates in `_system/templates/`.
+
+Line-numbered pleading paper (the California templates and shells built from them) stays at exactly 24 pt under `exact` and `double`, so each line sits beside its number. Under `double` or `template`, the Body Text check in §22 and the shell audit compare a shell with the firm's setting, not with exactly 24 pt. Follow the same setting when filling a shell by hand.
+
+## 44. Copy (cc:) lines (12/4/2026)
+
+Before producing a letter or memo, ask who gets a copy, unless the user has said or the template names its copy recipients. Fill `{cc}` with the names. If no one gets a copy, the cc: line is removed, never left empty: `--fill "{cc}="` deletes the paragraph that holds `{cc}`. When removing it by hand, delete the whole paragraph, and one of the empty paragraphs around it if that leaves two in a row.
+
+## 45. Lists: definitions and restarts (12/4/2026)
+
+- Every list style prints its marker. When a reference's Bulleted List, Numbered List, or ABC List style has no list definition, the converter adds one (a bullet; `1.`; `a.`) and names it in the style. A style that already has numbering keeps the template's.
+- A numbered or lettered list that starts again at 1 or a. in the markdown restarts in Word: its paragraphs carry their own `w:num` with a `w:startOverride` of 1. A list resumed at a later number continues the list before it.
+- Numbered Paragraph numbers continuously and is never restarted (§31).
+- When building a list by hand in a shell, restart it the same way (right-click the number, Restart at 1). Never type the number.
+
+## 46. Court papers are checked page by page before delivery (12/4/2026)
+
+Before a pleading, motion, brief, declaration, proposed order, discovery paper, or notice is delivered, every page is looked at as a page (a PDF rendering), not sampled and not judged from the XML alone. The check covers headings, signature blocks and certificates, tables, lists, stray spaces and marks, and page breaks; Step 3A of the convert-to-word skill has the list. What the rendering cannot show (line-numbered pleading paper in LibreOffice) is checked in the XML and reported to the user as not checked on the page.

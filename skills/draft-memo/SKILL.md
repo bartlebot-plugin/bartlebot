@@ -21,6 +21,7 @@ Use AskUserQuestion if not already clear:
   - Work-attribution / fee-split memo
   - Other internal memo
 - **Audience:** partners; co-counsel; file
+- **Copies:** who gets a copy (the cc: line). If no one does, the memo carries no cc: line.
 - **Output format:** Markdown only; Markdown + Word
 
 ### Step 2 — Gather data sources
@@ -116,8 +117,10 @@ python <this skill's base directory>/../convert-to-word/scripts/md2docx.py memo.
     --reference "<BartleBot folder>/_system/templates/Memorandum.dotx" \
     --fill "{Recipient}=Jane Q. Roe; John Smith" --fill "{Author}=Robert Smith" \
     --fill "{Date}=September 8, 2026" --fill "{Subject}=Venue transfer exposure in Smith" \
-    --fill "{Initials}=A.E.T."
+    --fill "{Initials}=A.E.T." --fill "{cc}=John Smith"
 ```
+
+Fill `{cc}` with the names of those who get a copy. When no one does, pass `--fill "{cc}="`, and the script removes the cc: line (conventions §44).
 
 The script strips NULL bytes, converts tables (grid borders, shaded bold header row, header-row repeat), rewrites the `.dotx` content type, smart-quotes the text, and lists any placeholder still open — resolve every one before delivering. Memo fonts come from the template and the converter does not sweep memos (10/23/2026). The plugin's Memorandum.dotx uses Times New Roman text and Arial headings (11/4/2026), which every computer has. If the firm keeps its own memo template in `_system/templates/` with licensed faces, use that template and embed the fonts in Word (File → Options → Save → Embed fonts in the file; uncheck "Embed only the characters used"; check "Do not embed common system fonts") so they travel with the file.
 

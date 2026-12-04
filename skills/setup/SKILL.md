@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up BartleBot. First user at a firm — creates the BartleBot folder structure (_inbox, _processed, _system with protocols, firm settings, Word templates filled with the firm's attorney names and address, intake checklists, case index) and a project CLAUDE.md, in solo or team mode. Later users join an existing team; anyone can re-run it to change their own cases and roles, mark themselves away, switch a solo firm to team mode, or add optional scheduled tasks (daily brief, time write-up, manager run).
+description: Set up BartleBot. First user at a firm — creates the BartleBot folder structure (_inbox, _processed, _system with protocols, firm settings, Word templates filled with the firm's attorney names and address, intake checklists, case index) and a project CLAUDE.md, in solo or team mode. Later users join an existing team; anyone can re-run it to change their own cases and roles, mark themselves away, switch a solo firm to team mode, or add scheduled tasks (morning run, time write-up, manager run).
 ---
 
 # Initial Setup Command
@@ -253,7 +253,7 @@ After creating the folder structure, tell the user:
 
 Ask: **solo** (one lawyer; today's behavior, no roles or queues) or **team** (several lawyers, each on their own Claude account, sharing this folder; team-mode skill). Write `team:` → `mode: solo` or `mode: team` into `_system/firm-settings.md`, and `storage:` (`dropbox` or `sharepoint`, synced to each computer).
 
-**Both modes:** create the user's profile `_system/users/<Initials>.md` from `skills/team-mode/references/profile-template.md` (name, initials, signed-in email, calendar and email providers, email folders, look-back, repeat control). In solo mode the profile holds only the daily-brief settings; leave the case table empty.
+**Both modes:** create the user's profile `_system/users/<Initials>.md` from `skills/team-mode/references/profile-template.md` (name, initials, signed-in email, calendar and email providers, email folders, look-back, repeat control). In solo mode the profile holds only the daily-brief and morning-run settings; leave the case table empty.
 
 **Team (9A, first user):** set `firm_role: firm-manager` unless the user names someone else, and ask who the firm-wide backup will be (that person sets `firm-backup` in their own profile when they join). List every case folder; for each, ask manager, backup, subscriber, or not followed (default not followed). Ask the run cadence for `/manage-cases` (manual, daily, or weekly; manual is the dependable choice today). Set up the user's private inbox (Step 13). Create `_system/users/`, `_system/_queue/` (with `_applied/`, `_flagged/`, and `_ignored/`), `_system/intake-seen/`, and `_system/manager-runs/`. Rebuild the roster: `team.py roster --write`.
 
@@ -272,13 +272,17 @@ Offer these; the user picks which, the time, and the frequency. **Claude does no
 
 | Task | What it does | Needs the computer |
 |---|---|---|
-| Daily brief | The daily-brief skill, delivered as a chat message. Writes nothing. | Only to read case files; it falls back to a connector for reading |
+| Morning run | The morning-run skill: one run and one report in place of separate daily brief and email scan tasks. It checks the calendar and deadlines against the case files, lists documents waiting in the inbox, reads the tasks due, and scans email last, writing suggestions to case queues. It changes no case file, calendar entry, or task, unless the user has set `morning_run_apply_case_files: true` in their profile, which lets it apply routine case-file updates for the cases that user acts for; calendar entries and tasks always wait for approval. | Yes; without the folder it sends the brief only |
 | Time write-up | The timesheets skill for the day; saves the draft workbook for review; never posts it. | Yes |
-| Email scan | The email-scan skill: reads the profile's email folders (`email_scan_folders`, or `email_folders`) and writes suggestions to case queues, citing each email. A scheduled run never calendars and never creates a task (those need the user's approval in a live session); it never edits case files. | Yes |
 | Manager run | `/manage-cases` (team mode, managers only) on the profile's `run_cadence`. It carries out the decisions recorded on the Decisions page, applies routine suggestions, puts new decisions on the page, writes its report file, and sends a chat message of at most three plain lines with the page link. | Yes |
 | Dashboard refresh | Solo mode only: `/case-dashboard` refresh. | Yes |
+| Catch-up check | Twice each weekday, starts any of the user's BartleBot scheduled tasks whose run was missed because the computer was off or asleep. | No |
 
 Record the cadence in the profile (`run_cadence`).
+
+**Morning run.** Offer it as one task, each weekday morning. Do not offer separate daily brief and email scan tasks; a user who has them replaces both with the Morning run (create it, run it once, then turn the other two off). The run applies nothing by default. Mention once that the user can let it apply routine case-file updates for the cases they manage by setting `morning_run_apply_case_files: true` in their profile, what that means (morning-run skill, "What the Run May Change"), and that it is off unless they turn it on. Never turn it on for them without being asked.
+
+**Catch-up check.** A scheduled task runs only while the computer it requires is on. The catch-up prompt tells the run to list the user's scheduled tasks with the session's scheduled-task tools; for each task named in the prompt (the BartleBot tasks the user created, by name and schedule), to compare the last run with the schedule; and to start a task once when its most recent scheduled time passed today with no run and no run is in progress. It never starts a task twice for the same scheduled time, never starts a task whose last run failed for a reason other than the computer being unavailable, changes no task, and reports only when it started something or could not read the task list. If the run has no scheduled-task tools, it says so and stops. Suggest two times a day that fall after the user's computer is usually on (mid-morning and mid-afternoon). Update the prompt whenever the user adds or removes a BartleBot task.
 
 **Decisions page.** When the user takes the manager run, or runs `/manage-cases` by hand, offer the Decisions page: a private page that states each pending decision in plain words with Approve, Modify, Postpone, and Ignore buttons, so nothing waits in a report no one reads. The firm-wide manager (the user, in solo mode) builds it once, as the manage-cases skill's "The Decisions Page" says, and its URL goes in protocols §11 as "Decisions page URL." In team mode, the owner then shares it from the page's Share menu with case managers and backups only, each as Contributor. Say plainly, once, that the page holds the full text of proposed changes to case files on claude.ai and should be shared only with people who manage cases. Put the page URL in the manager-run prompt.
 

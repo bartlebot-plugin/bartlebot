@@ -130,6 +130,10 @@ For each item of work identified, determine:
 
 4. **Grouping**: Consolidate aggressively. Combine **all** of a day's work on the same case into a **single entry** whenever it can share one service code — sum the time and write one description covering the day's activity on that matter. Do not split out each email or task. Create more than one entry for a case on the same day only when there are two or more genuinely significant tasks that belong to different service codes (e.g., drafting a discovery motion and separately drafting a settlement-approval brief on the same case the same day). A 3-email thread about discovery in one case = one entry; five emails plus a call on the same matter the same day = one entry, not six.
 
+5. **Date**: Date each entry to the day the work was done: the day a file was written, a meeting was held, an email was sent, or a task was completed. Never date work to the day of the run. When a run covers more than one day (a missed run, a weekend, a catch-up), each day gets its own entries; a day's work is never folded into another day's entry.
+
+6. **Work shown only by a received email** (Timekeeper Writeup only): an item whose only evidence is an email the timekeeper received, with no reply, file write, calendar entry, or completed task behind it, does not go on the Draft sheet. Receiving an email does not show that the timekeeper read it or did anything about it. List these items in a separate table in the run summary (Step 6), and add one to the sheet only when the timekeeper says to.
+
 ### Step 4: Draft the Time Entries
 
 For each entry, construct the fields:
@@ -243,6 +247,7 @@ In Timekeeper Writeup mode, `submitted_by` and `timekeeper` are the same person.
 
 1. Present the draft spreadsheet to the user for review.
 2. Explain any "Low" confidence entries and why they were flagged.
+   - **Possible entries from received email only** (Step 3, item 6): give them in a separate table in the run summary, not on the sheet, with the date, the case, the sender and subject, the possible activity, and a suggested time. Ask which to add. Leave the section out when there are none.
 3. Remind the user to:
    - Review all entries, especially flagged ones
    - Adjust hours as needed
