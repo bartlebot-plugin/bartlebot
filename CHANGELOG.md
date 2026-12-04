@@ -2,6 +2,18 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v2.13.0 — 2026-12-04
+
+- **One morning run.** A new morning-run skill replaces separate scheduled tasks for the daily brief and the email scan. One run checks the calendar and deadlines against the case files, lists documents waiting in the inbox, reads the tasks due, and scans email last; one report, organized by topic, lists each item once. Setup offers it in place of the two tasks, which a user turns off after creating it. The daily-brief and email-scan skills remain for use by hand.
+- **Opt-in case-file updates.** By default the morning run changes nothing without approval. A user may set `morning_run_apply_case_files: true` in their own profile to let it apply routine case-file updates, email finds from courts and known contacts included, for the cases that user acts for. Every change is logged. Calendar entries and tasks always wait for approval.
+- **Catch-up check.** Setup offers a task that, twice each weekday, starts any BartleBot scheduled run that was missed while the computer was off.
+- **Line spacing in court papers is a firm setting.** `word.court_line_spacing` in the firm settings: `exact` (the default, text at exactly 24 pt), `double` (Word's "Double" on papers without line numbers), or `template` (the converter keeps the spacing of the firm's own templates). `md2docx.py` takes it as `--court-spacing`. Conventions §43.
+- **Word conversion fixes.** A quotation mark or apostrophe after italic or bold text curls the right way. Bulleted, numbered, and lettered lists always print their markers, including on templates whose list styles had no list definition. A numbered or lettered list that starts again at 1 or a. restarts in Word. Conventions §45.
+- **Copies.** The memo and letter skills ask who gets a copy. `--fill "{cc}="` removes the cc: line when no one does. Conventions §44.
+- **Page-by-page check.** Before a court paper is delivered, every page is looked at as a page: headings, signature blocks, tables, lists, stray marks, and page breaks. Convert-to-word Step 3A; conventions §46.
+- **Time entries.** Each entry is dated to the day the work was done. Work shown only by a received email is listed in a separate table for the timekeeper's review and is not put on the sheet.
+- The setup skill's description is shorter (under 500 characters).
+
 ## v2.12.0 — 2026-12-04
 
 - **New skill: proof outline** (`/bartlebot:proof-outline`). Builds and maintains a proof outline for trial: for each element of each claim and defense, the exact legal test as it will be proposed in the jury charge, the key admissible evidence stated one fact per bullet with a cite, and the evidence still NEEDED with the discovery request, subpoena, or deposition that will get it. It works for the plaintiff or the defendant, in individual and class trials; class-wide proof uses only evidence common to the class. The outline is checked against the sources, the record, and the draft jury charge, and a deposition and written-discovery plan can be built from its NEEDED entries. The Markdown file stays the working version; a Word copy is made for circulation on request.

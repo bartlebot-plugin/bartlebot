@@ -242,8 +242,10 @@ team mode later by re-running `/bartlebot:setup`.
 
 ### Step 8 — Optional scheduled tasks
 
-Setup offers to schedule a daily brief, a nightly time write-up, an email scan, a
-manager run (team mode), and a dashboard refresh (solo mode). You choose which, when, and how often.
+Setup offers to schedule a morning run (one report covering the calendar, deadlines,
+tasks, documents waiting, and an email scan), a nightly time write-up, a manager run
+(team mode), a dashboard refresh (solo mode), and a catch-up check that starts any run
+missed while the computer was off. You choose which, when, and how often.
 With the manager run, setup also offers the Decisions page (Section 6), where you answer what the run could not decide for you.
 Claude writes each task's instructions and saves them in `_system/scheduled-task-prompts/`;
 you create the task yourself in the Claude desktop app (Scheduled tasks), attach the
@@ -450,10 +452,15 @@ invoke them by name. The major ones:
   queue, citing the email. It proposes calendar entries and tasks and creates them only
   after you approve them in the session; a scheduled run creates nothing. It never changes
   case files; the case manager reviews each suggestion with `/bartlebot:manage-cases`.
-  Setup can schedule it.
 - **daily-brief** — a short morning brief in chat for the cases you follow: today's
   events, deadlines in the next week, tasks due, and emails that need action. Writes
-  nothing. Setup can schedule it.
+  nothing.
+- **morning-run** — one scheduled run and one report in place of separate daily brief and
+  email scan tasks. It checks the calendar and deadlines against the case files, lists
+  documents waiting, reads the tasks due, and scans email last; each item appears once.
+  It changes nothing without approval. You can let it apply routine case-file updates
+  for the cases you manage (`morning_run_apply_case_files: true` in your profile);
+  calendar entries and tasks always wait for you. Setup can schedule it.
 - **task-list** — the built-in Task List for firms that chose it instead of Todoist: the
   case tasks live in the Case Dashboard's own database. Other skills add, find,
   complete, and delete tasks there; you add, edit, check off, and reschedule them on
@@ -515,6 +522,10 @@ Highlights worth knowing on day one:
 - **Credibility:** verify every figure, defined term, and procedural detail against
   source documents. A `{verify}` placeholder or a question is always better than an
   invented fact or citation.
+- **Line spacing in court papers:** exactly 24 pt by default. A firm that prefers Word's
+  "Double," or the spacing of its own templates, sets `word.court_line_spacing` in
+  `_system/firm-settings.md` (`exact`, `double`, or `template`). Line-numbered pleading
+  paper stays at exactly 24 pt.
 - **Court filings:** the skills draft body text in markdown; the convert-to-word skill
   drops it into the firm's Word templates (`_system/templates/` first, then the plugin's generic `references/templates/` — unlined
   pleadings, declarations, and proposed orders for most courts plus a California line-numbered set, written discovery and deposition

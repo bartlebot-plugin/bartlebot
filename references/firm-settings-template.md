@@ -60,6 +60,9 @@ templates:
   default_signer: "{verify}"            # initials of the attorney who signs filings, notices, and letters by default
   fee_agreement_signer: "{verify}"      # initials of the attorney who signs fee agreements (often the managing partner)
   typist_initials: ""                   # optional; letters end "{Attorney Initials}/{Typist Initials}"
+word:
+  court_line_spacing: exact             # exact | double | template. Court papers without line numbers. exact: text at exactly 24 pt (default).
+                                        # double: Word's "Double." template: keep the spacing of the firm's own templates (conventions §43).
 plugin:
   updates: github                       # github | developer. github: BartleBot is installed from GitHub and updates itself (most firms).
                                         # developer: the firm maintains its own copy of the plugin and builds it. The learn skill reads this.
@@ -79,5 +82,6 @@ One row per person. `role`: attorney | paralegal | staff. `letterhead` names the
 # Notes
 
 - Who drafts time for whom: `_system/timesheet-assistants.md`.
+- `word.court_line_spacing` is the firm's choice of line spacing for court papers; the Word skills pass it to the converter. Line-numbered pleading paper stays at exactly 24 pt.
 - `practice` tells skills which forums and citation manual to expect; it never overrides a case's court. The firm's forum-specific rules (deadlines, conferral requirements, filing formats) go in `_system/protocols.md`.
 - Co-counsel and opposing counsel are case facts: they belong in each case's `08-contacts.md` and `00-master-summary.md`, not here.
