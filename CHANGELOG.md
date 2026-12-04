@@ -2,6 +2,12 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v2.12.0 — 2026-12-04
+
+- **New skill: proof outline** (`/bartlebot:proof-outline`). Builds and maintains a proof outline for trial: for each element of each claim and defense, the exact legal test as it will be proposed in the jury charge, the key admissible evidence stated one fact per bullet with a cite, and the evidence still NEEDED with the discovery request, subpoena, or deposition that will get it. It works for the plaintiff or the defendant, in individual and class trials; class-wide proof uses only evidence common to the class. The outline is checked against the sources, the record, and the draft jury charge, and a deposition and written-discovery plan can be built from its NEEDED entries. The Markdown file stays the working version; a Word copy is made for circulation on request.
+- **Trial prep uses the proof outline.** The trial-prep skill checks `work-product/` for a proof outline and uses it to build the witness list, the exhibit list, and the jury charge tasks, or offers to build one first. Its "Before You Begin" items are renumbered (the output folder is now item 5).
+- Help and Getting Started list the new skill.
+
 ## v2.11.0 — 2026-12-02
 
 - **Letterhead headings.** `Letterhead.dotx` and `Termination of Engagement Letter.dotx` no longer carry the two "Letter Headings" numbering styles, which sat in Word's style list beside the paragraph styles and were easy to apply to a heading by mistake. Their list definitions are removed with them; the Heading 1 and Heading 2 lettering is unchanged. Headings 1 and 2 are now left-aligned instead of justified, so a heading that wraps is not stretched. Firm copies of the letterheads in `_system/templates/` are not changed by the update.

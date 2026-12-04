@@ -375,6 +375,8 @@ Commands are run explicitly with `/bartlebot:<name>`.
 
 - `/bartlebot:hearing-notebook` — assemble a print-ready binder of documents and
   authorities with tabbed slipsheets, cover, and spine.
+- `/bartlebot:proof-outline` — build a proof outline for either side of an individual or class
+  trial: the legal test for each element, the evidence for it, and the discovery still needed.
 - `/bartlebot:trial-prep` — Phase 1 builds the trial-prep task list; Phase 2 assembles
   the Trial and Deposition Notebooks.
 
