@@ -127,6 +127,11 @@ firm, the steps below. In a folder that already has `_system/protocols.md` it jo
 you to the existing setup or edits your own settings instead (Section 6), and never
 overwrites the firm's files without asking.
 
+Before it writes anything, setup asks each user to read the BartleBot license and type
+**I accept**, once per user, and records the acceptance in that user's own profile in the
+firm's folder. When setup finishes, it points you to the registration form:
+https://tally.so/r/J1lJ1J. Registration is free and optional.
+
 ### Step 1 — Folder structure
 
 Setup creates:
@@ -580,6 +585,9 @@ corrections and improvements. Claude changes your firm's own protocols and setti
 where that fixes the problem. Where the plugin itself would have to change, Claude offers
 to draft an email with the suggestion to hello@bartlebot.com for you to send. Over time
 the system gets more accurate to how your practice actually runs.
+
+Email support (hello@bartlebot.com) is provided to registered users. Registration is
+free: https://tally.so/r/J1lJ1J.
 
 For questions about a specific command or skill, open its file inside the installed
 plugin (`skills/<name>/SKILL.md`) — each documents its own

@@ -15,11 +15,38 @@ Read `_system/firm-settings.md` and `_system/protocols.md` in the selected folde
 
 | Folder state | Path |
 |---|---|
-| No `_system/protocols.md` | **First user:** Steps 1–8, then Step 9 (solo or team) and Step 10. |
-| Exists, `team.mode: team`, no profile carries the signed-in email | **Join:** Step 11, then Step 10. Create nothing else. |
-| Exists, and the user has a profile (or the firm is solo) | **Edit:** ask what to change — own cases and roles, away dates, run cadence, email settings, private inbox (Steps 12–13); switch a solo firm to team mode (Step 9B); refill templates (Step 5A); the task app (Step 5C; firm-wide manager only in team mode); scheduled tasks (Step 10). |
+| No `_system/protocols.md` | **First user:** Step 0A (accept the license), Steps 1–8, then Step 9 (solo or team) and Step 10, then Step 14. |
+| Exists, `team.mode: team`, no profile carries the signed-in email | **Join:** Step 11 (which starts with Step 0A), then Step 10, then Step 14. Create nothing else. |
+| Exists, and the user has a profile (or the firm is solo) | **Edit:** ask what to change — own cases and roles, away dates, run cadence, email settings, private inbox (Steps 12–13; Step 12 runs Step 0A first when the user's profile records no license acceptance, or a different license version); switch a solo firm to team mode (Step 9B); refill templates (Step 5A); the task app (Step 5C; firm-wide manager only in team mode); scheduled tasks (Step 10). |
 
 A second lawyer at a **solo** firm cannot join until the firm's current user switches to team mode (Step 9B); say so, and stop.
+
+## Step 0A: Accept the License
+
+Each user accepts the BartleBot license once, by their own act, before setup writes anything. Run this step:
+
+- for the first user at a firm, after Step 0 and before Step 1;
+- for a user joining a team, at the start of Step 11;
+- for a user editing their own settings (Step 12), only if their profile has no `license:` block or the block records a different version than the plugin's `LICENSE.md`. This is how a user who set up before this step existed, or before the license changed, is asked.
+
+What to do:
+
+1. Read the license's title and version from the plugin's own `LICENSE.md` at the plugin root (`../../LICENSE.md`): the title is its first heading, and the version is on the "Version" line below it. Never state a title or version from memory.
+2. Tell the user, in plain words: BartleBot is licensed under the [title], Version [version]. Give the full path to `LICENSE.md` in the installed plugin and the link https://bartlebot.com/license.html, and ask them to read it. Do not summarize or paraphrase the license terms.
+3. Ask the user to type **I accept** to continue. Accept only those words, typed by the user in the live session. Claude never supplies the acceptance itself, and a scheduled or unattended run never accepts.
+4. If the user does not accept, stop setup and write nothing. Say that BartleBot cannot be set up without accepting the license, and that questions go to hello@bartlebot.com.
+5. Record the acceptance in the user's own profile, `_system/users/<Initials>.md`, when the profile is created (Step 9 or Step 11) or updated (Step 12):
+
+   ```
+   license:
+     title: "<title from LICENSE.md>"
+     version: "<version from LICENSE.md>"
+     accepted_on: <YYYY-MM-DD>
+     accepted_by: "<user's name>"
+     email: "<signed-in email>"
+   ```
+
+The record stays in the firm's folder. Nothing is sent to the licensor; say so if the user asks. Ask again only when the version in `LICENSE.md` differs from the recorded version, and only inside setup. No other skill checks for acceptance or asks for it.
 
 ## What This Command Does
 
@@ -257,7 +284,7 @@ After creating the folder structure, tell the user:
 
 Ask: **solo** (one lawyer; today's behavior, no roles or queues) or **team** (several lawyers, each on their own Claude account, sharing this folder; team-mode skill). Write `team:` → `mode: solo` or `mode: team` into `_system/firm-settings.md`, and `storage:` (`dropbox` or `sharepoint`, synced to each computer).
 
-**Both modes:** create the user's profile `_system/users/<Initials>.md` from `skills/team-mode/references/profile-template.md` (name, initials, signed-in email, calendar and email providers, email folders, look-back, repeat control). Ask whether the calendar and email connectors are connected; if one is not, set `calendar_access: web` or `email_access: web`, so skills work in the service's web page through Claude in Chrome (protocols §11). If the user will take the morning run (Step 10) and the firm has a document system (`dms.search_url` in firm settings), also ask which cases to check there every day (write them to `_system/users/<Initials>-daily-cases.md`, one per line, and name that file in `daily_cases`; these cases also get the daily calendar audit) and where their browser saves downloads (`downloads_folder`), and. Leave `case_file_updates` at `queue` (the morning run changes no case file without approval) unless the user asks for `routine` or `direct`; if they ask, say once what it means (morning-run skill, "What the Run May Change"). In solo mode the profile holds only these personal settings; leave the case table empty.
+**Both modes:** create the user's profile `_system/users/<Initials>.md` from `skills/team-mode/references/profile-template.md` (name, initials, signed-in email, calendar and email providers, email folders, look-back, repeat control), and write the `license:` block from Step 0A into it. Ask whether the calendar and email connectors are connected; if one is not, set `calendar_access: web` or `email_access: web`, so skills work in the service's web page through Claude in Chrome (protocols §11). If the user will take the morning run (Step 10) and the firm has a document system (`dms.search_url` in firm settings), also ask which cases to check there every day (write them to `_system/users/<Initials>-daily-cases.md`, one per line, and name that file in `daily_cases`; these cases also get the daily calendar audit) and where their browser saves downloads (`downloads_folder`), and. Leave `case_file_updates` at `queue` (the morning run changes no case file without approval) unless the user asks for `routine` or `direct`; if they ask, say once what it means (morning-run skill, "What the Run May Change"). In solo mode the profile holds only these personal settings; leave the case table empty.
 
 **Team (9A, first user):** set `firm_role: firm-manager` unless the user names someone else, and ask who the firm-wide backup will be (that person sets `firm-backup` in their own profile when they join). List every case folder; for each, ask manager, backup, subscriber, or not followed (default not followed). Ask the run cadence for `/manage-cases` (manual, daily, or weekly; manual is the dependable choice today). Set up the user's private inbox (Step 13). Create `_system/users/`, `_system/_queue/` (with `_applied/`, `_flagged/`, and `_ignored/`), `_system/intake-seen/`, and `_system/manager-runs/`. Rebuild the roster: `team.py roster --write`.
 
@@ -293,7 +320,9 @@ Record the cadence in the profile (`run_cadence`).
 
 ### Step 11: Join an Existing Team
 
-1. Create the user's profile (Step 9's profile fields; `firm_role: none`, or `firm-backup` if the firm-wide manager named this user).
+Start with Step 0A (Accept the License). If the user does not accept, stop and create nothing.
+
+1. Create the user's profile (Step 9's profile fields, with the `license:` block from Step 0A; `firm_role: none`, or `firm-backup` if the firm-wide manager named this user).
 2. Show the roster (`team.py roster`). For each case, offer manager (unmanaged cases only), backup (where none is named), subscriber, or not followed (the default).
 3. Confirm the user's connectors (calendar, email, and Todoist if `tasks.app` is `todoist`) and the firm deadlines calendar's sharing. Ask the Case Dashboard's owner to share it with this user (Can edit for a case manager, Contributor otherwise), and, if the user will manage or back up a case and the firm has a Decisions page, to share that page with them as Contributor; on a Task List firm (`tasklist`) the dashboard holds the tasks, so this is required. The user's followed cases reach the dashboard on the firm-wide manager's next `/manage-cases` run.
 4. If the user manages any case, ask the run cadence.
@@ -301,6 +330,8 @@ Record the cadence in the profile (`run_cadence`).
 6. Rebuild the roster and run `team.py problems`; report a double claim at once. Nothing else is created: the firm's `CLAUDE.md`, protocols, templates, and firm settings are shared and stay as they are.
 
 ### Step 12: Edit Your Own Settings
+
+First read the user's profile. If it has no `license:` block, or the block's version differs from the version in the plugin's `LICENSE.md`, run Step 0A before changing anything, and write the new block into the profile when the user accepts. A user whose profile already records the current version is not asked again.
 
 Change only the signed-in user's profile: cases and roles (same limits as Step 11), `away_until` ("I'm out until …"), `run_cadence`, email settings, the private inbox (Step 13). Then rebuild the roster and report any problem it shows. Never edit another person's profile; if a case needs a different manager, the current manager changes their own profile first.
 
@@ -318,6 +349,14 @@ Each user drops documents into their own inbox, a folder that only they can see,
 5. **Scheduled tasks** that process the inbox need the private inbox attached as well as the BartleBot folder.
 
 Tell the user: drop documents in the BartleBot Inbox (or attach them in chat), then run `/process-inbox`. The shared `_inbox/` is not used in team mode.
+
+### Step 14: Registration (when setup finishes)
+
+When setup finishes for a first user or for a user joining a team, tell the user once:
+
+"Register your copy at https://tally.so/r/J1lJ1J. Registration is free, and email support is provided to registered users."
+
+Registration is optional. Setup does not open the form, fill it in, or record whether the user registered, and nothing in BartleBot refuses to run for a user who has not registered. Do not repeat the sentence in edit mode.
 
 ### Important Notes
 

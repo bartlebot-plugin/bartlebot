@@ -20,6 +20,12 @@ email_lookback_days: 7                  # inbox users; folder users are scanned 
 email_repeat_control: log               # log | sent-items
 email_scan_folders: []                  # optional: folders for the email scan only; empty means email_folders
 inbox_folder: ""                        # team mode: this user's private inbox, full path on their computer (setup, "Private inbox")
+license:                                # written by setup when this user types "I accept" (setup, Step 0A); never filled in by Claude on its own
+  title: ""                             # the license title, from the plugin's LICENSE.md
+  version: ""                           # the license version, from the plugin's LICENSE.md; setup asks again only when it changes
+  accepted_on: ""                       # YYYY-MM-DD
+  accepted_by: ""                       # the user's name
+  email: ""                             # the signed-in email at acceptance
 ---
 
 # Cases I Follow

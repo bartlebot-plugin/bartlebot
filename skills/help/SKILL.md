@@ -27,6 +27,7 @@ Read these before answering. Never answer from memory of what the plugin "probab
 - **"Is there a way to …?"** If a command or skill does it, say which. If nothing does, say so plainly; never invent a feature or a command name. Say what Claude can still do by hand, and mention that `/bartlebot:learn` can pass the idea on for a future version of the plugin (an email to hello@bartlebot.com that the user sends, or the firm's own build queue when `plugin.updates` is `developer`).
 - **Explain the firm's systems in its own terms.** When a question touches the drafting protocol, the filing checklist, or the Word templates, explain the system briefly (`references/how-it-works.md`) and say why it is built that way. These are the firm's habits, and following them keeps everyone's work consistent.
 - **Something went wrong.** Use "Troubleshooting" in `references/how-it-works.md`; if it isn't covered, read the relevant skill and diagnose from what it says. Never change a firm file or setting while answering a help question unless the user asks.
+- **Support and registration.** Email support (hello@bartlebot.com) is provided to registered users; registration is free at https://tally.so/r/J1lJ1J. Say so when a user asks how to get support or whom to write to. Registration is optional, and nothing in BartleBot depends on it.
 - **Respect privilege.** A help answer never quotes case facts, client names, or work product from the user's files unless the user asked about that case.
 
 ## Pointing to Commands

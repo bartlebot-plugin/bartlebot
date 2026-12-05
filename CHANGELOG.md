@@ -2,6 +2,15 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v2.15.0 — 2026-12-05
+
+- **Setup asks each user to accept the license.** Before setup writes anything, it names the license and its version (read from the plugin's `LICENSE.md`), points to the file and to https://bartlebot.com/license.html, and asks the user to type "I accept." It does not summarize the terms, never accepts for the user, and stops without writing anything if the user declines. The acceptance is recorded once per user in a `license:` block in that user's own profile and is sent nowhere. A user joining a team is asked when they join; an existing user is asked the next time they edit their own settings in setup, and again only if the license version changes. The license itself is unchanged.
+- **Registration.** When setup finishes for a first user or a user joining a team, it gives the registration link (https://tally.so/r/J1lJ1J) once. Registration is free and optional, and email support (hello@bartlebot.com) is provided to registered users; the README, Getting Started, and the help skill say so. Setup does not open the form or record whether the user registered, and nothing in the plugin refuses to run for an unregistered user.
+
+## v2.14.1 — 2026-12-04
+
+- **The repository is public.** The README's Install section no longer says the repository is private or asks for an invitation: anyone can add the marketplace, and installing BartleBot accepts the BartleBot License. The "Before you start" steps are gone; connecting GitHub to Claude is now the fix when adding the marketplace fails. The license is unchanged.
+
 ## v2.14.0 — 2026-12-04
 
 Merges a user firm's local build of v2.12.0 with v2.13.0.

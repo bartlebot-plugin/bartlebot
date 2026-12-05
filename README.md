@@ -29,6 +29,10 @@ BartleBot is installed from this repository, https://github.com/bartlebot-plugin
 3. Install **BartleBot** from that marketplace.
 4. Follow **[GETTING-STARTED.md](GETTING-STARTED.md)**. It covers the software you need, how to connect your calendar, task, and email apps, and how to set the plugin up for your firm with `/bartlebot:setup`.
 
+**Register**
+
+Register your copy at https://tally.so/r/J1lJ1J. Registration is free, and email support is provided to registered users. Registered users write to hello@bartlebot.com.
+
 **Keep it up to date**
 
 On the **Plugins** page, open the **bartlebot-plugin/bartlebot** marketplace and turn on **Sync automatically**, so new versions arrive on their own. Or select **Check for updates** whenever you want the latest version.
