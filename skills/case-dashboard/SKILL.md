@@ -8,7 +8,7 @@ argument-hint: '<optional: leave blank for interactive setup, or pass "refresh" 
 
 ## Running This Skill
 
-This skill builds a Case Dashboard as a private claude.ai artifact. The page fetches calendar events (Google Calendar, or Outlook through the Microsoft 365 connector — `calendars.provider`) (and, when `tasks.app` is `todoist`, Todoist tasks) live through its `mcp` capability every time it opens; for a Task List firm the tasks live in the dashboard's own database and its task panels show and edit them, and with no task app they say so. It displays a card grid of every active case, each with short dated "Next" bullets and drill-down tabs (Overview, Tasks, Events, Judge, Clients, Co-Counsel, Experts, Opposing Counsel, Procedures).
+This skill builds a Case Dashboard as a private claude.ai artifact. The page fetches calendar events (Google Calendar, or Outlook through the Microsoft 365 connector — `calendars.provider`) (and, when `tasks.app` is `todoist`, Todoist tasks) live through its `mcp` capability every time it opens; for a Task List firm the tasks live in the dashboard's own database and its task panels show and edit them, and with no task app they say so. It displays a card grid of every active case, each with short dated "Next" bullets read live from the calendar each time the page opens (the case file's `next_items` are the fallback and supply undated items and dates beyond the 120-day calendar window) and drill-down tabs (Overview, Tasks, Events, Judge, Clients, Co-Counsel, Experts, Opposing Counsel, Procedures).
 
 Invocation: `/bartlebot:case-dashboard <instructions>`. The user's instructions for this run are in the request that invoked this skill. When the skill is typed as a command, they appear after this file as ARGUMENTS.
 
@@ -114,6 +114,7 @@ The artifact is private to the user until they share it from the page's Share me
 - It has TWO `<script>` blocks. The first is the CONNECTOR BRIDGE (`getMcp`, `_mcpRoute`, `_normalizeMcp`, `callMcp`). It obtains the connector client with `window.claude.use("mcp")` and routes the page's three calls to the calendar connector (Google Calendar `list_events`, or Microsoft 365 `outlook_calendar_search` when `CAL_PROVIDER` is `outlook`) and the Todoist connector (`find-tasks`, `find-tasks-by-date`). Never edit the bridge except to fill its tokens.
 - The task panels are gated by `TASK_APP` (the `{{TASK_APP}}` token, read once near the top of the second script). Only `"todoist"` calls Todoist. `"tasklist"` (`DASH_TASKS`) draws every task panel (This Week, See all tasks, the Overview tab's Next tasks, the Tasks tab) from the page's `tasks` collection through the DASHBOARD TASKS block (`dtStart`, `dtRenderWeek`, `dtRenderCaseTab`, `dtNextHtml`, `dtRenderAll`), never calls Todoist, and keeps its add forms outside the parts redrawn on each database update. A task's Edit form opens only in the view where Edit was clicked (`dtEditScope`), and a redraw while it is open keeps what the user has typed. `"none"` renders `taskNoteHtml()`. An unrecognized or unfilled value means `"todoist"`. Keep the gate on every task caller; the bridge itself stays untouched.
 - The This Week – To-Dos card shows at most three top-level rows (`DT_WEEK_CAP`), ordered by priority (P1 first), then earliest due date, then title (`dtCmpPri` for the Task List; the same order in `renderWeekTodoist()` for Todoist). When more tasks are due or overdue, the card ends with a "Show all N" button (`dt-week-more`, state `dtWeekAll`) that expands the card in place and a "Show fewer" button that collapses it; N and the count bubble in the card header are the full number. Subtasks under an expanded parent keep date order, and every other task view (the case Tasks tab, See all tasks, Next tasks) keeps `dtCmp`. The This Week – Calendar card and a case's Next tasks list have no such cap. The two card titles use an en dash with a space on each side.
+- Card Next bullets: `nextItemsHtml()` shows calendar events once `loadLiveNext()` has read the 120-day window (title-only matching, `LIVE_NEXT_SKIP`, `LIVE_NEXT_MAX`); until then, and if the calendar fails, it shows `staticNextItemsHtml()`. Keep the start-up call and the call after each `cases` snapshot.
 - `GCAL_TOOL`, `TODOIST_FIND_TASKS`, and `TODOIST_FIND_BY_DATE` are internal route keys, not connector tool names. No connector UUID belongs anywhere in the page.
 - Dates: calendar all-day values go through `parseGCalDate()` and Todoist due dates through `parseTaskDate()`. Never pass a date-only string (`YYYY-MM-DD` or `...T00:00:00Z`) straight to `new Date()` — it parses as UTC and shows the previous day in U.S. time zones. Do not remove or bypass either helper.
 - Never introduce `window.cowork` or any Cowork artifact API. Those tools were retired on 10/7/2026.
@@ -217,6 +218,7 @@ Read if present:
 
 ### `next_items` rules
 
+- On the page, a card's dated Next bullets come from the calendar (the next four events whose titles match the case's tag patterns; titles beginning OFF, CANCELED, VACATED, or MOOT are skipped). `next_items` still matters: its undated items always show, its dated items past the 120-day window show marked "(case file)", and all of it shows when the calendar cannot be read. Keep it accurate, and keep calendar titles in the firm's `[Nickname] - [Description]` form so events match their case.
 - An array of `{ date: "YYYY-MM-DD" | null, text: "..." }` in chronological order, 2–6 items per case.
 - Only the deadlines, hearings, and filings that matter most next.
 - Each `text` is a short phrase, about 60 characters or fewer, that leads with what happens: "Joint CMS due", "PA hearing, 2:00 p.m.", "Serve Acme (Rule 4(m))". Give the time for hearings.
@@ -224,7 +226,7 @@ Read if present:
 - A short `{verify …}` tag is allowed only when the date itself is in doubt.
 - Use `date: null` for an action item with no fixed date ("No trial setting", "Answer was due Oct. 12 — confirm filed"). Remove it once resolved.
 - The page renders the date ("Oct 19"; the year is added when it is not the current year) and hides any dated item once its date passes. When a passed deadline still needs follow-up, replace it with an undated "confirm" item.
-- Every date must be traceable to `next_deadline`, the case file, or the calendar. Never edit `nextItemsHtml(c)`, and never put the long text back on the card.
+- Every date must be traceable to `next_deadline`, the case file, or the calendar. Never edit `nextItemsHtml(c)`, `staticNextItemsHtml(c)`, or `loadLiveNext()`, and never put the long text back on the card.
 
 ### `status_summary` and `next_deadline` rules
 
@@ -465,6 +467,7 @@ carried forward.
 | Panels say live data needs connector access | Page opened outside claude.ai, viewer not signed in, or connectors not allowed for the page | Open on claude.ai while signed in and allow Google Calendar (and Todoist, for Todoist firms) when prompted |
 | Calendar or Todoist fails after working before | Connector renamed, disconnected, or reconnected under a different name | Check the `artifact-capabilities` roster; if the name changed, update `GCAL_SERVER`/`TODOIST_SERVER` in the page and republish with a matching `capabilities` declaration |
 | Card shows no events though events exist | CASE_TAGS pattern too narrow | Add patterns for that case's calendar nickname |
+| A card's Next shows an old or missing date though the calendar is right | The event title doesn't match the case's tag patterns (matching uses the title only), or it starts with OFF/CANCELED/VACATED/MOOT | Retitle the event in the `[Nickname] - [Description]` form, or add the nickname to the case's `tag_patterns` |
 | Card shows no tasks though Todoist has tasks | CASE_TODOIST_MAP missing or wrong project ID | Check protocols.md Section 12 |
 | Task panels show dashboard tasks or "No task app" on a Todoist firm, or the reverse | `TASK_APP` in the page does not match `tasks.app` in firm settings | Rebuild from the template with the right `{{TASK_APP}}`, and republish with the full `capabilities` declaration for that task app |
 | Task List firm: people cannot add or check off tasks | The stored `db` rules lack the `tasks` rule, or the person has View access only | Republish with the full `capabilities` declaration above; share the dashboard with them as Contributor |

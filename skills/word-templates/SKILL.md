@@ -41,6 +41,7 @@ Discovery (federal forms; caption placeholders `{Insert}`/`{State}` on the plain
 
 - **`Written Discovery.dotx`** (+ `- CAND`, `- CACD`) — requests for production / interrogatories / requests for admission: Definitions and Instructions, `{BODY}` for the requests under the repeated title, counsel signature block, certificate of service.
 - **`Depo Notice.dotx`** (+ `- CAND`, `- CACD`) — Rule 30 deposition notice with a subpoena duces tecum section (`{BODY}` = the documents list).
+- **`CA Depo Notice.dotx`** — California superior court deposition notice on line-numbered pleading paper, built from `CA Pleading.dotx`: caption page, then the notice with lettered sections for the deponent, the deposition officer and method of recording, and the documents to be produced (`{BODY}` = the documents list), counsel signature block, and proof of service. The Deponent section carries two alternative paragraphs, one for a party's officer, managing agent, or employee and one for a non-party served by subpoena; delete the one that does not apply. Delete the documents section when no documents are requested.
 - **`30(b)(6) Notice.dotx`** (+ `- CAND`, `- CACD`) — Rule 30(b)(6) notice (`{BODY}` = the topics).
 - **`Initial Disclosures.dotx`** (+ `- CAND`) — Rule 26(a)(1) disclosures, four fixed sections; the plain version is unlined with the `{Insert}`/`{State}` caption and the unlined counsel block, signature, and certificate of service from `Written Discovery.dotx`.
 

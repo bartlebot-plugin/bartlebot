@@ -2,6 +2,11 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v2.16.0 — 2026-12-07
+
+- **New template: `CA Depo Notice.dotx`.** A California superior court deposition notice on line-numbered pleading paper, built from `CA Pleading.dotx`: caption page, the notice with sections for the deponent (alternative paragraphs for a party's officer, managing agent, or employee and for a non-party served by subpoena), the deposition officer and method of recording, and the documents to be produced (`{BODY}`), the counsel signature block, and a proof of service. Listed in the word-templates skill and the Word conventions' template set; the draft-deposition-outline skill uses it in California state court and, in other state courts, copies the format of a notice the firm has served there before adapting a pleading shell.
+- **Case Dashboard: live "Next" bullets.** A card's dated Next bullets are now read from the calendar each time the page opens (the next four events whose titles match the case; titles beginning OFF, CANCELED, VACATED, or MOOT are skipped), and the label says "live from calendar." The case file's `next_items` still supply undated items, dates beyond the 120-day calendar window (marked "(case file)"), and everything when the calendar cannot be read. Rebuild an existing dashboard from the new template to get the change.
+
 ## v2.15.0 — 2026-12-05
 
 - **Setup asks each user to accept the license.** Before setup writes anything, it names the license and its version (read from the plugin's `LICENSE.md`), points to the file and to https://bartlebot.com/license.html, and asks the user to type "I accept." It does not summarize the terms, never accepts for the user, and stops without writing anything if the user declines. The acceptance is recorded once per user in a `license:` block in that user's own profile and is sent nowhere. A user joining a team is asked when they join; an existing user is asked the next time they edit their own settings in setup, and again only if the license version changes. The license itself is unchanged.
