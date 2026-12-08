@@ -279,6 +279,60 @@ header.top .meta .date { font-weight: 600; color: #1f2937; font-size: 13px; }
 .dt-add button.dt-cancel { background: #e2e8f0; color: #1f2937; }
 .dt-add button { font: inherit; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 5px; border: 0; background: #2563eb; color: #fff; cursor: pointer; }
 
+.dt-pill { display: inline-block; font-size: 10px; font-weight: 600; padding: 1px 7px; border-radius: 999px; margin-left: 6px; white-space: nowrap; vertical-align: 1px; }
+.dt-s-due { color: #92400e; background: #fffbeb; }
+.dt-s-starts, .dt-s-progress { color: #1e40af; background: #eef2ff; }
+.dt-label { font-size: 11px; color: #475569; background: #f1f5f9; padding: 1px 6px; border-radius: 3px; margin-left: 6px; white-space: nowrap; }
+.dt-rep { color: #0f766e; }
+.dt-il { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: #475569; }
+.dt-btn { font: inherit; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 5px; border: 0; background: #2563eb; color: #fff; cursor: pointer; }
+.dt-btn.dt-cancel { background: #e2e8f0; color: #1f2937; }
+.dt-form { flex: 1; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 10px; padding: 6px 0; }
+.dt-f { display: flex; flex-direction: column; gap: 2px; font-size: 11px; font-weight: 600; color: #334155; min-width: 0; }
+.dt-f input, .dt-f select { font: inherit; font-size: 12px; font-weight: 400; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 5px; background: #fff; color: #1f2937; min-width: 0; width: 100%; }
+.dt-wide { grid-column: 1 / -1; }
+.dt-form-note { grid-column: 1 / -1; font-size: 11px; color: #64748b; }
+.dt-form-btns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+/* Tasks page (tasks.app: tasklist) */
+.page-tabs { display: flex; gap: 4px; border-bottom: 1px solid #e5e7eb; margin: -6px 0 16px; }
+.page-tabs[hidden] { display: none; }
+.page-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 14px; font-size: 13px; color: #475569; }
+.page-tabs button.active { color: #1e40af; border-bottom-color: #1e40af; font-weight: 600; }
+.tv { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.tv-side { flex: 1 1 200px; max-width: 250px; min-width: 190px; }
+.tv-rail { display: flex; flex-direction: column; gap: 2px; }
+.tv-rail h3 { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #64748b; padding: 10px 10px 4px; }
+.tv-rail h3:first-child { padding-top: 4px; }
+.tv-rail button.tv-v { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; min-height: 34px; padding: 5px 10px; border: 0; border-radius: 6px; background: none; text-align: left; font-size: 13px; color: #334155; }
+.tv-rail button.tv-v:hover { background: #eef2f7; }
+.tv-rail button.tv-v.active { background: #1e40af; color: #fff; font-weight: 600; }
+.tv-rail button.tv-v .n { font-size: 11px; color: #64748b; font-variant-numeric: tabular-nums; }
+.tv-rail button.tv-v.active .n { color: #dbeafe; }
+.tv-link { background: none; border: 0; padding: 6px 10px; font: inherit; font-size: 12px; font-weight: 600; color: #1d4ed8; text-align: left; cursor: pointer; }
+.tv-link:hover { text-decoration: underline; }
+.tv-link[hidden] { display: none; }
+.tv-me { font-size: 12px; color: #475569; padding: 12px 10px 0; }
+.tv-me .tv-link { padding: 0 0 0 6px; }
+.tv-main { flex: 999 1 520px; min-width: 0; }
+.tv-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.tv-head h2 { font-size: 18px; }
+.tv-head .count { background: #eef2ff; color: #3730a3; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+.tv-desk { font-size: 12px; color: #475569; margin-bottom: 10px; }
+.tv-desk:empty { display: none; }
+.tv-editor { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+.tv-editor[hidden] { display: none; }
+.tv-cond { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+.tv-cond select, .tv-cond input { font: inherit; font-size: 12px; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 5px; background: #fff; color: #1f2937; }
+.tv-days { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.tv-days[hidden] { display: none; }
+.tv-days button { display: flex; flex-direction: column; align-items: center; min-width: 70px; padding: 5px 10px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; color: #334155; }
+.tv-days button span { font-size: 11px; font-weight: 600; }
+.tv-days button strong { font-size: 13px; font-variant-numeric: tabular-nums; }
+.tv-days button.active { background: #1e40af; border-color: #1e40af; color: #fff; }
+.tv-cap { font-size: 12px; color: #475569; margin-bottom: 10px; }
+.tv-body { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 14px; }
+.tv-body .modal-section:last-child { margin-bottom: 4px; }
+
 .doc-list { display: flex; flex-direction: column; gap: 4px; }
 .doc {
   display: flex; align-items: center; gap: 8px;
@@ -345,6 +399,7 @@ header.top .meta .date { font-weight: 600; color: #1f2937; font-size: 13px; }
 .root-bar button.primary { background: #1e40af; border-color: #1e40af; color: #fff; }
 .root-bar .root-note { color: #64748b; margin-top: 6px; }
 </style>
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["notifications"]}</script>
 
 <div class="wrap">
 
@@ -361,6 +416,12 @@ header.top .meta .date { font-weight: 600; color: #1f2937; font-size: 13px; }
 
 <a id="decisions-pointer" class="decisions-pointer" target="_blank" rel="noopener" hidden></a>
 
+<nav class="page-tabs" id="page-tabs" aria-label="Dashboard pages" hidden>
+  <button type="button" class="active" data-dt-act="page" data-id="overview" aria-current="page">Overview</button>
+  <button type="button" data-dt-act="page" data-id="tasks">Tasks</button>
+</nav>
+
+<div id="overview-view">
 <section class="grid-top">
   <div class="panel">
     <h2>
@@ -407,6 +468,27 @@ header.top .meta .date { font-weight: 600; color: #1f2937; font-size: 13px; }
 <p class="footnote">
   Case data from <code>{{VAULT_NAME}}</code> folder · Calendar from <span class="cal-name">Google Calendar</span> (Deadlines + {{USER_CAL_LABEL}}) · Click any card for details.
 </p>
+</div>
+
+<section id="tasks-view" aria-label="Tasks" hidden>
+  <div class="tv">
+    <div class="tv-side">
+      <nav class="tv-rail" id="tv-rail" aria-label="Task views"></nav>
+      <div class="tv-me" id="tv-me"></div>
+    </div>
+    <div class="tv-main">
+      <div class="tv-head"><h2 id="tv-title">Tasks</h2><span class="count" id="tv-count">—</span><button type="button" class="tv-link" id="tv-edit-view" data-dt-act="view-edit" hidden>Edit this view</button></div>
+      <div class="tv-desk" id="tv-desk"></div>
+      <div class="tv-editor" id="tv-editor" hidden></div>
+      <div id="tv-add"></div>
+      <div class="tv-days" id="tv-days" hidden></div>
+      <div class="tv-cap" id="tv-cap"></div>
+      <div class="tv-body" id="dt-all"></div>
+    </div>
+  </div>
+</section>
+<datalist id="dt-people"></datalist>
+<datalist id="dt-labels"></datalist>
 </div>
 
 <!-- Modal -->
@@ -514,7 +596,7 @@ function connErrText(m) {
 // PERSONAL VIEW STATE (see SHARED DATA AND PERSONAL VIEW below)
 // =================================================================
 let ALL_CASES = CASES.slice();
-const VIEW = { hidden: [], pinned: [], showAll: false, followed: null, localRoot: "" };
+const VIEW = { hidden: [], pinned: [], showAll: false, followed: null, localRoot: "", initials: "", taskViews: [] };
 let _weekEvCache = null;
 let _weekTodoRaw = null;
 function isCaseShown(sn) {
@@ -1624,7 +1706,7 @@ document.getElementById("see-all-events").addEventListener("click", async () => 
 
 document.getElementById("see-all-todos").addEventListener("click", async () => {
   mTitle.textContent = "All Case Tasks";
-  if (DASH_TASKS) { dtRenderAll(); return; }
+  if (DASH_TASKS) { dtShowTasks("all"); return; }
   if (!TASKS_LIVE) {
     mSub.innerHTML = "";
     mTabs.innerHTML = "";
@@ -1672,32 +1754,78 @@ document.getElementById("see-all-todos").addEventListener("click", async () => {
 // =================================================================
 // DASHBOARD TASKS (tasks.app: tasklist)
 // Tasks are documents in this page's database, collection `tasks` (fields:
-// title, case, due, due_time, priority 1-4, parent, assignee, notes, status
+// title, case, start, due, due_time, priority 1-4, parent, assignee, label,
+// notes, repeat, repeat_every, repeat_dom, series, remind, remind_time, status
 // open|done, created_at, completed_at, created_by, source). `case` is the case
 // folder name (= short_name), "" for a firm task. Claude writes the same
 // documents with ArtifactData (task-list skill). Contributors and up may add,
-// complete and reschedule (db rule on `tasks`); Viewers read only.
-// Due dates are local YYYY-MM-DD strings, read through parseTaskDate().
+// edit, complete and reschedule (db rule on `tasks`); Viewers read only.
+// Dates are local YYYY-MM-DD strings, read through parseTaskDate().
+// A task with a start date is in progress from that day through its due date
+// and shows in each of those days' lists (dtOnDay). Checking off a repeating
+// task writes its next occurrence (dtNextDoc); nothing is created on a
+// schedule. The Tasks page (#tasks-view) holds the views, the saved views
+// (private: the viewer's settings; shared: collection `task_views`) and, in
+// the installed desktop app, the reminders (dtRemindTick).
 // =================================================================
 let DT = [], dtLoaded = false, dtDb = null, dtProblem = "", dtResched = null;
 const dtOpen = new Set(); // parent task ids whose subtasks are shown (all start hidden)
 let dtEditing = null, dtEditScope = ""; // task whose edit form is open, and the view it opened in (week | next | case | all)
+let dtView = "today", dtDay = "";       // Tasks page: the view shown, and the day picked in Today ("" = today)
+let dtShared = [];                       // shared saved views (collection task_views)
+let dtPeople = [], dtRosterMe = "";      // meta/people: [{ initials, name }], and the viewer's initials found there
+let dtViewEditing = null;                // id of the saved view open in the editor ("" = a new one), else null
+let dtMeEditing = false;
+const DT_REPEAT = ["daily", "weekdays", "weekly", "monthly", "yearly"];
+const DT_FIELDS = { case: "Case", assignee: "Assigned to", priority: "Priority", label: "Label", status: "Status", due: "Due date", repeat: "Repeating" };
 function dtNorm(id, d) {
+  const ymd = v => /^\d{4}-\d{2}-\d{2}$/.test(v || "") ? v : "";
+  const due = ymd(d.due);
+  let start = ymd(d.start);
+  if (start && due && start > due) start = "";   // a start date after the due date is ignored
+  const dom = Math.floor(Number(d.repeat_dom));
   return {
     id, title: String(d.title || "(untitled)"), case: String(d.case || ""),
-    due: /^\d{4}-\d{2}-\d{2}$/.test(d.due || "") ? d.due : "",
+    due, start,
     due_time: /^\d{2}:\d{2}$/.test(d.due_time || "") ? d.due_time : "",
     priority: [1, 2, 3, 4].includes(Number(d.priority)) ? Number(d.priority) : 2,
-    parent: String(d.parent || ""), assignee: String(d.assignee || ""),
-    notes: String(d.notes || ""), status: d.status === "done" ? "done" : "open"
+    parent: String(d.parent || ""), assignee: String(d.assignee || "").trim(),
+    label: String(d.label || "").trim(),
+    notes: String(d.notes || ""), status: d.status === "done" ? "done" : "open",
+    repeat: DT_REPEAT.includes(d.repeat) ? d.repeat : "",
+    repeat_every: Math.max(1, Math.min(99, Math.floor(Number(d.repeat_every)) || 1)),
+    repeat_dom: dom >= 1 && dom <= 31 ? dom : 0,
+    series: String(d.series || ""),
+    remind: ["start", "due", "both"].includes(d.remind) ? d.remind : "",
+    remind_time: /^\d{2}:\d{2}$/.test(d.remind_time || "") ? d.remind_time : "09:00"
   };
 }
 function dtYmd(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function dtToday() { return dtYmd(new Date()); }
 function dtPlus(n) { const d = new Date(); d.setDate(d.getDate() + n); return dtYmd(d); }
+function dtAddDays(ymd, n) { const d = parseTaskDate(ymd); d.setDate(d.getDate() + n); return dtYmd(d); }
+function dtDiffDays(a, b) { return Math.round((parseTaskDate(b) - parseTaskDate(a)) / 86400000); }
+// `n` months after `ymd`, on day `dom` of the month (the series' own day), or the month's last day when it is shorter.
+function dtAddMonths(ymd, n, dom) {
+  const d = parseTaskDate(ymd), m = d.getMonth() + n;
+  const yy = d.getFullYear() + Math.floor(m / 12), mm = ((m % 12) + 12) % 12;
+  return dtYmd(new Date(yy, mm, Math.min(dom || d.getDate(), new Date(yy, mm + 1, 0).getDate())));
+}
+function dtShort(ymd) { return parseTaskDate(ymd).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+function dtLong(ymd) { return parseTaskDate(ymd).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }); }
+function dtRange(a, b) {
+  const x = parseTaskDate(a), y = parseTaskDate(b);
+  return x.getMonth() === y.getMonth() && x.getFullYear() === y.getFullYear() ? dtShort(a) + "–" + y.getDate() : dtShort(a) + "–" + dtShort(b);
+}
 function dtCmp(a, b) { return (a.due || "9999").localeCompare(b.due || "9999") || a.priority - b.priority || a.title.localeCompare(b.title); }
 // This Week – To-Dos card: priority first (P1 at the top), then earliest due date, then title.
 function dtCmpPri(a, b) { return a.priority - b.priority || (a.due || "9999").localeCompare(b.due || "9999") || a.title.localeCompare(b.title); }
+// Day lists on the Tasks page: overdue first, then priority, then due date.
+function dtCmpDay(a, b) {
+  const t0 = dtToday(), oa = a.due && a.due < t0 ? 0 : 1, ob = b.due && b.due < t0 ? 0 : 1;
+  return oa - ob || dtCmpPri(a, b);
+}
+function dtCmpStart(a, b) { return (a.start || a.due || "9999").localeCompare(b.start || b.due || "9999") || dtCmp(a, b); }
 const DT_WEEK_CAP = 3;   // top-level rows the This Week – To-Dos card shows before "Show all N"
 let dtWeekAll = false;   // true once the viewer expands the card
 function dtWeekMoreHtml(total, hidden) {
@@ -1706,28 +1834,126 @@ function dtWeekMoreHtml(total, hidden) {
 }
 function dtOpenTasks() { return DT.filter(t => t.status === "open"); }
 function dtCaseLabel(sn) { return sn ? shortLabel(sn) : "Firm"; }
+function dtMe() { return String(VIEW.initials || dtRosterMe || "").trim().toUpperCase(); }
+function dtIsMine(t) { const me = dtMe(); return !!me && t.assignee.toUpperCase() === me; }
 function dtStatusHtml() {
   if (!dtLoaded) return `<div class="loading">Loading tasks…</div>`;
   if (dtProblem) return `<div class="empty-section">${esc(dtProblem)}</div>`;
   return "";
 }
-// One row. `kids` = open subtasks of this task within the list being drawn.
+
+// ---- Start dates -------------------------------------------------
+// The tasks a day's list shows: in progress that day (start date through due
+// date), due that day, and, on today only, anything overdue.
+function dtOnDay(t, day) {
+  const t0 = dtToday();
+  if (t.due && t.due < t0) return day === t0;
+  if (t.start) return t.start <= day && (!t.due || day <= t.due);
+  return t.due === day;
+}
+// overdue | due | starts | progress | later | none, as of `day`.
+function dtState(t, day) {
+  if (!t.due && !t.start) return "none";
+  if (t.due && t.due < day) return "overdue";
+  if (t.due === day) return "due";
+  if (t.start === day) return "starts";
+  if (t.start && t.start < day) return "progress";
+  return "later";
+}
+// A task belongs to "this week" when it is due or overdue, in progress, or starting within seven days.
+function dtInWeek(t) { const wk = dtPlus(7); return (!!t.due && t.due <= wk) || (!!t.start && t.start <= wk); }
+function dtPillHtml(t, day) {
+  const s = dtState(t, day), word = day === dtToday() ? "today" : "this day";
+  // No pill for an overdue task: its date already reads OVERDUE.
+  const text = { due: "Due " + word, starts: "Starts " + word, progress: "In progress" }[s];
+  return text ? `<span class="dt-pill dt-s-${s}">${text}</span>` : "";
+}
+
+// ---- Repeating tasks ---------------------------------------------
+function dtRepeatText(t) {
+  if (!t.repeat) return "";
+  if (t.repeat === "weekdays") return "Repeats every weekday";
+  const unit = { daily: "day", weekly: "week", monthly: "month", yearly: "year" }[t.repeat];
+  return t.repeat_every > 1 ? "Repeats every " + t.repeat_every + " " + unit + "s" : "Repeats every " + unit;
+}
+// The next occurrence's due date: counted from this one's due date and moved
+// forward until it falls after `after` (the day it was checked off).
+function dtNextDue(t, after) {
+  if (!t.repeat || !t.due) return "";
+  const n = t.repeat_every || 1;
+  let d = t.due;
+  for (let i = 0; i < 5000; i++) {
+    if (t.repeat === "daily") d = dtAddDays(d, n);
+    else if (t.repeat === "weekdays") { do { d = dtAddDays(d, 1); } while ([0, 6].includes(parseTaskDate(d).getDay())); }
+    else if (t.repeat === "weekly") d = dtAddDays(d, 7 * n);
+    else if (t.repeat === "monthly") d = dtAddMonths(d, n, t.repeat_dom);
+    else d = dtAddMonths(d, 12 * n, t.repeat_dom);
+    if (d > after) return d;
+  }
+  return "";
+}
+// The document for the occurrence after `t`. Its id is the series id plus the
+// new due date, so two people checking off the same task write the same document.
+function dtNextDoc(t, after) {
+  const due = dtNextDue(t, after);
+  if (!due) return null;
+  const gap = t.start && t.due ? dtDiffDays(t.start, t.due) : -1;
+  const series = t.series || t.id;
+  return { id: series + "--" + due.replace(/-/g, ""), data: {
+    title: t.title, case: t.case, start: gap >= 0 ? dtAddDays(due, -gap) : "", due, due_time: t.due_time,
+    priority: t.priority, parent: t.parent, assignee: t.assignee, label: t.label, notes: t.notes,
+    repeat: t.repeat, repeat_every: t.repeat_every, repeat_dom: t.repeat_dom, series,
+    remind: t.remind, remind_time: t.remind_time,
+    status: "open", created_at: new Date().toISOString(), completed_at: "", created_by: "page", source: ""
+  } };
+}
+
+// ---- Rows and forms ----------------------------------------------
+function dtInitialsList() {
+  const m = new Map();
+  dtPeople.forEach(p => m.set(p.initials, p));
+  DT.forEach(t => { const a = t.assignee.toUpperCase(); if (a && !m.has(a)) m.set(a, { initials: a, name: "" }); });
+  return [...m.values()].sort((a, b) => a.initials.localeCompare(b.initials));
+}
+function dtLabels() { return [...new Set(DT.map(t => t.label).filter(Boolean))].sort((a, b) => a.localeCompare(b)); }
+function dtFillLists() {
+  const p = document.getElementById("dt-people"), l = document.getElementById("dt-labels");
+  if (p) p.innerHTML = dtInitialsList().map(x => `<option value="${esc(x.initials)}">${esc(x.name || x.initials)}</option>`).join("");
+  if (l) l.innerHTML = dtLabels().map(x => `<option value="${esc(x)}"></option>`).join("");
+}
+function dtField(label, ctl, cls) { return `<label class="dt-f${cls ? " " + cls : ""}"><span>${label}</span>${ctl}</label>`; }
 function dtEditHtml(t, isChild) {
   const hasKids = DT.some(x => x.parent === t.id && x.status === "open");
   const parents = hasKids ? [] : dtOpenTasks().filter(x => x.case === t.case && !x.parent && x.id !== t.id).sort(dtCmp);
-  return `<li class="dt-row${isChild ? " dt-child" : ""}"><form class="dt-add dt-edit" data-dt-form="edit" data-id="${esc(t.id)}" style="flex:1;margin:0">
-    <input name="title" value="${esc(t.title)}" aria-label="Task" required>
-    <select name="case" aria-label="Case"><option value="">Firm (no case)</option>${ALL_CASES.map(c => `<option value="${esc(c.short_name)}"${c.short_name === t.case ? " selected" : ""}>${esc(c.short_name)}</option>`).join("")}${t.case && !ALL_CASES.some(c => c.short_name === t.case) ? `<option value="${esc(t.case)}" selected>${esc(t.case)}</option>` : ""}</select>
-    ${hasKids ? `<input type="hidden" name="parent" value="">` : `<select name="parent" aria-label="Subtask of"><option value="">Not a subtask</option>${parents.map(x => `<option value="${esc(x.id)}"${x.id === t.parent ? " selected" : ""}>Subtask of: ${esc(x.title.slice(0, 60))}</option>`).join("")}</select>`}
-    <input name="due" type="date" value="${esc(t.due)}" aria-label="Due date">
-    <select name="priority" aria-label="Priority">${[1, 2, 3, 4].map(p => `<option value="${p}"${p === t.priority ? " selected" : ""}>P${p}</option>`).join("")}</select>
-    <input name="assignee" value="${esc(t.assignee)}" placeholder="Assignee" aria-label="Assignee" size="8">
-    <input name="notes" value="${esc(t.notes)}" placeholder="Notes" aria-label="Notes" style="flex:1 1 100%">
-    <button type="submit">Save</button><button type="button" class="dt-cancel" data-dt-act="cancel-edit">Cancel</button></form></li>`;
+  const caseSel = `<select name="case"><option value="">Firm (no case)</option>${ALL_CASES.map(c => `<option value="${esc(c.short_name)}"${c.short_name === t.case ? " selected" : ""}>${esc(c.short_name)}</option>`).join("")}${t.case && !ALL_CASES.some(c => c.short_name === t.case) ? `<option value="${esc(t.case)}" selected>${esc(t.case)}</option>` : ""}</select>`;
+  const parentCtl = hasKids ? `<input type="hidden" name="parent" value="">`
+    : dtField("Subtask of", `<select name="parent"><option value="">Not a subtask</option>${parents.map(x => `<option value="${esc(x.id)}"${x.id === t.parent ? " selected" : ""}>${esc(x.title.slice(0, 60))}</option>`).join("")}</select>`);
+  const rep = [["", "Does not repeat"], ["daily", "Daily"], ["weekdays", "Every weekday"], ["weekly", "Weekly"], ["monthly", "Monthly"], ["yearly", "Yearly"]];
+  const rem = [["", "None"], ["start", "On the start date"], ["due", "On the due date"], ["both", "On both dates"]];
+  const opt = (pairs, cur) => pairs.map(([v, s]) => `<option value="${v}"${v === cur ? " selected" : ""}>${s}</option>`).join("");
+  return `<li class="dt-row${isChild ? " dt-child" : ""}"><form class="dt-form" data-dt-form="edit" data-id="${esc(t.id)}">
+    ${dtField("Task", `<input name="title" value="${esc(t.title)}" required>`, "dt-wide")}
+    ${dtField("Case", caseSel)}${parentCtl}
+    ${dtField("Start date", `<input name="start" type="date" value="${esc(t.start)}">`)}
+    ${dtField("Due date", `<input name="due" type="date" value="${esc(t.due)}">`)}
+    ${dtField("Due time", `<input name="due_time" type="time" value="${esc(t.due_time)}">`)}
+    ${dtField("Priority", `<select name="priority">${[1, 2, 3, 4].map(p => `<option value="${p}"${p === t.priority ? " selected" : ""}>P${p}</option>`).join("")}</select>`)}
+    ${dtField("Assigned to", `<input name="assignee" value="${esc(t.assignee)}" list="dt-people" autocomplete="off" placeholder="Initials">`)}
+    ${dtField("Label", `<input name="label" value="${esc(t.label)}" list="dt-labels" autocomplete="off" maxlength="30">`)}
+    ${dtField("Repeat", `<select name="repeat">${opt(rep, t.repeat)}</select>`)}
+    ${dtField("Repeat interval (1 = every time)", `<input name="repeat_every" type="number" min="1" max="99" value="${t.repeat_every}">`)}
+    ${dtField("Desktop reminder", `<select name="remind">${opt(rem, t.remind)}</select>`)}
+    ${dtField("Reminder time", `<input name="remind_time" type="time" value="${esc(t.remind_time)}">`)}
+    ${dtField("Notes", `<input name="notes" value="${esc(t.notes)}">`, "dt-wide")}
+    <div class="dt-form-note">A task with a start date shows in each day's list from that date through its due date. A repeating task makes its next one when it is checked off. Reminders appear only in the installed desktop app, while it is running.</div>
+    <div class="dt-form-btns"><button type="submit" class="dt-btn">Save</button><button type="button" class="dt-btn dt-cancel" data-dt-act="cancel-edit">Cancel</button></div></form></li>`;
 }
+// One row. `kids` = open subtasks of this task within the list being drawn.
+// opts.day is the day the list is drawn for (today unless the Tasks page shows another day).
 function dtRowHtml(t, opts, kids, isChild) {
   if (dtEditing === t.id && dtEditScope === opts.scope && dtDb) return dtEditHtml(t, isChild);
   const done = t.status === "done";
+  const day = opts.day || dtToday();
   const dateText = t.due ? formatTaskDate(t.due) + (t.due_time ? " " + t.due_time : "") : "no date";
   const isOverdue = !!t.due && t.due < dtToday();
   const arrow = kids && kids.length
@@ -1740,10 +1966,18 @@ function dtRowHtml(t, opts, kids, isChild) {
   const pl = t.priority < 4 ? "P" + t.priority + " · " : "";
   const sub = kids && kids.length && !dtOpen.has(t.id) ? `<span class="dt-meta">${kids.length} subtask${kids.length === 1 ? "" : "s"}</span>` : "";
   const who = t.assignee ? `<span class="dt-meta">${esc(t.assignee)}</span>` : "";
+  let span = "";
+  if (t.start) {
+    const inWin = t.start <= day && (!t.due || day <= t.due);
+    const dayOf = inWin && t.due ? ", day " + (dtDiffDays(t.start, day) + 1) + " of " + (dtDiffDays(t.start, t.due) + 1) : "";
+    span = `<span class="dt-meta">${esc((t.due ? dtRange(t.start, t.due) : "from " + dtShort(t.start)) + dayOf)}</span>`;
+  }
+  const rep = t.repeat ? `<span class="dt-meta dt-rep">${esc(dtRepeatText(t))}</span>` : "";
+  const label = t.label ? `<span class="dt-label">${esc(t.label)}</span>` : "";
   const notes = !opts.compact && t.notes ? `<div class="dt-notes">${esc(t.notes.slice(0, 180))}${t.notes.length > 180 ? "…" : ""}</div>` : "";
   return `<li class="dt-row${isChild ? " dt-child" : ""}">${arrow}<input type="checkbox" class="dt-chk" data-dt-act="done" data-id="${esc(t.id)}" ${done ? "checked" : ""} aria-label="Complete: ${esc(t.title)}">
     <span class="when ${isOverdue ? "overdue" : ""}">${when}</span>
-    <span class="what">${tag}<span class="priority p${t.priority}">${esc(pl)}${esc(t.title)}</span>${who}${sub}${notes}</span>${dtDb ? `<button class="dt-editbtn" data-dt-act="edit" data-id="${esc(t.id)}" aria-label="Edit: ${esc(t.title)}">Edit</button>` : ""}</li>`;
+    <span class="what">${tag}<span class="priority p${t.priority}">${esc(pl)}${esc(t.title)}</span>${dtPillHtml(t, day)}${who}${span}${rep}${label}${sub}${notes}</span>${dtDb ? `<button class="dt-editbtn" data-dt-act="edit" data-id="${esc(t.id)}" aria-label="Edit: ${esc(t.title)}">Edit</button>` : ""}</li>`;
 }
 // Draw `list` (open tasks) as top-level rows with their subtasks beneath.
 // A subtask whose parent is not in `list` is drawn as a top-level row.
@@ -1772,9 +2006,10 @@ function dtAddFormHtml(sn, withCase) {
   return `<form class="dt-add" data-dt-form="add">
     <input name="title" placeholder="Add a task" aria-label="New task" required>
     ${caseSel}${parentSel}
-    <input name="due" type="date" aria-label="Due date">
+    <label class="dt-il">Start <input name="start" type="date"></label>
+    <label class="dt-il">Due <input name="due" type="date"></label>
     <select name="priority" aria-label="Priority"><option value="1">P1</option><option value="2" selected>P2</option><option value="3">P3</option><option value="4">P4</option></select>
-    <input name="assignee" placeholder="Assignee" aria-label="Assignee" size="8">
+    <input name="assignee" placeholder="Assignee" aria-label="Assignee" size="8" list="dt-people" autocomplete="off">
     <button type="submit">Add</button></form>`;
 }
 function dtRenderWeek() {
@@ -1782,10 +2017,9 @@ function dtRenderWeek() {
   const countEl = document.getElementById("todo-count");
   const st = dtStatusHtml();
   if (st) { body.innerHTML = st; countEl.textContent = "—"; return; }
-  const wk = dtPlus(7);
-  const list = dtOpenTasks().filter(t => t.due && t.due <= wk);
+  const list = dtOpenTasks().filter(dtInWeek);
   countEl.textContent = list.length;
-  if (!list.length) { body.innerHTML = `<ul class="list"><li class="empty">No tasks due or overdue this week.</li></ul>`; return; }
+  if (!list.length) { body.innerHTML = `<ul class="list"><li class="empty">No tasks in progress, due, or overdue this week.</li></ul>`; return; }
   const top = dtTree(list).top.sort(dtCmpPri);
   const over = top.length > DT_WEEK_CAP;
   if (!over) dtWeekAll = false;
@@ -1799,16 +2033,23 @@ function dtNextHtml(sn) {
   if (!tree.top.length) return `<div class="empty-section">No open tasks for this case.</div>`;
   return dtListHtml(dtOpenTasks().filter(t => t.case === sn), { compact: true, scope: "next" }, tree.top.slice(0, 5));
 }
-function dtCaseBodyHtml(sn) {
+function dtBucket(t) {
+  const t0 = dtToday();
+  if (t.due && t.due < t0) return "Overdue";
+  if (t.start && t.start <= t0) return "In Progress";
+  if (!t.due) return "No Due Date";
+  return t.due <= dtPlus(7) ? "This Week" : "Later";
+}
+function dtCaseBodyHtml(sn, scope) {
   const st = dtStatusHtml();
   if (st) return st;
   const list = dtOpenTasks().filter(t => t.case === sn);
   if (!list.length) return `<div class="empty-section">No open tasks for this case.</div>`;
-  const tree = dtTree(list), t0 = dtToday(), wk = dtPlus(7);
-  const b = { "Overdue": [], "This Week": [], "Later": [], "No Due Date": [] };
-  tree.top.forEach(t => b[!t.due ? "No Due Date" : t.due < t0 ? "Overdue" : t.due <= wk ? "This Week" : "Later"].push(t));
+  const tree = dtTree(list);
+  const b = { "Overdue": [], "In Progress": [], "This Week": [], "Later": [], "No Due Date": [] };
+  tree.top.forEach(t => b[dtBucket(t)].push(t));
   return Object.keys(b).filter(k => b[k].length).map(k =>
-    `<div class="modal-section"><h3>${k} <span style="color:#94a3b8;font-weight:500">(${b[k].length})</span></h3>${dtListHtml(list, { scope: "case" }, b[k])}</div>`).join("");
+    `<div class="modal-section"><h3>${k} <span style="color:#94a3b8;font-weight:500">(${b[k].length})</span></h3>${dtListHtml(list, { scope: scope || "case" }, b[k])}</div>`).join("");
 }
 function dtRenderCaseTab(c) {
   const n = dtOpenTasks().filter(t => t.case === c.short_name).length;
@@ -1816,35 +2057,266 @@ function dtRenderCaseTab(c) {
     ${dtDb ? dtAddFormHtml(c.short_name, false) : ""}</div>
     <div id="dt-case" data-case="${esc(c.short_name)}">${dtCaseBodyHtml(c.short_name)}</div>`;
 }
-function dtAllBodyHtml() {
-  const st = dtStatusHtml();
-  if (st) return st;
+
+// ---- Tasks page: views -------------------------------------------
+const DT_VIEWS = [["today", "Today"], ["next7", "Next 7 days"], ["mine", "My tasks"], ["all", "All open"]];
+function dtNormView(id, d, shared) {
+  const conds = (Array.isArray(d.conds) ? d.conds : []).slice(0, 6)
+    .map(c => ({ f: String((c && c.f) || ""), op: c && c.op === "isnot" ? "isnot" : "is", v: String(c && c.v != null ? c.v : "") }))
+    .filter(c => Object.prototype.hasOwnProperty.call(DT_FIELDS, c.f));
+  return {
+    id: String(id), name: String(d.name || "Saved view").slice(0, 60), conds,
+    group: ["case", "assignee", "due"].includes(d.group) ? d.group : "none",
+    sort: ["priority", "start"].includes(d.sort) ? d.sort : "due",
+    shared: !!shared, by: String(d.by || "")
+  };
+}
+function dtAllViews() { return (Array.isArray(VIEW.taskViews) ? VIEW.taskViews : []).concat(dtShared); }
+function dtFindView(id) { return dtAllViews().find(v => v.id === id) || null; }
+function dtCondOk(t, c) {
+  const t0 = dtToday();
+  let ok;
+  if (c.f === "case") ok = t.case === c.v;
+  else if (c.f === "assignee") ok = c.v === "@me" ? dtIsMine(t) : c.v === "" ? !t.assignee : t.assignee.toUpperCase() === c.v.toUpperCase();
+  else if (c.f === "priority") ok = t.priority === Number(c.v);
+  else if (c.f === "label") ok = t.label.toLowerCase() === c.v.trim().toLowerCase();
+  else if (c.f === "status") {
+    const s = dtState(t, t0);
+    ok = c.v === "progress" ? (s === "progress" || s === "starts" || (s === "due" && !!t.start)) : c.v === "notstarted" ? (!!t.start && t.start > t0)
+      : c.v === "duetoday" ? s === "due" : c.v === "overdue" ? s === "overdue" : false;
+  }
+  else if (c.f === "due") ok = c.v === "none" ? !t.due : c.v === "today" ? t.due === t0 : c.v === "week" ? (!!t.due && t.due <= dtPlus(7)) : c.v === "month" ? (!!t.due && t.due <= dtPlus(30)) : false;
+  else if (c.f === "repeat") ok = !!t.repeat;
+  else return true;
+  return c.op === "isnot" ? !ok : ok;
+}
+// Day lists show the open subtasks of every task they list, whatever the subtasks' own dates.
+function dtWithKids(list) {
+  const ids = new Set(list.map(t => t.id));
+  return list.concat(dtOpenTasks().filter(t => t.parent && ids.has(t.parent) && !ids.has(t.id)));
+}
+function dtViewTasks(id, day) {
   const open = dtOpenTasks();
-  if (!open.length) return `<div class="empty-section">No open tasks.</div>`;
+  if (id === "today") return open.filter(t => dtOnDay(t, day || dtToday()));
+  if (id === "next7") return open.filter(dtInWeek);
+  if (id === "mine") return open.filter(dtIsMine);
+  if (id.indexOf("case:") === 0) return open.filter(t => t.case === id.slice(5));
+  if (id.indexOf("sv:") === 0) { const v = dtFindView(id.slice(3)); return v ? open.filter(t => v.conds.every(c => dtCondOk(t, c))) : []; }
+  return open;
+}
+function dtViewTitle(id) {
+  const day = dtDay || dtToday();
+  if (id === "today") return day === dtToday() ? "Today" : dtLong(day);
+  if (id.indexOf("case:") === 0) return id.slice(5) || "Firm";
+  if (id.indexOf("sv:") === 0) { const v = dtFindView(id.slice(3)); return v ? v.name : "Saved view"; }
+  return ({ next7: "Next 7 days", mine: "My tasks", all: "All open tasks" })[id] || "Tasks";
+}
+function dtViewCaption(id) {
+  const day = dtDay || dtToday();
+  if (id === "today") return day === dtToday() ? "In progress, due, or overdue today." : "In progress or due on " + dtLong(day) + ".";
+  if (id === "next7") return "Starting, in progress, due, or overdue through " + dtLong(dtPlus(7)) + ".";
+  if (id === "mine") return dtMe() ? "Assigned to " + dtMe() + "." : "Enter your initials at the left to see the tasks assigned to you.";
+  if (id.indexOf("case:") === 0) return "Open tasks in " + (id.slice(5) || "the firm list") + ".";
+  if (id.indexOf("sv:") === 0) { const v = dtFindView(id.slice(3)); return v ? (v.shared ? "Saved view, shared with everyone who can open this dashboard." : "Saved view. Only you see it.") : "This saved view no longer exists."; }
+  return "Every open task, by case.";
+}
+function dtGroupHtml(list, top, keyOf, keys, labelOf) {
+  const kids = dtTree(list).kids;
+  return keys.map(k => {
+    const rows = top.filter(t => keyOf(t) === k);
+    if (!rows.length) return "";
+    const n = rows.reduce((a, t) => a + 1 + (kids.get(t.id) || []).length, 0);   // subtasks count, as in the rail
+    return `<div class="modal-section"><h3>${esc(labelOf(k))} <span style="color:#94a3b8;font-weight:500">(${n})</span></h3>${dtListHtml(list, { scope: "all" }, rows)}</div>`;
+  }).join("");
+}
+function dtCaseKeys(list) {
   const order = ALL_CASES.map(c => c.short_name);
-  const keys = [...new Set(open.map(t => t.case))].sort((a, b) => {
+  return [...new Set(list.map(t => t.case))].sort((a, b) => {
     const ia = a ? (order.indexOf(a) + 1 || 9e3) : 1e4, ib = b ? (order.indexOf(b) + 1 || 9e3) : 1e4;
     return ia - ib || a.localeCompare(b);
   });
-  return keys.map(k => {
-    const list = open.filter(t => t.case === k);
-    return `<div class="modal-section"><h3>${esc(k || "Firm")} <span style="color:#94a3b8;font-weight:500">(${list.length})</span></h3>${dtListHtml(list, { scope: "all" })}</div>`;
-  }).join("");
 }
-function dtRenderAll() {
-  mSub.innerHTML = `<span class="badge phase-settlement">Grouped by case</span>`;
-  mTabs.innerHTML = "";
-  currentCaseName = null;
-  currentTab = "dt-all";
-  mBody.innerHTML = `<div class="modal-section">${dtDb ? dtAddFormHtml("", true) : ""}</div><div id="dt-all">${dtAllBodyHtml()}</div>`;
-  modal.classList.add("open");
+function dtViewBodyHtml(id) {
+  const st = dtStatusHtml();
+  if (st) return st;
+  const day = dtDay || dtToday();
+  const list = dtViewTasks(id, day);
+  if (!list.length) {
+    return `<div class="empty-section">${id === "today" ? "Nothing is in progress or due on this day." : id === "mine" && !dtMe() ? "Your initials are not set." : "No open tasks in this view."}</div>`;
+  }
+  if (id === "today" || id === "next7") {
+    const full = dtWithKids(list);
+    return dtListHtml(full, { showCase: true, scope: "all", day: id === "today" ? day : dtToday() }, dtTree(full).top.sort(dtCmpDay));
+  }
+  const tree = dtTree(list);
+  if (id === "mine") return dtListHtml(list, { showCase: true, scope: "all" }, tree.top.sort(dtCmpDay));
+  if (id.indexOf("case:") === 0) return dtCaseBodyHtml(id.slice(5), "all");
+  if (id.indexOf("sv:") === 0) {
+    const v = dtFindView(id.slice(3));
+    const top = tree.top.sort(v.sort === "priority" ? dtCmpPri : v.sort === "start" ? dtCmpStart : dtCmp);
+    if (v.group === "case") return dtGroupHtml(list, top, t => t.case, dtCaseKeys(top), k => k || "Firm");
+    if (v.group === "assignee") {
+      const keys = [...new Set(top.map(t => t.assignee.toUpperCase()))].sort((a, b) => (a ? 0 : 1) - (b ? 0 : 1) || a.localeCompare(b));
+      return dtGroupHtml(list, top, t => t.assignee.toUpperCase(), keys, k => k || "Unassigned");
+    }
+    if (v.group === "due") return dtGroupHtml(list, top, dtBucket, ["Overdue", "In Progress", "This Week", "Later", "No Due Date"], k => k);
+    return dtListHtml(list, { showCase: true, scope: "all" }, top);
+  }
+  return dtGroupHtml(list, tree.top, t => t.case, dtCaseKeys(tree.top), k => k || "Firm");
 }
-// Redraw every task view on screen. Add forms sit outside the redrawn parts,
-// so typing in one survives a database update.
+function dtRailHtml() {
+  const btn = (id, name, n) => `<button type="button" class="tv-v${dtView === id ? " active" : ""}" data-dt-act="view" data-id="${esc(id)}"${dtView === id ? ' aria-current="true"' : ""}><span>${esc(name)}</span><span class="n">${n}</span></button>`;
+  const count = id => dtLoaded && !dtProblem ? dtViewTasks(id, dtToday()).length : "";
+  const saved = dtAllViews();
+  const cases = dtCaseKeys(dtOpenTasks());
+  return `<h3>Views</h3>${DT_VIEWS.map(([id, name]) => btn(id, name, count(id))).join("")}
+    <h3>Saved views</h3>${saved.map(v => btn("sv:" + v.id, v.name + (v.shared ? " (shared)" : ""), count("sv:" + v.id))).join("")}
+    <button type="button" class="tv-link" data-dt-act="view-new">New saved view</button>
+    ${cases.length ? `<h3>Cases</h3>${cases.map(k => btn("case:" + k, k || "Firm", count("case:" + k))).join("")}` : ""}`;
+}
+function dtRenderMe() {
+  const el = document.getElementById("tv-me");
+  if (!el) return;
+  const me = dtMe();
+  el.innerHTML = me && !dtMeEditing
+    ? `Your initials: <strong>${esc(me)}</strong> <button type="button" class="tv-link" data-dt-act="me-edit">Change</button>`
+    : `<form class="dt-add" data-dt-form="me" style="margin:0"><label class="dt-il">Your initials <input name="initials" value="${esc(me)}" maxlength="6" size="6" required autocomplete="off"></label><button type="submit">Save</button></form><div style="margin-top:4px">Used for My tasks and for reminders. Saved for you only.</div>`;
+}
+function dtRenderView() {
+  const page = document.getElementById("tasks-view");
+  if (!page || page.hidden) return;
+  if (dtView.indexOf("sv:") === 0 && dtLoaded && !dtFindView(dtView.slice(3))) dtView = "today";
+  document.getElementById("tv-rail").innerHTML = dtRailHtml();
+  document.getElementById("tv-title").textContent = dtViewTitle(dtView);
+  const n = dtLoaded && !dtProblem ? dtViewTasks(dtView, dtDay || dtToday()).length : "—";
+  document.getElementById("tv-count").textContent = n;
+  const sv = dtView.indexOf("sv:") === 0 ? dtFindView(dtView.slice(3)) : null;
+  document.getElementById("tv-edit-view").hidden = !sv;
+  const days = document.getElementById("tv-days");
+  if (dtView === "today") {
+    const cur = dtDay || dtToday();
+    days.innerHTML = [0, 1, 2, 3, 4, 5, 6].map(i => {
+      const d = dtPlus(i), x = parseTaskDate(d);
+      return `<button type="button" class="${d === cur ? "active" : ""}" data-dt-act="day" data-id="${d}"${d === cur ? ' aria-current="date"' : ""}><span>${i === 0 ? "Today" : x.toLocaleDateString("en-US", { weekday: "short" })}</span><strong>${esc(dtShort(d))}</strong></button>`;
+    }).join("");
+    days.hidden = false;
+  } else { days.innerHTML = ""; days.hidden = true; }
+  document.getElementById("tv-cap").textContent = dtViewCaption(dtView);
+  const add = document.getElementById("tv-add");
+  if (dtDb) {
+    const typed = add.querySelector("input[name=title]");
+    if (add.dataset.n !== String(ALL_CASES.length) && !(typed && typed.value)) { add.innerHTML = dtAddFormHtml("", true); add.dataset.n = String(ALL_CASES.length); }
+  }
+  document.getElementById("dt-all").innerHTML = dtViewBodyHtml(dtView);
+}
+function dtSetPage(p) {
+  const tasks = p === "tasks";
+  document.getElementById("overview-view").hidden = tasks;
+  document.getElementById("tasks-view").hidden = !tasks;
+  document.querySelectorAll("#page-tabs button").forEach(b => {
+    const on = b.dataset.id === p;
+    b.classList.toggle("active", on);
+    if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
+  if (tasks) { dtRenderMe(); dtRenderDesk(); dtRenderView(); }
+}
+function dtShowTasks(view) { if (view) dtView = view; dtSetPage("tasks"); window.scrollTo(0, 0); }
+
+// ---- Saved view editor -------------------------------------------
+function dtValCtl(f, v) {
+  const sel = pairs => `<select name="v" aria-label="Value">${pairs.map(([val, text]) => `<option value="${esc(val)}"${String(val) === String(v) ? " selected" : ""}>${esc(text)}</option>`).join("")}</select>`;
+  if (f === "case") return sel([["", "Firm (no case)"]].concat(ALL_CASES.map(c => [c.short_name, c.short_name])));
+  if (f === "assignee") return sel([["@me", "Me"], ["", "Unassigned"]].concat(dtInitialsList().map(p => [p.initials, p.name ? p.name + " (" + p.initials + ")" : p.initials])));
+  if (f === "priority") return sel([1, 2, 3, 4].map(p => [String(p), "P" + p]));
+  if (f === "label") return `<input name="v" value="${esc(v)}" list="dt-labels" autocomplete="off" aria-label="Value" placeholder="Label" maxlength="30">`;
+  if (f === "status") return sel([["progress", "In progress"], ["notstarted", "Not started yet"], ["duetoday", "Due today"], ["overdue", "Overdue"]]);
+  if (f === "due") return sel([["today", "Today"], ["week", "Within 7 days"], ["month", "Within 30 days"], ["none", "No due date"]]);
+  return sel([["yes", "Yes"]]);
+}
+function dtCondRowHtml(c) {
+  return `<div class="tv-cond"><select name="f" aria-label="Field" data-dt-act="cond-field">${Object.keys(DT_FIELDS).map(k => `<option value="${k}"${k === c.f ? " selected" : ""}>${DT_FIELDS[k]}</option>`).join("")}</select>
+    <select name="op" aria-label="Is or is not"><option value="is"${c.op === "is" ? " selected" : ""}>is</option><option value="isnot"${c.op === "isnot" ? " selected" : ""}>is not</option></select>
+    <span class="tv-val">${dtValCtl(c.f, c.v)}</span><button type="button" class="tv-link" data-dt-act="cond-del">Remove</button></div>`;
+}
+function dtOpenViewEditor(id) {
+  const v = id ? dtFindView(id) : null;
+  if (id && !v) return;
+  dtViewEditing = id || "";
+  const def = v || { name: "", conds: [{ f: "label", op: "is", v: "" }], group: "none", sort: "due", shared: false };
+  const opt = (pairs, cur) => pairs.map(([val, s]) => `<option value="${val}"${val === cur ? " selected" : ""}>${s}</option>`).join("");
+  const el = document.getElementById("tv-editor");
+  el.innerHTML = `<form data-dt-form="view">
+    <h3>${v ? "Edit saved view" : "New saved view"}</h3>
+    <div class="dt-form" style="padding-top:8px">
+      ${dtField("View name", `<input name="name" value="${esc(def.name)}" maxlength="60" required>`, "dt-wide")}
+    </div>
+    <div class="tv-cap" style="margin:8px 0 6px;font-weight:600;color:#334155">Show tasks that match all of these</div>
+    <div id="tv-conds">${(def.conds.length ? def.conds : [{ f: "label", op: "is", v: "" }]).map(dtCondRowHtml).join("")}</div>
+    <button type="button" class="tv-link" data-dt-act="cond-add" style="padding-left:0">Add a condition</button>
+    <div class="dt-form" style="padding-top:8px">
+      ${dtField("Group by", `<select name="group">${opt([["none", "No grouping"], ["case", "Case"], ["assignee", "Assigned to"], ["due", "Due date"]], def.group)}</select>`)}
+      ${dtField("Sort by", `<select name="sort">${opt([["due", "Due date"], ["priority", "Priority"], ["start", "Start date"]], def.sort)}</select>`)}
+      ${dtField("Who sees this view", `<select name="scope">${opt([["me", "Only me"], ["team", "Everyone on the team"]], def.shared ? "team" : "me")}</select>`)}
+      <div class="dt-form-btns"><button type="submit" class="dt-btn">Save view</button><button type="button" class="dt-btn dt-cancel" data-dt-act="view-cancel">Cancel</button>${v ? `<button type="button" class="dt-btn dt-cancel" data-dt-act="view-del">Delete this view</button>` : ""}</div>
+    </div></form>`;
+  el.hidden = false;
+  const f = el.querySelector("input[name=name]"); if (f) f.focus();
+}
+function dtCloseViewEditor() {
+  dtViewEditing = null;
+  const el = document.getElementById("tv-editor");
+  el.hidden = true; el.innerHTML = "";
+}
+function dtDropPrivateView(id) { VIEW.taskViews = (VIEW.taskViews || []).filter(v => v.id !== id); }
+async function dtSaveView(form) {
+  const fd = new FormData(form);
+  const name = String(fd.get("name") || "").trim();
+  if (!name) return;
+  const conds = [...form.querySelectorAll(".tv-cond")].map(r => ({
+    f: r.querySelector("[name=f]").value, op: r.querySelector("[name=op]").value, v: String((r.querySelector("[name=v]") || {}).value || "")
+  })).filter(c => !(c.f === "label" && !c.v.trim()));
+  const old = dtViewEditing ? dtFindView(dtViewEditing) : null;
+  const id = old ? old.id : "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const def = { name, conds, group: String(fd.get("group") || "none"), sort: String(fd.get("sort") || "due") };
+  let shared = fd.get("scope") === "team";
+  if (shared) {
+    try {
+      if (!dtDb) throw new Error("no database");
+      await dtDb.collection("task_views").doc(id).set(Object.assign({ by: dtMe() }, def));
+      dtDropPrivateView(id);
+    } catch (e) { shared = false; showToast("That view could not be shared. It was saved for you only."); }
+  }
+  if (!shared) {
+    if (old && old.shared && dtDb) { try { await dtDb.collection("task_views").doc(id).delete(); } catch (e) {} }
+    dtDropPrivateView(id);
+    VIEW.taskViews = (VIEW.taskViews || []).concat([dtNormView(id, def, false)]).slice(-20);
+  }
+  savePrefs();
+  if (shared && !dtShared.some(v => v.id === id)) dtShared = dtShared.concat([dtNormView(id, def, true)]);
+  dtCloseViewEditor();
+  dtView = "sv:" + id;
+  dtRenderView();
+}
+async function dtDeleteView(id) {
+  const v = dtFindView(id);
+  if (!v) return;
+  if (v.shared) {
+    try { await dtDb.collection("task_views").doc(id).delete(); dtShared = dtShared.filter(x => x.id !== id); }
+    catch (e) { dtWriteErr(e); return; }
+  } else { dtDropPrivateView(id); savePrefs(); }
+  dtCloseViewEditor();
+  dtView = "today";
+  dtRenderView();
+  showToast("Saved view deleted.");
+}
+
+// Redraw every task view on screen. Add forms and the saved-view editor sit
+// outside the redrawn parts, so typing in one survives a database update.
 function dtRefreshAll() {
   const ef = document.querySelector("form[data-dt-form=edit]");
   const kept = ef && ef.dataset.id === dtEditing ? Object.fromEntries(new FormData(ef)) : null;
   if (dtEditing && !DT.some(t => t.id === dtEditing && t.status === "open")) dtEditing = null;
+  dtFillLists();
   dtRenderWeek();
   const next = document.getElementById("dt-next");
   if (next) next.innerHTML = dtNextHtml(next.dataset.case);
@@ -1854,8 +2326,7 @@ function dtRefreshAll() {
     const n = document.getElementById("dt-case-n");
     if (n) n.textContent = "(" + dtOpenTasks().filter(t => t.case === cs.dataset.case).length + ")";
   }
-  const all = document.getElementById("dt-all");
-  if (all) all.innerHTML = dtAllBodyHtml();
+  dtRenderView();
   if (kept) document.querySelectorAll("form[data-dt-form=edit]").forEach(f => {
     Object.entries(kept).forEach(([k, v]) => { const el = f.elements[k]; if (el) el.value = v; });
   });
@@ -1889,19 +2360,53 @@ document.addEventListener("click", ev => {
     const inp = document.querySelector(`input.dt-date[data-id="${CSS.escape(id)}"]`);
     if (inp) { inp.focus(); try { inp.showPicker && inp.showPicker(); } catch (e) {} }
   }
+  else if (a === "page") dtSetPage(id === "tasks" ? "tasks" : "overview");
+  else if (a === "view") { dtView = id; if (id === "today") dtDay = ""; dtEditing = null; dtRenderView(); }
+  else if (a === "day") { dtDay = id === dtToday() ? "" : id; dtEditing = null; dtRenderView(); }
+  else if (a === "view-new") dtOpenViewEditor("");
+  else if (a === "view-edit") { if (dtView.indexOf("sv:") === 0) dtOpenViewEditor(dtView.slice(3)); }
+  else if (a === "view-cancel") dtCloseViewEditor();
+  else if (a === "view-del") { if (dtViewEditing) dtDeleteView(dtViewEditing); }
+  else if (a === "cond-add") {
+    const box = document.getElementById("tv-conds");
+    if (box && box.children.length < 6) box.insertAdjacentHTML("beforeend", dtCondRowHtml({ f: "case", op: "is", v: "" }));
+  }
+  else if (a === "cond-del") { const row = el.closest(".tv-cond"); if (row) row.remove(); }
+  else if (a === "me-edit") { dtMeEditing = true; dtRenderMe(); const f = document.querySelector("form[data-dt-form=me] input"); if (f) f.focus(); }
+  else if (a === "notify-on") dtNotifyAsk();
+  else if (a === "notify-manage") { if (dtDesk && dtDesk.permissions) dtDesk.permissions.manage().then(dtNotifyRefresh, () => {}); }
+  else if (a === "install") {
+    if (dtDesk && dtDesk.install) {
+      const call = dtInstall === "installed" && dtDesk.install.open ? dtDesk.install.open() : dtDesk.install.request();
+      call.then(dtNotifyRefresh, () => {});
+    }
+  }
 });
 document.addEventListener("change", ev => {
   const el = ev.target.closest("[data-dt-act]");
   if (!el) return;
   const a = el.dataset.dtAct, id = el.dataset.id;
   if (a === "done") {
-    const done = el.checked;
+    const done = el.checked, t = DT.find(x => x.id === id);
     dtWrite(id, { status: done ? "done" : "open", completed_at: done ? new Date().toISOString() : "" });
-    if (done) showToast("Task completed.");
+    if (!done) return;
+    const nx = t && t.repeat ? dtNextDoc(t, dtToday()) : null;
+    if (nx && !DT.some(x => x.id === nx.id)) {
+      dtWrite(nx.id, nx.data, true);
+      showToast("Task completed. The next one is due " + dtShort(nx.data.due) + ".");
+    } else showToast("Task completed.");
   } else if (a === "due") {
     dtResched = null;
-    dtWrite(id, { due: el.value || "" });
+    const t = DT.find(x => x.id === id), due = el.value || "";
+    // Moving the due date moves the start date with it, so the working window keeps its length.
+    const data = { due };
+    if (t && t.start && t.due && due) data.start = dtAddDays(due, -dtDiffDays(t.start, t.due));
+    else if (t && t.start && due && t.start > due) data.start = "";
+    dtWrite(id, data);
     dtRefreshAll();
+  } else if (a === "cond-field") {
+    const row = el.closest(".tv-cond"), val = row && row.querySelector(".tv-val");
+    if (val) val.innerHTML = dtValCtl(el.value, "");
   }
 });
 document.addEventListener("focusout", ev => {
@@ -1910,6 +2415,16 @@ document.addEventListener("focusout", ev => {
   }
 });
 document.addEventListener("submit", ev => {
+  const vf = ev.target.closest("form[data-dt-form=view]");
+  if (vf) { ev.preventDefault(); dtSaveView(vf); return; }
+  const mf = ev.target.closest("form[data-dt-form=me]");
+  if (mf) {
+    ev.preventDefault();
+    VIEW.initials = String(new FormData(mf).get("initials") || "").trim().toUpperCase().slice(0, 6);
+    dtMeEditing = false;
+    savePrefs(); dtRenderMe(); dtRefreshAll();
+    return;
+  }
   const ef = ev.target.closest("form[data-dt-form=edit]");
   if (ef) {
     ev.preventDefault();
@@ -1920,9 +2435,25 @@ document.addEventListener("submit", ev => {
     const old = DT.find(t => t.id === id);
     let parent = String(fd.get("parent") || "");
     if (old && kase !== old.case) parent = "";   // a subtask stays in its parent's case
+    const start = String(fd.get("start") || ""), due = String(fd.get("due") || "");
+    const repeat = DT_REPEAT.includes(String(fd.get("repeat"))) ? String(fd.get("repeat")) : "";
+    if (start && due && start > due) { showToast("The start date is after the due date."); return; }
+    if (repeat && !due) { showToast("A repeating task needs a due date."); return; }
+    // The day of the month a monthly or yearly series falls on: kept while the
+    // dates are unchanged, so a short month does not shift the months after it.
+    let dom = 0;
+    if (repeat === "monthly" || repeat === "yearly") {
+      dom = old && old.repeat === repeat && old.due === due && old.repeat_dom ? old.repeat_dom : parseTaskDate(due).getDate();
+    }
+    const rt = String(fd.get("remind_time") || ""), dt = String(fd.get("due_time") || "");
     dtEditing = null;
-    dtWrite(id, { title, case: kase, parent, due: String(fd.get("due") || ""), priority: Number(fd.get("priority")) || 2,
-      assignee: String(fd.get("assignee") || "").trim(), notes: String(fd.get("notes") || "") });
+    dtWrite(id, { title, case: kase, parent, start, due, due_time: /^\d{2}:\d{2}$/.test(dt) ? dt : "",
+      priority: Number(fd.get("priority")) || 2,
+      assignee: String(fd.get("assignee") || "").trim(), label: String(fd.get("label") || "").trim().slice(0, 30),
+      repeat, repeat_every: Math.max(1, Math.min(99, Math.floor(Number(fd.get("repeat_every"))) || 1)), repeat_dom: dom,
+      remind: ["start", "due", "both"].includes(String(fd.get("remind"))) ? String(fd.get("remind")) : "",
+      remind_time: /^\d{2}:\d{2}$/.test(rt) ? rt : "09:00",
+      notes: String(fd.get("notes") || "") });
     dtRefreshAll();
     return;
   }
@@ -1932,24 +2463,114 @@ document.addEventListener("submit", ev => {
   const fd = new FormData(f);
   const title = String(fd.get("title") || "").trim();
   if (!title) return;
+  const start = String(fd.get("start") || ""), due = String(fd.get("due") || "");
+  if (start && due && start > due) { showToast("The start date is after the due date."); return; }
   const id = "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const parent = String(fd.get("parent") || "");
   if (parent) dtOpen.add(parent);
   dtWrite(id, {
-    title, case: String(fd.get("case") || ""), due: String(fd.get("due") || ""), due_time: "",
+    title, case: String(fd.get("case") || ""), start, due, due_time: "",
     priority: Number(fd.get("priority")) || 2, parent, assignee: String(fd.get("assignee") || "").trim(),
-    notes: "", status: "open", created_at: new Date().toISOString(), completed_at: "",
+    label: "", notes: "", repeat: "", repeat_every: 1, repeat_dom: 0, series: "", remind: "", remind_time: "09:00",
+    status: "open", created_at: new Date().toISOString(), completed_at: "",
     created_by: "page", source: ""
   }, true);
   f.reset();
 });
+
+// ---- Desktop app: reminders --------------------------------------
+// Reminders exist only where the dashboard is installed as a desktop app
+// (the `desktop` capability with the "notifications" permission) and only
+// while that app is running. Each reminder shows once per computer per day.
+let dtDesk = null, dtNotify = "", dtInstall = "";
+const dtSeen = (function () { try { return JSON.parse(localStorage.getItem("case-dashboard-reminded") || "{}") || {}; } catch (e) { return {}; } })();
+function dtIcon() {
+  const c = document.createElement("canvas"); c.width = c.height = 256;
+  const g = c.getContext("2d"), r = 56;
+  g.fillStyle = "#1e40af";
+  g.beginPath(); g.moveTo(r, 0); g.arcTo(256, 0, 256, 256, r); g.arcTo(256, 256, 0, 256, r); g.arcTo(0, 256, 0, 0, r); g.arcTo(0, 0, 256, 0, r); g.closePath(); g.fill();
+  g.strokeStyle = "#ffffff"; g.lineWidth = 24; g.lineCap = "round"; g.lineJoin = "round";
+  g.beginPath(); g.moveTo(68, 134); g.lineTo(112, 178); g.lineTo(190, 84); g.stroke();
+  return c.toDataURL("image/png");
+}
+function dtRenderDesk() {
+  const el = document.getElementById("tv-desk");
+  if (!el) return;
+  let h = "";
+  if (dtNotify === "granted") h = "Desktop reminders are on for this computer.";
+  else if (dtNotify === "prompt") h = `Desktop reminders are off. <button type="button" class="dt-btn" data-dt-act="notify-on">Turn on reminders</button>`;
+  else if (dtNotify === "denied") h = `Desktop reminders are turned off for this app. <button type="button" class="dt-btn dt-cancel" data-dt-act="notify-manage">Open permissions</button>`;
+  else if (dtInstall === "available") h = `Reminders need the desktop app. <button type="button" class="dt-btn" data-dt-act="install">Install as app</button>`;
+  else if (dtInstall === "installed") h = "Reminders appear in the installed desktop app while it is running." + (dtDesk && dtDesk.install && dtDesk.install.open ? ` <button type="button" class="dt-btn dt-cancel" data-dt-act="install">Open app</button>` : "");
+  el.innerHTML = h;
+}
+async function dtNotifyRefresh() {
+  dtNotify = ""; dtInstall = "";
+  if (dtDesk && dtDesk.notification && dtDesk.permissions) {
+    try { dtNotify = await dtDesk.permissions.state("notifications"); } catch (e) { dtNotify = "unavailable"; }
+  } else if (dtDesk && dtDesk.install) {
+    try { dtInstall = await dtDesk.install.state(); } catch (e) { dtInstall = "unavailable"; }
+  }
+  dtRenderDesk();
+  dtRemindTick();
+}
+async function dtNotifyAsk() {
+  if (!(dtDesk && dtDesk.permissions)) return;
+  try { await dtDesk.permissions.request(["notifications"]); } catch (e) {}
+  dtNotifyRefresh();
+}
+function dtRemindTick() {
+  if (dtNotify !== "granted" || !dtLoaded || dtProblem || !(dtDesk && dtDesk.notification)) return;
+  const today = dtToday(), now = new Date(), me = dtMe();
+  const hm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+  Object.keys(dtSeen).forEach(k => { if (dtSeen[k] !== today) delete dtSeen[k]; });
+  let n = 0;
+  dtOpenTasks().forEach(t => {
+    if (!t.remind || hm < t.remind_time) return;
+    if (t.assignee && me && t.assignee.toUpperCase() !== me) return;   // a reminder goes to the person the task is assigned to
+    const kinds = [];
+    if ((t.remind === "due" || t.remind === "both") && t.due === today) kinds.push("due");
+    else if ((t.remind === "start" || t.remind === "both") && t.start === today) kinds.push("start");
+    kinds.forEach(k => {
+      const key = t.id + "|" + k;
+      if (dtSeen[key] || n >= 4) return;
+      dtSeen[key] = today; n++;
+      const where = t.case ? " (" + dtCaseLabel(t.case) + ")" : "";
+      const body = k === "start" ? "Starts today: " + t.title + where + "." + (t.due ? " Due " + dtLong(t.due) + "." : "") : "Due today: " + t.title + where + ".";
+      try { dtDesk.notification.show({ body: body.slice(0, 300) }).catch(() => {}); } catch (e) {}
+    });
+  });
+  if (n) { try { localStorage.setItem("case-dashboard-reminded", JSON.stringify(dtSeen)); } catch (e) {} }
+}
+async function dtDeskStart() {
+  try { dtDesk = await window.claude.use("desktop"); } catch (e) { dtDesk = null; }
+  if (!dtDesk) return;
+  if (dtDesk.app && dtDesk.app.dock) { try { dtDesk.app.dock.setIcon(dtIcon()).catch(() => {}); } catch (e) {} }
+  await dtNotifyRefresh();
+  setInterval(dtRemindTick, 60000);
+}
+// The firm's people (meta/people, written by Claude from the firm settings):
+// the assignee pick list, and the viewer's own initials by the hash of their email.
+async function dtLoadPeople(db, emailHash) {
+  try {
+    const snap = await db.doc("meta/people").get();
+    const arr = snap.exists ? (snap.data() || {}).people : null;
+    if (!Array.isArray(arr)) return;
+    dtPeople = arr.filter(p => p && p.initials).slice(0, 200).map(p => ({ initials: String(p.initials).trim().toUpperCase(), name: String(p.name || "") }));
+    const mine = emailHash ? arr.find(p => p && p.key === emailHash && p.initials) : null;
+    dtRosterMe = mine ? String(mine.initials).trim().toUpperCase() : "";
+    dtRenderMe(); dtRefreshAll();
+  } catch (e) {}
+}
 async function dtStart() {
+  document.getElementById("page-tabs").hidden = false;
   dtRefreshAll();
   for (let i = 0; i < 50 && !(window.claude && typeof window.claude.use === "function"); i++) {
     await new Promise(r => setTimeout(r, 100));
   }
   if (window.claude && typeof window.claude.use === "function") {
     try { dtDb = await window.claude.use("db"); } catch (e) { dtDb = null; }
+    dtDeskStart();
   }
   if (!dtDb) { dtLoaded = true; dtProblem = "The task database isn't reachable. Open this page on claude.ai while signed in."; dtRefreshAll(); return; }
   const timer = setTimeout(() => { if (!dtLoaded) { dtLoaded = true; dtProblem = "Tasks are taking a while to load. They'll appear when the database answers."; dtRefreshAll(); } }, 10000);
@@ -1957,15 +2578,21 @@ async function dtStart() {
     clearTimeout(timer); dtLoaded = true; dtProblem = "";
     DT = snap.docs.filter(d => d.exists).map(d => dtNorm(d.id, d.data() || {}));
     dtRefreshAll();
+    dtRemindTick();
   }, () => { clearTimeout(timer); dtLoaded = true; dtProblem = "Couldn't read the task database. Reload the page to try again."; dtRefreshAll(); });
+  dtDb.collection("task_views").onSnapshot(snap => {
+    dtShared = snap.docs.filter(d => d.exists).map(d => dtNormView(d.id, d.data() || {}, true));
+    dtRenderView();
+  }, () => {});
 }
 
 // =================================================================
 // SHARED DATA AND PERSONAL VIEW
 // Case entries live in this page's database (cases/<short_name>), written by
 // each case manager's Claude. Each viewer's followed cases come from
-// follows/<sha256 of their email, lowercased>, and their hide/pin choices are
-// private to them (data/users/<id>/dashboard; browser storage as a fallback).
+// follows/<sha256 of their email, lowercased>, and their hide/pin choices,
+// initials and private saved task views are private to them
+// (data/users/<id>/dashboard; browser storage as a fallback).
 // Without the database the page shows the CASES snapshot above, every case.
 // =================================================================
 let _prefsRef = null, _prefsTimer = null;
@@ -1974,12 +2601,15 @@ function applyPrefs(p) {
   VIEW.pinned = Array.isArray(p && p.pinned) ? p.pinned.slice() : [];
   VIEW.showAll = !!(p && p.showAll);
   VIEW.localRoot = p && typeof p.localRoot === "string" ? p.localRoot : "";
+  VIEW.initials = p && typeof p.initials === "string" ? p.initials.trim().toUpperCase().slice(0, 6) : "";
+  VIEW.taskViews = Array.isArray(p && p.taskViews) ? p.taskViews.slice(0, 20).map((v, i) => dtNormView((v && v.id) || "v" + i, v || {}, false)) : [];
 }
 function loadLocalPrefs() {
   try { const s = JSON.parse(localStorage.getItem("case-dashboard-prefs") || "null"); if (s) applyPrefs(s); } catch (e) {}
 }
 function savePrefs() {
-  const p = { hidden: VIEW.hidden, pinned: VIEW.pinned, showAll: VIEW.showAll, localRoot: VIEW.localRoot };
+  const p = { hidden: VIEW.hidden, pinned: VIEW.pinned, showAll: VIEW.showAll, localRoot: VIEW.localRoot, initials: VIEW.initials,
+    taskViews: (VIEW.taskViews || []).map(v => ({ id: v.id, name: v.name, conds: v.conds, group: v.group, sort: v.sort })) };
   try { localStorage.setItem("case-dashboard-prefs", JSON.stringify(p)); } catch (e) {}
   if (_prefsRef) {
     clearTimeout(_prefsTimer);
@@ -1990,6 +2620,7 @@ function refreshView(panels) {
   updateCaseCount();
   renderCards(currentFilter);
   if (panels) { loadWeekEvents(); loadWeekTodos(); }
+  if (DASH_TASKS) { dtRenderMe(); dtRenderView(); }
 }
 function togglePref(act, sn) {
   const list = act === "pin" ? VIEW.pinned : VIEW.hidden;
@@ -2063,6 +2694,7 @@ async function startSharedView() {
   }
   refreshView(true);
   showDecisionsPointer(db, emailHash);
+  if (DASH_TASKS) dtLoadPeople(db, emailHash);
   db.collection("cases").onSnapshot(snap => {
     const docs = snap.docs.filter(d => d.exists).map(d => d.data()).filter(c => c && c.short_name);
     if (!docs.length) return; // database not filled yet: keep the snapshot

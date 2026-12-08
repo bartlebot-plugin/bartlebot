@@ -2,6 +2,19 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v2.17.1 — 2026-12-08
+
+- **Protocols template §12, "Tags and Labels."** One rule for both task apps: tasks are classified by case through the case's list, never by a tag or label; Claude adds no tag or label unless the user asks; a firm that wants them may use Todoist's labels or the Task List's label field to mark the kind of work. A firm's own protocols may still say not to use them at all.
+
+## v2.17.0 — 2026-12-08
+
+- **Built-in Task List: a Tasks page on the Case Dashboard.** For firms that do not use Todoist. The dashboard gains Overview and Tasks tabs. The Tasks page has Today (with a seven-day strip), Next 7 days, My tasks, All open, and a view for each case, and "See all tasks" now opens it. Todoist firms and firms with no task app see no change.
+- **Start dates.** A task can have a start date as well as a due date. It shows as in progress in each day's list from the start date through the due date, and in the This Week card. Rescheduling the due date from the list moves the start date with it. The daily brief and the morning run list tasks in progress along with tasks due.
+- **Repeating tasks.** Daily, every weekday, weekly, monthly, or yearly, at any interval. The next occurrence is created when the current one is checked off, never on a schedule, and keeps the same number of days between start and due.
+- **Assignees, labels, saved views.** The assignee box offers the firm's people (a new `meta/people` document in the dashboard's database, written from the firm settings People table). A task can carry one optional label. People can save filtered views of their own, private or shared with the team (a new `task_views` collection).
+- **Desktop reminders.** In the dashboard installed as a desktop app, a person can turn on reminders: a notification on a task's start date, due date, or both, sent to the person it is assigned to. Reminders appear only while that app is running; there are no phone notifications. The page asks for the notifications permission and no other.
+- **Rebuild needed.** A Task List firm's existing dashboard gets these changes when it is rebuilt from the new template and republished with the full `capabilities` declaration (which now includes the `task_views` rule and `desktop`), and `meta/people` is written. Tasks already in the database need no change.
+
 ## v2.16.0 — 2026-12-07
 
 - **New template: `CA Depo Notice.dotx`.** A California superior court deposition notice on line-numbered pleading paper, built from `CA Pleading.dotx`: caption page, the notice with sections for the deponent (alternative paragraphs for a party's officer, managing agent, or employee and for a non-party served by subpoena), the deposition officer and method of recording, and the documents to be produced (`{BODY}`), the counsel signature block, and a proof of service. Listed in the word-templates skill and the Word conventions' template set; the draft-deposition-outline skill uses it in California state court and, in other state courts, copies the format of a notice the firm has served there before adapting a pleading shell.

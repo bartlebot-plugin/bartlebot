@@ -172,7 +172,7 @@ Copy `skills/case-analysis/scripts/link_case_files.py`, `skills/opinion-summary/
 Ask where the firm's tasks should live (AskUserQuestion), one choice:
 
 - **Todoist** — needs a Todoist account for each user and the Todoist connector in Claude. Reminders and phone notifications come from Todoist. One Todoist project per case.
-- **The built-in Task List** — no new account: the tasks live in the Case Dashboard (a private claude.ai page, built now), in its own database. People add and check off tasks on the dashboard. It sends no reminders; the daily brief surfaces tasks that are due.
+- **The built-in Task List** — no new account: the tasks live in the Case Dashboard (a private claude.ai page, built now), in its own database. People add and check off tasks on the dashboard, where a task can also have a start date, repeat, and be assigned to someone on the team. It sends no phone reminders (a person who installs the dashboard as a desktop app can turn on desktop reminders, which appear only while that app is running); the daily brief surfaces tasks that are due.
 - **None** — no task app. Commands that would add tasks list them in chat and in their reports instead.
 
 Write `tasks.app` (`todoist`, `tasklist`, or `none`) in `_system/firm-settings.md`, then:

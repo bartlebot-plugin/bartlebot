@@ -113,7 +113,7 @@ In both modes, add one dated update-log line to each file changed, naming the ch
 
 ## Step 6: Tasks
 
-Read the task app (`tasks.app`; task-list skill): open tasks due today or earlier, assigned to the user or unassigned, P1 first. If the tool is not available in this run, say tasks could not be read.
+Read the task app (`tasks.app`; task-list skill): open tasks due today or earlier, and on the Task List the tasks in progress today (started and not yet due; task-list skill, Start Dates), assigned to the user or unassigned, P1 first. If the tool is not available in this run, say tasks could not be read.
 
 ## Step 7: One Report
 
@@ -128,7 +128,7 @@ Close the browser tab if one was opened. Deliver one consolidated report as the 
 
 **Deadlines (next 7 days)** — from the calendar and the case files, merged so each appears once, soonest first: [Day M/D] — [Case]: [deadline] ([days left]); a deadline not yet on the calendar is marked "proposed" with its protocols §11 entry
 
-**Action items** — most urgent first: tasks due today or overdue (P1 first); emails that ask for a response, decision, or document by today or tomorrow ([Sender] — [subject]: [what they need]); proposed calendar entries and tasks not covered above; case-file suggestions waiting for a decision, as a count per case with the Decisions page link or "run /manage-cases"
+**Action items** — most urgent first: tasks due today or overdue (P1 first), then tasks in progress with their due dates; emails that ask for a response, decision, or document by today or tomorrow ([Sender] — [subject]: [what they need]); proposed calendar entries and tasks not covered above; case-file suggestions waiting for a decision, as a count per case with the Decisions page link or "run /manage-cases"
 
 **Case updates** — one line per case that changed today: documents filed and where, case files changed (marking which came from email or the queue), calendar corrections. With `queue`, this section is empty.
 

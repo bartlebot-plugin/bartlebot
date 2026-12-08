@@ -1,6 +1,6 @@
 # Case Management System — Protocols
 
-*Version 1.17 — {setup-date}*
+*Version 1.18 — {setup-date}*
 
 ## Contents — read the sections your task needs, in full
 
@@ -484,7 +484,7 @@ All commands and skills that create tasks must follow these standards. **Always 
 `tasks.app` in `_system/firm-settings.md` names where tasks live:
 
 - **`todoist`** — Todoist, through the Todoist connector. Each case has its own Todoist project (table below).
-- **`tasklist`** — the built-in Task List: the tasks live in the Case Dashboard's own database (task-list skill), and people add, edit, complete, and reschedule them on the dashboard. One list for the firm; each task carries its case folder name. Dashboard URL: `{task-list-page-url}`
+- **`tasklist`** — the built-in Task List: the tasks live in the Case Dashboard's own database (task-list skill), and people add, edit, complete, and reschedule them on the dashboard's Tasks page, where a task can also have a start date, repeat, and carry a label. One list for the firm; each task carries its case folder name. Dashboard URL: `{task-list-page-url}`
 - **`none`** — no task app. Report the proposed tasks to the user in the chat and in the run report; do not record them anywhere.
 
 "Create a task" anywhere in the plugin means: in the app named here, after the confirmation table below. Where a skill says "project," read "the case's list" for the Task List.
@@ -516,9 +516,15 @@ Firm-level tasks that belong to no case (plugin maintenance, timesheet follow-up
 
 For tasks related to a brief or other major deliverable, use subtasks under a parent task for that deliverable. For example, a parent task "Draft Opposition to Motion to Sever and Stay" may have subtasks for research, outline, drafting sections, and cite-checking. (Task List: set each subtask's `parent` to the parent task's id.)
 
-### Tags
+### Tags and Labels
 
-Do not use tags. The case's list classifies items by case.
+Classify tasks by case through the case's list, never by a tag or label. Claude adds no tag or label to a task unless the user asks for one. A firm that wants them may use them to mark the kind of work ("Brief," "Discovery"): Todoist's labels, or the Task List's single label field, which the dashboard's saved views can filter on.
+
+### Start Dates and Repeating Tasks (Task List)
+
+- **Start date.** A task may have a start date as well as a due date. It then shows as in progress every day from the start date through the due date, so a brief due in two weeks stays on the day's list while it is being written. Give a task a start date when the user says when work on it begins.
+- **Repeating tasks.** A task may repeat daily, every weekday, weekly, monthly, or yearly. The next occurrence is created when the current one is checked off, never on a schedule (task-list skill).
+- **Reminders.** A task may ask for a desktop reminder, which appears only on a computer where the dashboard is installed as a desktop app and that app is running. Court deadlines are never left to a reminder; they go on the deadlines calendar (Section 11).
 
 ### Task Creation Rules
 
@@ -535,6 +541,8 @@ Before creating any task, present a summary table to the user:
 
 | # | Task | Case | Priority | Due | Parent Task |
 |---|------|------|----------|-----|-------------|
+
+Task List: add a Start column when any proposed task has a start date.
 
 Wait for explicit user confirmation before writing to the task app. If the user corrects any detail, update accordingly.
 

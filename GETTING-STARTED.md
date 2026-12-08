@@ -45,7 +45,7 @@ skill files, and points to the exact command.
 
 | Software | Used for |
 |---|---|
-| **Todoist** | Tasks, if the firm chooses it in setup: one project per case (protocols §12), phone reminders, the dashboard's task panels, the daily brief. Without it, use BartleBot's built-in **Task List** (kept in the Case Dashboard; no new account, no reminders; the daily brief lists what is due) or no task app. |
+| **Todoist** | Tasks, if the firm chooses it in setup: one project per case (protocols §12), phone reminders, the dashboard's task panels, the daily brief. Without it, use BartleBot's built-in **Task List** (kept in the Case Dashboard; no new account; start dates, repeating tasks, and saved views; no phone reminders; the daily brief lists what is due) or no task app. |
 | **Obsidian** | Browsing the case files as linked notes. Setup can install the folder settings (Section 4, Step 6). |
 | **Typora** (or another Markdown editor) | Reading and editing the case files, drafts, and other Markdown files in a formatted view outside Claude. |
 | **FreshBooks**, with an **n8n** (or similar) automation | Posting approved timesheets and keeping the matter and timekeeper lookup current (Section 10). Without it, timesheets drafts entries only. |
@@ -474,7 +474,10 @@ invoke them by name. The major ones:
 - **task-list** — the built-in Task List for firms that chose it instead of Todoist: the
   case tasks live in the Case Dashboard's own database. Other skills add, find,
   complete, and delete tasks there; you add, edit, check off, and reschedule them on
-  the dashboard, with arrows to hide or show subtasks.
+  the dashboard, with arrows to hide or show subtasks. The dashboard's Tasks page adds
+  start dates (a task stays on each day's list from its start date through its due
+  date), repeating tasks, assignees, labels, saved views, and, in the installed
+  desktop app, reminders.
 - **timesheets** — draft time entries from email, calendar, and daily
   activity, your own or (for a listed assistant) an attorney's (see Section 10). A
   timekeeper's rules file can cover everything since the last run, read your chats
