@@ -2,6 +2,10 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v2.17.2 — 2026-12-08
+
+- **Morning run: no closing message that repeats the report.** In a scheduled run, once the report is sent the run ends. If the app requires a final chat message, it is the single line "Report sent to your phone." and nothing from the report is repeated. The morning-run skill says so, and setup writes the same instruction at the end of the Morning run task prompt. A user with an existing Morning run task adds that sentence to its prompt.
+
 ## v2.17.1 — 2026-12-08
 
 - **Protocols template §12, "Tags and Labels."** One rule for both task apps: tasks are classified by case through the case's list, never by a tag or label; Claude adds no tag or label unless the user asks; a firm that wants them may use Todoist's labels or the Task List's label field to mark the kind of work. A firm's own protocols may still say not to use them at all.
