@@ -2,6 +2,14 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v2.18.0 — 2026-12-09
+
+- **New template: `CA Written Discovery.dotx`.** California superior court requests for production, special interrogatories, and requests for admission on line-numbered pleading paper, built from `CA Pleading.dotx`: caption page, propounding party / responding party / set number lines, an opening paragraph with bracketed alternatives, `{BODY}` (definitions, any instructions, and the requests), the counsel signature block, and a proof of service. Listed in the word-templates skill and the Word conventions' template set (new conventions §49); the discovery-draft skill uses it for California state-court discovery in place of the case's pleading shell.
+- **Discovery requests number themselves.** In all four written discovery templates, the list styles RFPs, Rogs, and RFAs each own one two-level list: level 1 is linked to the request style (RFP, Rog, RFA) and level 2 to its response style. In `Written Discovery - CAND.dotx` the Rog style had been tied to a plain "1." list and the RFA style had no numbering; both now print their labels like the other templates.
+- **New script: `discovery_styles.py`** (convert-to-word). Run on the `.docx` after `md2docx.py`, it removes each typed label ("REQUEST FOR PRODUCTION NO. 7:"), puts the paragraph in the RFP, Rog, or RFA style, and lists every typed cross-reference to another request so it can be corrected by hand. A set that was cut or reordered in markdown comes out numbered consecutively.
+- **Discovery drafting: check what was already served.** Before drafting, the discovery-draft skill compares the new requests against the requests already served and says which topics are covered; if the served sets are not in the case file, it asks for them.
+- **Case evaluation: a firm's own screening criteria.** A new optional firm setting, `practice.screening_criteria`, names a file holding the firm's threshold screens for new matters. When it is set, the case-evaluation skill runs those screens first and stops to ask the user if one fails. The skill itself holds no firm's criteria.
+
 ## v2.17.2 — 2026-12-08
 
 - **Morning run: no closing message that repeats the report.** In a scheduled run, once the report is sent the run ends. If the app requires a final chat message, it is the single line "Report sent to your phone." and nothing from the report is repeated. The morning-run skill says so, and setup writes the same instruction at the end of the Morning run task prompt. A user with an existing Morning run task adds that sentence to its prompt.

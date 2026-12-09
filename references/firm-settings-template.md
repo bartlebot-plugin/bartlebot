@@ -29,6 +29,7 @@ practice:
   areas: "{verify}"                     # e.g. consumer class actions; employment; commercial litigation
   posture: "{verify}"                   # plaintiff | defense | both
   class_actions: false                  # true if the firm handles class, collective, or representative actions
+  screening_criteria: ""                # optional: path to the firm's own new-matter screening criteria, e.g. _system/case-screening-criteria.md; the case-evaluation skill reads it first
   jurisdictions: "{verify}"             # states and federal districts where the firm usually litigates, e.g. Texas; S.D. Tex.; N.D. Cal.
   citation_manual: bluebook             # bluebook | california-style-manual | another state's manual; a court's own rule governs
 calendars:

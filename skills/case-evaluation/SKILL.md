@@ -22,7 +22,7 @@ The evaluation is interactive. The skill does not guess at facts or assume legal
 
 ## Step 0: Set the Frame
 
-Settle two questions before the interview and state the answers at the top of the memo.
+Settle two questions before the interview and state the answers at the top of the memo. Then check for the firm's screening criteria.
 
 **1. Posture.** Plaintiff side or defense side?
 - If a case folder exists, use the **Posture** field in `00-master-summary.md`.
@@ -36,6 +36,8 @@ Settle two questions before the interview and state the answers at the top of th
 - Unclear: ask. If `practice.class_actions` is `false` and nothing in the facts suggests aggregate claims, assume an individual matter and say so in the memo; otherwise ask.
 
 "Collective" and "representative" actions follow their own rules, which can differ from Rule 23 (for example, the "similarly situated" standard for an FLSA collective action under 29 U.S.C. § 216(b), or a state representative-action statute such as California's Private Attorneys General Act). Use the governing procedure's requirements where they differ, and identify which one applies in the research questions.
+
+**Firm screening criteria.** If `practice.screening_criteria` in `_system/firm-settings.md` names a file, read it now. It holds the firm's own threshold screens for new matters (for example, a minimum class size or recovery, or which defendants are worth suing) and how the firm wants them applied. Run those screens first, on the facts in hand and quick public research, before the interview rounds, before asking the prospective client for documents, and before Phase 2. Report each screen as pass, fail, or cannot tell, with what would settle an open point. If a screen fails, stop and ask the user whether to decline; go on only if the user says to. Where the firm's file and this skill differ on the order of steps or on a step to skip, the firm's file controls. With no key or no file, skip this paragraph. Never write a firm's criteria into this skill.
 
 ## Workflow Overview
 
