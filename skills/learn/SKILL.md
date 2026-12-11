@@ -70,6 +70,8 @@ Read through the full conversation and identify:
 
 For each learning, determine where it belongs. The plugin's files are read-only at runtime, so nothing is ever written to the installed plugin directory or to a `.claude/skills` duplicate.
 
+**Carry a workflow change through.** A change to how a piece of work is done (a step, the order of steps, a default, a limit, a report format) is rarely stated in one place. Before drafting, search for every place that restates the old rule: the other skills and the plugin's `references/`, the protocols and firm settings, the project `CLAUDE.md`, the scheduled-task prompts in `_system/scheduled-task-prompts/`, and the setup skill's copy of any prompt or template. Propose the change for each place in the same run, one entry per file, and list in the summary the copies found. A copy this run cannot change is not skipped: a scheduled task's stored prompt is given to the user as the sentence to paste, and at a GitHub firm a plugin file goes in the suggestion email. Never leave the old rule standing in one file while another says the opposite.
+
 ### Firm files (every firm)
 
 These are the firm's own files. Edit them directly after approval (team mode: see above).

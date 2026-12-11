@@ -559,7 +559,7 @@ Plugin changes are queued in `_system/plugin-builds/pending-plugin-edits.md` (th
 
 ### Before building
 
-1. Read the installed `plugin.json` version from the active plugin directory and bump from that number, never from memory. Confirm work from other sessions is present in the source before building on it. A firm build of an upstream release takes that release's number with a `-local.N` suffix (2.12.0-local.1, then 2.12.0-local.2), so it never collides with the plugin author's numbers. Keep each upstream release the firm merged in `_system/plugin-builds/upstream/`: the next merge is three-way, from that release (the base) to the firm's build and to the new release. Firm Word-convention sections are numbered from §101 for the same reason.
+1. Read the installed `plugin.json` version from the active plugin directory and bump from that number, never from memory. Confirm work from other sessions is present in the source before building on it. A firm build of an upstream release takes that release's number with a `-local.N` suffix (2.12.0-local.1, then 2.12.0-local.2), so it never collides with the plugin author's numbers. Keep each upstream release the firm merged in `_system/plugin-builds/upstream/`: the next merge is three-way, from that release (the base) to the firm's build and to the new release. When a release took a file from the firm's own build, merge that file with that firm build as the base; with the earlier release as the base, the firm's text comes through twice. Firm Word-convention sections are numbered from §101 for the same reason.
 2. Build from the installed plugin files or the most recent verified archive in `_system/plugin-builds/`. Never source skill files from the standalone `.claude/skills` copies — they lag the plugin.
 3. Compare every file's size in the new source against the same file in the two most recent archived builds. Any file smaller than a prior version must be explained by an intended change; otherwise the source has inherited a clip or a stale copy. Reconstruct from the prior fuller version before building.
 
@@ -575,7 +575,7 @@ Plugin changes are queued in `_system/plugin-builds/pending-plugin-edits.md` (th
 
 ### Constraints
 
-- Existing `description:` fields in command/skill frontmatter and in `plugin.json` must remain byte-identical between versions; the validator rejects changed descriptions.
+- Frontmatter. A skill's `name` equals its folder name (lowercase letters, digits, hyphens; 64 characters at most). A `description` is 1,024 characters at most and has no angle brackets; the `plugin.json` description stays under 500 characters. A description may change when an approved edit calls for it; list each changed description in the build's history entry. A firm that merges new releases into its own build takes the release's description unless it has its own reason to differ.
 - Write large files (over roughly 15 KB) via a Python heredoc rather than the Write tool, and verify line count and final line afterward.
 
 ## 14. Complex Filings and Document Shells

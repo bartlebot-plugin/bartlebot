@@ -2,6 +2,15 @@
 
 Entries name no firm, person, client, or case. The maintaining firm keeps the detailed build history separately.
 
+## v2.19.0 — 2026-12-11
+
+- **`--court-spacing template`: line-numbered paper stays on the grid.** On line-numbered pleading paper the converter now sets `template` aside, keeps the text at exactly 24 pt so each line sits beside its number, and says so. The output is the same as under `exact`. Firms on `exact` (the default) or `double` see no change.
+- **`--court-spacing template`: a style the template lacks takes the template's spacing.** On papers without line numbers, a list style or Flush Body Text the firm's template does not define follows the template's Body Text with nothing added, and a missing heading takes the line spacing and the space before and after of the nearest heading the template defines (Heading 4 for a missing Heading 5). The converter names each style it created this way. Conventions §43 and the convert-to-word skill say so.
+- **Protocols template §13: frontmatter rule brought up to date.** The Constraints bullet no longer says descriptions must stay byte-identical. It states the limits (a skill's `name` equals its folder name; a `description` is 1,024 characters at most with no angle brackets; the `plugin.json` description stays under 500 characters) and says a description may change when an approved edit calls for it. A firm that merges releases into its own build takes the release's description unless it has its own reason to differ.
+- **Protocols template §13: the base for a three-way merge.** When a release took a file from the firm's own build, that file is merged with the firm build as the base, so the firm's text does not come through twice.
+- **Learn: carry a workflow change through.** Before drafting a change to how a piece of work is done, the learn skill searches for every place that restates the old rule (other skills, the plugin's references, the protocols and firm settings, the project `CLAUDE.md`, scheduled-task prompts, and setup's copies of prompts and templates) and proposes the change for each in the same run. A copy the run cannot change is handed to the user as text to paste or goes in the suggestion email.
+- **Three text files now end with a newline**: two intake checklists and the timesheet time-entry format reference. Nothing else in them changed.
+
 ## v2.18.0 — 2026-12-09
 
 - **New template: `CA Written Discovery.dotx`.** California superior court requests for production, special interrogatories, and requests for admission on line-numbered pleading paper, built from `CA Pleading.dotx`: caption page, propounding party / responding party / set number lines, an opening paragraph with bracketed alternatives, `{BODY}` (definitions, any instructions, and the requests), the counsel signature block, and a proof of service. Listed in the word-templates skill and the Word conventions' template set (new conventions §49); the discovery-draft skill uses it for California state-court discovery in place of the case's pleading shell.

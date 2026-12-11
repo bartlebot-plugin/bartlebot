@@ -324,7 +324,7 @@ Every run, every paragraph, every style — Times New Roman, 12 point, black. Th
 
 Block Quote and list styles use the same 24 pt exact line spacing for consistency. Correspondence references (letterheads, fax, memo) keep their own Body Text, heading, and list definitions — the pleading spacing above is not applied to them.
 
-Exactly 24 pt is the default, not a rule for every firm. A firm sets `word.court_line_spacing` in its firm settings to `double` (every style at exactly 24 pt becomes Word's "Double," on papers without line numbers) or to `template` (the converter keeps the paragraph spacing of the firm's own court templates). Pass the setting with `--court-spacing` (Step 3; conventions §43).
+Exactly 24 pt is the default, not a rule for every firm. A firm sets `word.court_line_spacing` in its firm settings to `double` (every style at exactly 24 pt becomes Word's "Double," on papers without line numbers) or to `template` (the converter keeps the paragraph spacing of the firm's own court templates, on papers without line numbers; line-numbered pleading paper stays at exactly 24 pt under every setting). Pass the setting with `--court-spacing` (Step 3; conventions §43).
 
 ### 4. Footer: centered page number
 

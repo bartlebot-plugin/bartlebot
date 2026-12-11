@@ -673,7 +673,55 @@ def _style_sets_indent(style):
     return pPr is not None and pPr.find(qn('w:ind')) is not None
 
 
-def ensure_styles(doc, fonts_only=False, keep_fonts=False):
+def _effective_spacing(style):
+    """The w:spacing attributes a paragraph style ends up with, read through
+    its based-on chain (the style's own values win)."""
+    chain, seen = [], set()
+    st = style
+    while st is not None and st.style_id not in seen:
+        seen.add(st.style_id)
+        chain.append(st)
+        st = st.base_style
+    out = {}
+    for st in reversed(chain):
+        sp = st.element.find(qn('w:pPr') + '/' + qn('w:spacing'))
+        if sp is not None:
+            for attr in ('w:before', 'w:after', 'w:line', 'w:lineRule'):
+                v = sp.get(qn(attr))
+                if v is not None:
+                    out[attr] = v
+    return out
+
+
+def _write_style_spacing(style, spacing):
+    """Write explicit w:spacing attributes on a style (python-docx keeps the
+    element in schema order)."""
+    pPr = style.element.get_or_add_pPr()
+    sp = pPr.find(qn('w:spacing'))
+    if sp is None:
+        style.paragraph_format.space_before = Pt(0)
+        sp = pPr.find(qn('w:spacing'))
+        del sp.attrib[qn('w:before')]
+    for attr, v in spacing.items():
+        sp.set(qn(attr), v)
+
+
+def _nearest_heading(styles, level, created):
+    """The nearest heading style the template itself defines: the next level
+    up first (Heading 4 for a missing Heading 5), then the next level down.
+    Headings this run created are skipped."""
+    for k in list(range(level - 1, 0, -1)) + list(range(level + 1, 6)):
+        n = 'Heading %d' % k
+        if n in created:
+            continue
+        try:
+            return styles[n]
+        except KeyError:
+            continue
+    return None
+
+
+def ensure_styles(doc, fonts_only=False, keep_fonts=False, court_template=False):
     """Configure firm-standard styles on the document.
 
     fonts_only (correspondence and internal templates — letterheads, fax,
@@ -690,6 +738,14 @@ def ensure_styles(doc, fonts_only=False, keep_fonts=False):
     own Normal font so they match the template. (The plugin's Memorandum.dotx
     uses Times New Roman text and Arial headings since 11/4/2026, so no
     licensed font is required; a firm's own memo template may use its own.)
+
+    court_template (court papers under --court-spacing template, unlined
+    paper only; used with fonts_only): a style the firm's court template
+    lacks takes its spacing from the template, never from the letter values.
+    A created list or Flush Body Text follows the template's Body Text with
+    nothing added (no 6 pt after), and a created Heading takes the line
+    spacing and space before and after of the nearest heading the template
+    defines. Each style created this way is reported.
     """
     styles = doc.styles
     from docx.enum.style import WD_STYLE_TYPE
@@ -786,6 +842,7 @@ def ensure_styles(doc, fonts_only=False, keep_fonts=False):
         },
     }
 
+    created_headings = set()
     for name, props in style_defs.items():
         existed = True
         try:
@@ -819,8 +876,25 @@ def ensure_styles(doc, fonts_only=False, keep_fonts=False):
             if name == 'Flush Body Text':
                 props.pop('alignment', None)
                 props['first_indent'] = Inches(0)
-            else:
+            elif not court_template:
                 props['space_after'] = 6
+            if court_template:
+                print(f'Court spacing: the template has no "{name}" style; '
+                      'created with the template\'s Body Text spacing.')
+        heading_spacing = None
+        if court_template and not existed and name.startswith('Heading '):
+            near = _nearest_heading(styles, int(name[-1]), created_headings)
+            created_headings.add(name)
+            if near is not None:
+                heading_spacing = _effective_spacing(near)
+                props = {k: v for k, v in props.items()
+                         if k not in ('line_spacing', 'line_rule',
+                                      'space_before', 'space_after')}
+                print(f'Court spacing: the template has no "{name}" style; '
+                      f'created with the spacing of "{near.name}".')
+            else:
+                print(f'Court spacing: the template has no "{name}" style and '
+                      'no other heading to copy; house spacing used.')
         if existed and name in ('Heading 3', 'Heading 4', 'Heading 5') \
                 and _style_sets_indent(style):
             # The reference template gives this heading its own indent (a
@@ -838,6 +912,8 @@ def ensure_styles(doc, fonts_only=False, keep_fonts=False):
                 _apply_style_props(style, {**props, 'font': new_style_font})
             else:
                 _apply_style_props(style, props)
+            if heading_spacing:
+                _write_style_spacing(style, heading_spacing)
         except Exception:
             pass
 
@@ -2221,8 +2297,14 @@ def build_docx(classified, output_path, reference_path=None, footnotes_dict=None
     court_doc = not outline and not correspondence and not memo
     if not outline:
         keep_template = court_doc and court_spacing == 'template'
+        if keep_template and _is_lined_reference(doc, reference_path):
+            # Line-numbered pleading paper stays on the exactly-24 pt grid
+            # under every setting, so each line sits beside its number.
+            keep_template = False
+            print('Court spacing: template is not applied to line-numbered '
+                  'pleading paper; exactly 24 pt kept.')
         ensure_styles(doc, fonts_only=bool(correspondence) or keep_template,
-                      keep_fonts=bool(memo))
+                      keep_fonts=bool(memo), court_template=keep_template)
         if keep_template:
             print("Court spacing: template (the reference's own paragraph "
                   "spacing kept; fonts swept).")
@@ -2605,7 +2687,9 @@ def main():
                              'every exactly-24-pt style becomes Word "Double" '
                              '(never on line-numbered pleading paper). '
                              'template: keep the paragraph spacing of the '
-                             "firm's own template as found (conventions §43).")
+                             "firm's own template as found; a style it lacks "
+                             'takes the template spacing (never on '
+                             'line-numbered pleading paper; conventions §43).')
     args = parser.parse_args()
 
     if not os.path.exists(args.input):
